@@ -26,7 +26,7 @@ QUESTIONS_TEL = "+32 491 28 03 50"
 # just the content value here (or set GSC_VERIFY) and it renders on both pages.
 # Verifying is what unlocks submitting the sitemap and "Request indexing", which
 # is by far the fastest route into the index; nothing else here substitutes.
-GSC_VERIFY = os.environ.get('GSC_VERIFY', '')
+GSC_VERIFY = os.environ.get('GSC_VERIFY', '0CrbzMblGw3tPxyqL1XeqNlRx5ADKzFL_WXpqdG2_34')
 
 # IndexNow key. Bing, Yandex, Seznam and Naver accept an instant push; Google
 # does not participate, so this speeds up everyone except the one that matters
