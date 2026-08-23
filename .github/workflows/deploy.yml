@@ -53,3 +53,21 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+
+      # Instant push to Bing, Yandex, Seznam and Naver. Google does not take
+      # part in IndexNow — for Google the sitemap plus Search Console is the
+      # route, and Search Console needs a human to verify the property once.
+      - name: Tell IndexNow the site changed
+        continue-on-error: true
+        run: |
+          curl -sS -X POST https://api.indexnow.org/IndexNow \
+            -H 'Content-Type: application/json' \
+            -d '{
+              "host": "tasty-foods.github.io",
+              "key": "a7f3c1e94b2d48a6b5e0d9c8f1a24b73",
+              "keyLocation": "https://tasty-foods.github.io/tahara-luach/a7f3c1e94b2d48a6b5e0d9c8f1a24b73.txt",
+              "urlList": [
+                "https://tasty-foods.github.io/tahara-luach/",
+                "https://tasty-foods.github.io/tahara-luach/en/"
+              ]
+            }' -w '\nIndexNow HTTP %{http_code}\n'

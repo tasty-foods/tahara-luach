@@ -1,22 +1,45 @@
-"""Rendering the public page.
+"""Rendering the public pages, the sitemap and robots.txt.
 
-Shared by app.py (the live service) and export_static.py (the static export),
-so the two can never show different content.  Deliberately free of any web
-framework import — the static export must work with only the core requirements.
+Shared by app.py (the live service) and export_static.py (the static export), so
+the two can never show different content.  Deliberately free of any web framework
+import — the static export must work with only the core requirements.
 """
 import io
+import json
 import os
-from html import escape
+import re
+from html import escape, unescape
 
-from hebyear import heb_year, current_year
+from hebyear import heb_year, current_year  # noqa: F401  (re-exported for app.py)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TEMPLATE = os.path.join(HERE, 'templates', 'index.html')
+TPL = os.path.join(HERE, 'templates')
+
+# Absolute origin + path the site is served from, no trailing slash.  Canonical
+# tags, hreflang, the sitemap and og:image all need absolute URLs, so this has to
+# be right or Google quietly indexes nothing useful.
+SITE_URL = os.environ.get('SITE_URL', 'https://tasty-foods.github.io/tahara-luach')
 
 QUESTIONS_TEL = "+32 491 28 03 50"
 
+# Google Search Console verification token, from the "HTML tag" method — paste
+# just the content value here (or set GSC_VERIFY) and it renders on both pages.
+# Verifying is what unlocks submitting the sitemap and "Request indexing", which
+# is by far the fastest route into the index; nothing else here substitutes.
+GSC_VERIFY = os.environ.get('GSC_VERIFY', '')
+
+# IndexNow key. Bing, Yandex, Seznam and Naver accept an instant push; Google
+# does not participate, so this speeds up everyone except the one that matters
+# most. Free, so worth doing anyway.
+INDEXNOW_KEY = os.environ.get('INDEXNOW_KEY', 'a7f3c1e94b2d48a6b5e0d9c8f1a24b73')
+
 # How many years the picker offers, relative to current_year().
 YEAR_SPAN = (-1, 3)
+
+LANGS = {
+    'he': {'tpl': 'index.html', 'path': '/'},
+    'en': {'tpl': 'en.html',    'path': '/en/'},
+}
 
 # ---------------------------------------------------------------------------
 # Haskamos.  EMPTY ON PURPOSE.
@@ -34,13 +57,21 @@ YEAR_SPAN = (-1, 3)
 #   ]
 HASKAMOS = []
 
+_PH = {
+    'he': ('<div class="hask">'
+           '<p class="ph">מקום להסכמות רבנים — יתווסף אי״ה.</p>'
+           '<p class="ph-en">Haskamos to be added.</p>'
+           '</div>'),
+    'en': ('<div class="hask">'
+           '<p class="ph">No haskamos yet — to be added, אי״ה.</p>'
+           '<p class="ph-en">Rabbinic approval pending</p>'
+           '</div>'),
+}
 
-def haskamos_html():
+
+def haskamos_html(lang='he'):
     if not HASKAMOS:
-        return ('<div class="hask">'
-                '<p class="ph">מקום להסכמות רבנים — יתווסף אי״ה.</p>'
-                '<p class="ph-en">Haskamos to be added.</p>'
-                '</div>')
+        return _PH[lang]
 
     out = ['<div class="hask-list">']
     for h in HASKAMOS:
@@ -60,8 +91,135 @@ def offered_years(cur=None):
     return list(range(cur + YEAR_SPAN[0], cur + YEAR_SPAN[1] + 1))
 
 
-def render(*, fonts, previews, pdf_url, poster_url, cur=None):
-    """Fill the template.
+# ---------------------------------------------------------------------------
+# structured data
+
+def _strip(html):
+    """Visible text of a fragment, for reuse as schema content."""
+    txt = re.sub(r'<[^>]+>', ' ', html)
+    return re.sub(r'\s+', ' ', unescape(txt)).strip()
+
+
+def _faq_from(html):
+    """Build FAQPage entries from the page's own <details> blocks.
+
+    Parsed out of the rendered markup rather than kept in a second list here —
+    a duplicated copy would drift from what the page actually says, and Google
+    treats structured data that disagrees with the page as a reason to drop the
+    rich result entirely.
+    """
+    out = []
+    for m in re.finditer(r'<details\b[^>]*>(.*?)</details>', html, re.S):
+        body = m.group(1)
+        q = re.search(r'<summary\b[^>]*>(.*?)</summary>', body, re.S)
+        if not q:
+            continue
+        answer = _strip(body[q.end():])
+        if not answer:
+            continue
+        out.append({
+            "@type": "Question",
+            "name": _strip(q.group(1)),
+            "acceptedAnswer": {"@type": "Answer", "text": answer},
+        })
+    return out
+
+
+def _jsonld(lang, cur, canon, body_html):
+    site = SITE_URL
+    hy = heb_year(cur)
+    is_he = lang == 'he'
+
+    name = 'לוח טהרה' if is_he else 'Tahara Calendar'
+    desc = ('לוח טהרה להדפסה — שנה שלמה על גליון אחד, לרישום ולסימון ימי הוסת.'
+            if is_he else
+            'A free printable taharas hamishpacha calendar — a full Hebrew year '
+            'on one sheet for recording the days and marking the vesos.')
+
+    graph = [
+        {
+            "@type": "WebSite",
+            "@id": f"{site}/#website",
+            "url": f"{site}/",
+            "name": name,
+            "alternateName": "Luach Tahara",
+            "description": desc,
+            "inLanguage": ["he", "en"],
+        },
+        {
+            "@type": "WebPage",
+            "@id": f"{canon}#webpage",
+            "url": canon,
+            "name": name,
+            "description": desc,
+            "isPartOf": {"@id": f"{site}/#website"},
+            "inLanguage": lang,
+            "primaryImageOfPage": {"@id": f"{site}/#primaryimage"},
+        },
+        {
+            "@type": "ImageObject",
+            "@id": f"{site}/#primaryimage",
+            "url": f"{site}/preview/page1.jpg",
+            "width": 2021,
+            "height": 1429,
+            "caption": name,
+        },
+        {
+            # The luach itself: a free, downloadable PDF.  isAccessibleForFree
+            # plus a zero-price Offer is what makes "free" legible to Google.
+            "@type": "CreativeWork",
+            "@id": f"{site}/#luach",
+            "name": (f'לוח טהרה {hy}' if is_he
+                     else f'Tahara Calendar {hy} / {cur} — printable PDF'),
+            "description": desc,
+            "url": canon,
+            "inLanguage": ["he", "en"],
+            "encodingFormat": "application/pdf",
+            "isAccessibleForFree": True,
+            "license": f"{site}/",
+            "learningResourceType": "Calendar",
+            "genre": "Taharas hamishpacha",
+            "keywords": ("לוח טהרה, טהרת המשפחה, וסתות, עונה בינונית, וסת החודש, "
+                         "הפלגה, taharas hamishpacha calendar, luach tahara, "
+                         "niddah calendar, vesos, printable PDF"),
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "EUR",
+                "availability": "https://schema.org/InStock",
+            },
+            "associatedMedia": [
+                {
+                    "@type": "MediaObject",
+                    "contentUrl": f"{site}/luach/Luach_Tahara_{y}.pdf",
+                    "encodingFormat": "application/pdf",
+                    "name": f"Luach Tahara {heb_year(y)} / {y}",
+                }
+                for y in offered_years(cur)
+            ],
+        },
+    ]
+
+    faq = _faq_from(body_html)
+    if faq:
+        graph.append({
+            "@type": "FAQPage",
+            "@id": f"{canon}#faq",
+            "isPartOf": {"@id": f"{canon}#webpage"},
+            "mainEntity": faq,
+        })
+
+    doc = {"@context": "https://schema.org", "@graph": graph}
+    return ('<script type="application/ld+json">'
+            + json.dumps(doc, ensure_ascii=False, separators=(',', ':'))
+            + '</script>')
+
+
+# ---------------------------------------------------------------------------
+# rendering
+
+def render(*, fonts, previews, pdf_url, poster_url, lang='he', cur=None):
+    """Fill a language's template.
 
     fonts       url prefix for the font files, no trailing slash
     previews    url prefix for the preview images, no trailing slash
@@ -69,25 +227,79 @@ def render(*, fonts, previews, pdf_url, poster_url, cur=None):
     poster_url  same, for the poster
     """
     cur = cur or current_year()
+    canon = SITE_URL + LANGS[lang]['path']
+
     opts = "\n".join(
         f'<option value="{y}"{" selected" if y == cur else ""}>'
         f'{heb_year(y)} &nbsp;·&nbsp; {y}</option>'
         for y in offered_years(cur))
 
     # Read per call, so template edits show up without restarting the server.
-    with io.open(TEMPLATE, encoding='utf-8') as f:
+    with io.open(os.path.join(TPL, LANGS[lang]['tpl']), encoding='utf-8') as f:
         page = f.read()
+    with io.open(os.path.join(TPL, '_style.html'), encoding='utf-8') as f:
+        style = f.read()
 
-    return (page
+    page = (page
+            .replace("{{STYLE}}", style)
             .replace("{{OPTIONS}}", opts)
             .replace("{{YEAR}}", str(cur))
             .replace("{{HEBYEAR}}", heb_year(cur))
-            .replace("{{HASKAMOS}}", haskamos_html())
+            .replace("{{HASKAMOS}}", haskamos_html(lang))
             .replace("{{FONTS}}", fonts)
             .replace("{{PREVIEWS}}", previews)
+            .replace("{{SITE}}", SITE_URL)
+            .replace("{{CANON}}", canon)
             .replace("{{PDF_HREF}}", pdf_url.replace("{y}", str(cur)))
             .replace("{{POSTER_HREF}}", poster_url.replace("{y}", str(cur)))
             .replace("{{PDF_URL}}", pdf_url)
             .replace("{{POSTER_URL}}", poster_url)
             .replace("{{TEL_HREF}}", QUESTIONS_TEL.replace(" ", ""))
-            .replace("{{TEL}}", QUESTIONS_TEL))
+            .replace("{{TEL}}", QUESTIONS_TEL)
+            .replace("{{GSC}}",
+                     f'<meta name="google-site-verification" content="{escape(GSC_VERIFY)}">'
+                     if GSC_VERIFY else ''))
+
+    # JSON-LD last: the FAQ entries are read back out of the finished markup.
+    return page.replace("{{JSONLD}}", _jsonld(lang, cur, canon, page))
+
+
+def sitemap(lastmod, cur=None):
+    """sitemap.xml covering both languages and every offered PDF.
+
+    lastmod is passed in rather than read from the clock so the caller decides
+    (the build stamps it), and so this stays deterministic.
+    """
+    cur = cur or current_year()
+    urls = []
+
+    for lang, meta in LANGS.items():
+        loc = SITE_URL + meta['path']
+        alts = "".join(
+            f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE_URL + m["path"]}"/>'
+            for l, m in LANGS.items())
+        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}/"/>'
+        urls.append(f'<url><loc>{loc}</loc><lastmod>{lastmod}</lastmod>'
+                    f'<changefreq>monthly</changefreq>'
+                    f'<priority>{"1.0" if lang == "he" else "0.9"}</priority>'
+                    f'{alts}</url>')
+
+    for y in offered_years(cur):
+        for name, pri in ((f'Luach_Tahara_{y}.pdf', '0.7'),
+                          (f'Luach_Tahara_{y}_poster.pdf', '0.5')):
+            urls.append(f'<url><loc>{SITE_URL}/luach/{name}</loc>'
+                        f'<lastmod>{lastmod}</lastmod>'
+                        f'<changefreq>yearly</changefreq>'
+                        f'<priority>{pri}</priority></url>')
+
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + "\n".join(urls) + '\n</urlset>\n')
+
+
+def robots():
+    return ("User-agent: *\n"
+            "Allow: /\n"
+            "\n"
+            f"Sitemap: {SITE_URL}/sitemap.xml\n")

@@ -18,6 +18,7 @@ Netlify, a plain web server, or even a USB stick opened with a browser.
 Google Sites cannot run Python, so it can never generate a PDF on demand.  This
 is what makes the luach hostable there: upload the PDFs, link to them.
 """
+import datetime
 import io
 import os
 import re
@@ -85,6 +86,10 @@ def export_diagrams(html, out_dir):
 
 
 def main():
+    # Stamped once here rather than read inside page.sitemap(), which stays
+    # deterministic so two builds of the same content compare equal.
+    lastmod = datetime.date.today().isoformat()
+
     if len(sys.argv) > 2:
         years = list(range(int(sys.argv[1]), int(sys.argv[2]) + 1))
     else:
@@ -100,7 +105,7 @@ def main():
         for name in os.listdir(DIST):
             p = os.path.join(DIST, name)
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
-    for d in ('luach', 'fonts', 'diagrams', 'preview', '_build'):
+    for d in ('luach', 'fonts', 'diagrams', 'preview', 'en', '_build'):
         os.makedirs(os.path.join(DIST, d), exist_ok=True)
 
     print(f"Building {len(years)} years into {DIST}\n")
@@ -112,18 +117,41 @@ def main():
 
     # preview images of the year the page defaults to — the site shows the luach
     shots = preview.render(os.path.join(WORK, f'Tahara_Calendar_{cur}.pdf'),
-                           os.path.join(DIST, 'preview'))
+                           os.path.join(DIST, 'preview'), heb_year(cur))
     print("\n  previews: " + ", ".join(
-        f"{n} {os.path.getsize(p)//1024} KB" for n, p in shots.items()))
+        f"{n} {sum(os.path.getsize(p) for p in ps)//1024} KB"
+        for n, ps in shots.items()))
 
-    # the page itself, with links pointing at the files we just wrote
-    html = page.render(fonts="fonts",
-                       previews="preview",
-                       pdf_url="luach/Luach_Tahara_{y}.pdf",
-                       poster_url="luach/Luach_Tahara_{y}_poster.pdf",
-                       cur=cur)
-    with io.open(os.path.join(DIST, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(html)
+    # Both languages. The English page is not decoration: most of this audience
+    # searches in English or transliteration ("taharas hamishpacha calendar"),
+    # and an all-Hebrew page gives Google almost nothing to match on.
+    html = None
+    for lang, meta in page.LANGS.items():
+        # '/'  -> index.html ;  '/en/' -> en/index.html
+        rel = meta['path'].strip('/')
+        out_dir = os.path.join(DIST, rel) if rel else DIST
+        os.makedirs(out_dir, exist_ok=True)
+        depth = '../' * len(rel.split('/')) if rel else ''
+
+        rendered = page.render(fonts=f"{depth}fonts",
+                               previews=f"{depth}preview",
+                               pdf_url=depth + "luach/Luach_Tahara_{y}.pdf",
+                               poster_url=depth + "luach/Luach_Tahara_{y}_poster.pdf",
+                               lang=lang, cur=cur)
+        with io.open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(rendered)
+        print(f"  {meta['path']:6} {len(rendered)//1024:3d} KB  ({lang})")
+        if lang == 'he':
+            html = rendered
+
+    with io.open(os.path.join(DIST, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+        f.write(page.sitemap(lastmod, cur))
+    with io.open(os.path.join(DIST, 'robots.txt'), 'w', encoding='utf-8') as f:
+        f.write(page.robots())
+
+    # IndexNow proves ownership by serving the key back at <key>.txt.
+    with io.open(os.path.join(DIST, f'{page.INDEXNOW_KEY}.txt'), 'w') as f:
+        f.write(page.INDEXNOW_KEY)
 
     for name in ('FrankRuhlLibre-Regular.ttf', 'FrankRuhlLibre-Bold.ttf'):
         shutil.copyfile(os.path.join(HERE, 'fonts', name),

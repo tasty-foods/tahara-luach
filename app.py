@@ -11,13 +11,15 @@ code; a subprocess keeps the PDF output byte-for-byte identical to the CLI and
 isolates each year's build.  It costs one interpreter start per *uncached*
 year, which the cache makes a non-issue.
 """
+import datetime
 import os
+import re
 import subprocess
 import sys
 import threading
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 import page
@@ -86,24 +88,57 @@ def get_poster(year: int):
                         filename=f"Luach_Tahara_{heb_year(year)}_{year}_poster.pdf")
 
 
-@app.get("/preview/{name}.jpg")
+# page1.jpg, page1-1200.webp, detail-900.webp, og.jpg, ... — the whole set is
+# rendered in one pass, so any miss builds all of them and then serves.
+_PREVIEW_RE = re.compile(r'^(page1|page2|detail|og)(-\d{3,4})?\.(jpg|webp)$')
+
+
+@app.get("/preview/{name}")
 def get_preview(name: str):
     """Preview images of the current year's luach, rendered once and cached."""
-    if name not in ('page1', 'page2', 'detail'):
+    if not _PREVIEW_RE.match(name):
         raise HTTPException(404, "No such preview.")
 
     out_dir = os.path.join(CACHE, 'preview')
-    path = os.path.join(out_dir, f'{name}.jpg')
+    path = os.path.join(out_dir, name)
     if not os.path.exists(path):
+        cur = page.current_year()
         with _lock:
             if not os.path.exists(path):
-                preview.render(calendar_pdf(page.current_year()), out_dir)
-    return FileResponse(path, media_type="image/jpeg")
+                preview.render(calendar_pdf(cur), out_dir, heb_year(cur))
+    if not os.path.exists(path):
+        raise HTTPException(404, "No such preview.")
+
+    kind = "image/webp" if name.endswith('.webp') else "image/jpeg"
+    return FileResponse(path, media_type=kind,
+                        headers={"Cache-Control": "public, max-age=86400"})
+
+
+def _render(lang):
+    return page.render(fonts="/fonts",
+                       previews="/preview",
+                       pdf_url="/luach/{y}.pdf",
+                       poster_url="/luach/{y}/poster.pdf",
+                       lang=lang)
 
 
 @app.get("/", response_class=HTMLResponse)
 def index():
-    return page.render(fonts="/fonts",
-                       previews="/preview",
-                       pdf_url="/luach/{y}.pdf",
-                       poster_url="/luach/{y}/poster.pdf")
+    return _render('he')
+
+
+@app.get("/en/", response_class=HTMLResponse)
+@app.get("/en", response_class=HTMLResponse)
+def index_en():
+    return _render('en')
+
+
+@app.get("/sitemap.xml")
+def sitemap():
+    stamp = datetime.date.today().isoformat()
+    return Response(page.sitemap(stamp), media_type="application/xml")
+
+
+@app.get("/robots.txt")
+def robots():
+    return Response(page.robots(), media_type="text/plain")
