@@ -25,9 +25,29 @@ pip install -r requirements.txt
 python3 build.py            # current default year
 python3 build.py 5787       # any Hebrew year — leap years handled automatically
 python3 tile.py  5787       # split page 1 across 4 A4 sheets (assembles to A2)
+python3 verify.py           # check the column-alignment invariant, 5780-5800
 ```
 
-PDFs are written to `./out/`.
+PDFs are written to `./out/`. Fonts are vendored in `fonts/`, so the build is
+identical on Linux, macOS and Windows with no system fonts installed.
+
+## Web service
+
+```bash
+pip install -r requirements.txt -r requirements-web.txt
+uvicorn app:app --reload        # http://127.0.0.1:8000
+```
+
+A year picker that generates and caches the PDFs on demand.
+
+| route | |
+|---|---|
+| `GET /` | year picker (defaults to next year once Elul arrives) |
+| `GET /luach/{year}.pdf` | the 2-page calendar |
+| `GET /luach/{year}/poster.pdf` | the 4×A4 poster |
+
+Generated PDFs are cached in `./cache/` and served from disk on later hits
+(~0.6 s cold, ~2 ms cached). Years outside 5700–5900 return 404.
 
 ## Printing
 
@@ -49,6 +69,10 @@ content lines up, then tape.
 |---|---|
 | `build.py` | generates the 2-page calendar for a given Hebrew year |
 | `tile.py` | splits page 1 into a 4×A4 poster (A2) |
+| `app.py` | web front end — year picker, generates and caches on demand |
+| `verify.py` | checks the column-alignment invariant the luach is built on |
+| `hebyear.py` | Hebrew year in gimatria, shared by `build.py` and `app.py` |
+| `fonts/` | vendored Frank Ruhl Libre (Hebrew, OFL) + DejaVu (Latin/mono) |
 | `CLAUDE.md` | design + halachic decisions, code gotchas — read this before changing anything |
 
 ## Notes

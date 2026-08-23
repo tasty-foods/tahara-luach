@@ -92,26 +92,62 @@ may not start. Contact phone is in `QUESTIONS_TEL` in build.py.
   `parshios.getparsha_string(date, israel=False, hebrew=True)` (returns the *week's*
   parsha for any weekday, `None` on Yom Tov weeks). Month 13 exists only in leap years —
   `year_months()` handles this; leap years get 13 month rows + Elul = 14 rows.
-* Fonts are DejaVu (bundled with the OS). A real Hebrew face (e.g. Frank Ruhl Libre)
-  would look better — see roadmap.
+## Fonts
+
+Two faces, and they are **not interchangeable**:
+
+* **Hebrew → Frank Ruhl Libre** (`Heb` / `Heb-B`). Always set the font with
+  `c.setFont(HEB_F, hsz(size))`, and measure with `hwidth(s, size)` — never
+  `pdfmetrics.stringWidth(..., 'Deja', ...)` on Hebrew, or the centring is wrong.
+* **Latin + the mono civil dates → DejaVu** (`Deja` / `Deja-B` / `DejaC`).
+
+Where a Hebrew and an English string share one slot (page 2 is full of these), the
+font must be **re-set between the two draw calls**. Forgetting that is the easiest
+way to silently render English in the Hebrew face.
+
+`HEB_SCALE` (default 1.12, env-overridable) exists because Frank Ruhl Libre runs
+optically smaller than DejaVu at the same point size, and every layout number in
+this file was calibrated against DejaVu. Change it only if the Hebrew stops
+matching the English optically — don't re-tune individual sizes.
+
+Both faces are vendored in `fonts/`; `_font()` searches `FONT_DIR` (default
+`./fonts`) then the usual system dirs. Frank Ruhl Libre ships as a variable font —
+the static Regular/Bold are instanced from it at wght 400/700 with
+`fontTools.varLib.instancer`.
 
 ## Verifying a build
 
-Rendering PNGs is useful, but the reliable automated check is bounding boxes:
+**`python3 verify.py [first] [last]`** checks the invariant this whole luach rests
+on — that the cell below a re'iyah is the same Hebrew date, and is day 30 in a
+29-day month / day 31 in a 30-day month. Currently 0 mismatches over 8258 day
+cells, years 5780–5800. Run it after touching `year_months`, `month_len` or
+`ROW_ORDER`.
+
+For layout, render and look:
 
 ```bash
-pdftotext -bbox -f 1 -l 1 out/Tahara_Calendar_5787.pdf - | \
-  grep -c '<word'      # sanity: content exists
+python3 build.py 5787
+python3 -c "import pypdfium2 as p; d=p.PdfDocument('out/Tahara_Calendar_5787.pdf'); \
+  [d[i].render(scale=3).to_pil().save(f'p{i+1}.png') for i in range(len(d))]"
 ```
-Check no word falls outside the page box, and eyeball the sample row for collisions
-between the parsha, the dugma marks and the dates — that's where overflow shows up
-first when row height shrinks.
+Eyeball the sample row for collisions between the parsha, the dugma marks and the
+dates — that's where overflow shows up first when row height shrinks. A cheap
+regression check is to hash the rendered pages before and after a refactor; a pure
+refactor should be pixel-identical.
 
 ## Roadmap
 
-1. **Web service**: year selector → auto-generate + download. `build.py` already takes
-   the year as an argument and auto-detects leap years, so this is mostly a thin
-   FastAPI/Flask wrapper + caching of generated PDFs.
-2. Nicer Hebrew typography (Frank Ruhl Libre) — needs the TTF vendored.
+1. ~~Web service~~ — done, `app.py`. FastAPI; year picker, subprocesses `build.py`
+   / `tile.py` and caches the PDFs in `./cache/`. It defaults to *next* year once
+   Elul arrives, since the luach opens with Elul of the previous year.
+2. ~~Nicer Hebrew typography (Frank Ruhl Libre)~~ — done, see Fonts above.
 3. Optional: A3/A2 native output, and a version with the instructions page omitted.
 4. Optional: other languages for the instructions page (Yiddish).
+
+### Open questions on page 2
+
+* The English marking letters mirror the Hebrew ones — ר→R, ה→H, ב→B, ח→C, פ→P —
+  but **tevilah is ט in Hebrew and "M" in English**. Either it should be T, or the
+  M is deliberate (M for mikvah) and worth a note. Not changed without a decision.
+* The bottom ~30% of page 2 is empty once the boxes are laid out. Room for more
+  content, or the blocks could be spaced out to fill the page.
