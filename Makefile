@@ -1,7 +1,7 @@
 YEAR ?= 5787
 PORT ?= 8000
 
-.PHONY: all calendar poster verify serve clean
+.PHONY: all calendar poster verify serve static clean
 all: calendar poster
 
 calendar:
@@ -16,5 +16,8 @@ verify:
 serve:
 	uvicorn app:app --reload --port $(PORT)
 
+static:
+	python3 export_static.py
+
 clean:
-	rm -rf out cache
+	rm -rf out cache dist

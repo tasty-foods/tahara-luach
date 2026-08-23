@@ -31,23 +31,92 @@ python3 verify.py           # check the column-alignment invariant, 5780-5800
 PDFs are written to `./out/`. Fonts are vendored in `fonts/`, so the build is
 identical on Linux, macOS and Windows with no system fonts installed.
 
-## Web service
+## Website
 
 ```bash
 pip install -r requirements.txt -r requirements-web.txt
 uvicorn app:app --reload        # http://127.0.0.1:8000
 ```
 
-A year picker that generates and caches the PDFs on demand.
+A public one-page site: what the luach is, why the column alignment makes the
+vesos findable, the markings, what is deliberately left to a Rav, and a year
+picker that generates and caches the PDFs on demand. Hebrew first, English
+alongside; no photographs.
 
 | route | |
 |---|---|
-| `GET /` | year picker (defaults to next year once Elul arrives) |
+| `GET /` | the site + year picker (defaults to next year once Elul arrives) |
 | `GET /luach/{year}.pdf` | the 2-page calendar |
 | `GET /luach/{year}/poster.pdf` | the 4×A4 poster |
 
 Generated PDFs are cached in `./cache/` and served from disk on later hits
 (~0.6 s cold, ~2 ms cached). Years outside 5700–5900 return 404.
+
+The page lives in `templates/index.html` and is read per request, so edits show
+up without a restart.
+
+### Haskamos
+
+`HASKAMOS` in `page.py` is an empty list, and the site shows an honest
+"to be added" placeholder. Add a Rav only once he has actually seen the luach and
+agreed to be named — then the section renders itself:
+
+```python
+HASKAMOS = [
+    {'name': '...', 'role': '...', 'words': '...'},   # words optional
+]
+```
+
+## Static export
+
+```bash
+python3 export_static.py              # the years the picker offers
+python3 export_static.py 5786 5795    # an explicit range
+```
+
+Pre-generates every year's PDFs and writes a self-contained copy of the site to
+`./dist/` — plain files, no server:
+
+```
+dist/index.html                       the page, links pointing at local files
+dist/luach/Luach_Tahara_5787.pdf      + _poster.pdf, one pair per year
+dist/fonts/                           Frank Ruhl Libre
+dist/diagrams/*.svg                   the two diagrams as standalone images
+```
+
+Both the live service and this export render the **same** `templates/index.html`
+through `page.py`, so they cannot drift.
+
+### Publishing on Google Sites
+
+Google Sites runs no server code, so it can never generate a PDF on demand —
+which is exactly what the static export is for.
+
+1. `python3 export_static.py`
+2. Upload `dist/luach/*.pdf` to Google Drive and share them *anyone with the
+   link*.
+3. Build the page in Sites and link each year's button to its Drive file.
+   `dist/diagrams/*.svg` are the two explainer diagrams, ready to insert as
+   images.
+
+Sites' editor will not accept the page's own CSS, so the layout has to be
+rebuilt with its blocks — the copy, the diagrams and the PDFs all carry over.
+To keep the design exactly as built, host `dist/` on a static host instead
+(GitHub Pages, Netlify, Cloudflare Pages) and link to it from Sites.
+
+## Deploying the live service
+
+```bash
+docker build -t tahara-luach .
+docker run -p 8000:8000 -v tahara-cache:/app/cache tahara-luach
+```
+
+Everything it needs is vendored, so it runs anywhere that takes a container —
+no system fonts, no external services, no database. The volume just keeps the
+generated PDFs across restarts; without it they rebuild on demand.
+
+Use this rather than the static export when you want any year on demand instead
+of a fixed set.
 
 ## Printing
 
@@ -69,7 +138,11 @@ content lines up, then tape.
 |---|---|
 | `build.py` | generates the 2-page calendar for a given Hebrew year |
 | `tile.py` | splits page 1 into a 4×A4 poster (A2) |
-| `app.py` | web front end — year picker, generates and caches on demand |
+| `app.py` | web service — serves the site, generates and caches the PDFs |
+| `page.py` | renders the page; shared by the service and the static export |
+| `templates/index.html` | the public page (Hebrew/English, RTL) |
+| `export_static.py` | builds `dist/` — the site as plain files, no server |
+| `Dockerfile` | container for deploying the live service |
 | `verify.py` | checks the column-alignment invariant the luach is built on |
 | `hebyear.py` | Hebrew year in gimatria, shared by `build.py` and `app.py` |
 | `fonts/` | vendored Frank Ruhl Libre (Hebrew, OFL) + DejaVu (Latin/mono) |

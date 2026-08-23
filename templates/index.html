@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לוח טהרה — להורדה ולהדפסה</title>
+<meta name="description" content="לוח טהרה להדפסה לכל שנה. לרישום ימי הראיה, הפסק טהרה וטבילה, ולסימון ימי הוסת. מופץ לזכות הרבים.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%235A6B7C'/><rect x='6' y='7' width='20' height='9' rx='2' fill='%23EDEFF2'/><rect x='6' y='16' width='20' height='9' rx='2' fill='%23fff'/></svg>">
+
+<style>
+  @font-face { font-family:'FrankRuhl'; src:url('{{FONTS}}/FrankRuhlLibre-Regular.ttf');
+               font-weight:400; font-display:swap; }
+  @font-face { font-family:'FrankRuhl'; src:url('{{FONTS}}/FrankRuhlLibre-Bold.ttf');
+               font-weight:700; font-display:swap; }
+
+  :root{
+    --ink:#2F3942; --soft:#5c666f; --navy:#1A237E; --slate:#5A6B7C;
+    --paper:#FBFAF7; --card:#ffffff; --line:#DCE0E4; --rule:#C2C7CD;
+    --tan:#F2E8D6; --tan-dp:#E8D9BE; --cream:#FFF9DA; --gold:#A04000;
+    --maroon:#7A3B3B; --night:#EDEFF2;
+    --he:'FrankRuhl','Frank Ruhl Libre',Georgia,'Times New Roman',serif;
+    --en:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--he); font-size:17px; line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  .en{direction:ltr; text-align:left; font-family:var(--en);
+      font-size:14px; line-height:1.65; color:var(--soft)}
+  .wrap{max-width:1000px; margin:0 auto; padding:0 22px}
+
+  /* ---------- masthead ---------- */
+  .top{background:var(--slate); color:#fff}
+  .top .wrap{display:flex; justify-content:space-between; align-items:center;
+             padding:13px 22px; gap:14px}
+  .top b{font-size:20px; font-weight:700; letter-spacing:.01em}
+  .top span{font-family:var(--en); font-size:11px; letter-spacing:.18em; opacity:.82}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 46px; text-align:center;
+        background:linear-gradient(180deg,#fff 0%,var(--paper) 100%);
+        border-bottom:1px solid var(--line)}
+  .hero h1{font-size:46px; line-height:1.25; margin:0 0 14px; color:var(--navy);
+           font-weight:700; letter-spacing:.01em}
+  .hero .sub{font-size:19px; margin:0 auto 8px; max-width:640px; color:var(--ink)}
+  .hero .sub-en{max-width:600px; margin:0 auto 30px; text-align:center; direction:ltr;
+                font-family:var(--en); font-size:14.5px; color:var(--soft)}
+  .rule-orn{width:120px; height:1px; background:var(--rule); margin:26px auto;
+            position:relative}
+  .rule-orn::after{content:'✦'; position:absolute; top:-12px; left:50%;
+                   transform:translateX(-50%); background:var(--paper);
+                   padding:0 9px; color:var(--tan-dp); font-size:12px}
+
+  /* ---------- download panel ---------- */
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:10px;
+         padding:24px; max-width:560px; margin:0 auto;
+         box-shadow:0 1px 3px rgba(47,57,66,.05)}
+  .panel label{display:block; font-size:14px; color:var(--slate); margin-bottom:7px}
+  select{font-family:var(--he); font-size:20px; padding:11px 13px; width:100%;
+         border:1px solid var(--rule); border-radius:7px; background:#fff;
+         color:var(--ink); cursor:pointer}
+  select:focus{outline:2px solid var(--navy); outline-offset:1px}
+  .btns{display:flex; gap:11px; margin-top:15px; flex-wrap:wrap}
+  a.btn{flex:1 1 165px; text-align:center; text-decoration:none; padding:14px 16px;
+        border-radius:7px; font-size:17px; font-family:var(--he);
+        border:1px solid var(--navy); background:var(--navy); color:#fff;
+        transition:opacity .15s}
+  a.btn.alt{background:#fff; color:var(--navy)}
+  a.btn:hover{opacity:.85}
+  .panel .note{font-size:13.5px; color:var(--soft); margin:14px 0 0; line-height:1.6}
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0; border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  h2{font-size:31px; color:var(--navy); margin:0 0 6px; font-weight:700}
+  h2 + .h2en{direction:ltr; text-align:right; font-family:var(--en); font-size:12px;
+             letter-spacing:.15em; text-transform:uppercase; color:var(--slate);
+             margin:0 0 26px}
+  h3{font-size:20px; margin:0 0 8px; color:var(--navy); font-weight:700}
+  p{margin:0 0 14px}
+  .lead{font-size:18.5px}
+
+  .feature{background:var(--cream); border:1px solid var(--tan-dp); border-radius:10px;
+           padding:28px 30px}
+  .feature .punch{font-size:23px; color:var(--gold); font-weight:700; margin:18px 0 4px}
+
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:start}
+  @media(max-width:820px){ .two{grid-template-columns:1fr; gap:22px} }
+
+  figure{margin:0}
+  /* The page is dir=rtl, and in SVG that flips what text-anchor start/end mean —
+     which throws every label off. The diagrams are laid out in explicit
+     coordinates, so pin them to ltr; Hebrew inside a <text> still shapes RTL. */
+  figure svg{width:100%; height:auto; display:block; direction:ltr}
+  figcaption{font-size:13.5px; color:var(--soft); margin-top:10px; text-align:center}
+
+  /* ---------- marks table ---------- */
+  .marks{display:grid; grid-template-columns:1fr 1fr; gap:0 34px}
+  @media(max-width:820px){ .marks{grid-template-columns:1fr} }
+  .grp{font-size:14px; letter-spacing:.04em; color:var(--slate); font-weight:700;
+       border-bottom:1px solid var(--line); padding-bottom:7px; margin:22px 0 4px}
+  .mark{display:flex; gap:13px; align-items:baseline; padding:9px 0;
+        border-bottom:1px dotted var(--line)}
+  .mark .sym{flex:0 0 34px; text-align:center; font-size:20px; font-weight:700;
+             color:var(--navy)}
+  .mark .txt b{display:block; font-size:16.5px; color:var(--ink)}
+  .mark .txt span{font-size:15px; color:var(--soft)}
+
+  /* ---------- scope ---------- */
+  .scope{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+  @media(max-width:820px){ .scope{grid-template-columns:1fr} }
+  .scope > div{background:var(--card); border:1px solid var(--line);
+               border-radius:10px; padding:22px 24px}
+  .scope ul{margin:10px 0 0; padding-inline-start:22px}
+  .scope li{margin-bottom:7px; font-size:16px}
+  .scope .head{font-size:17.5px; font-weight:700; color:var(--navy)}
+
+  /* ---------- haskamos ---------- */
+  .hask{border:1px dashed var(--tan-dp); border-radius:10px; padding:30px;
+        text-align:center; background:#fff}
+  .hask .ph{color:var(--slate); font-size:17px}
+  .hask .ph-en{direction:ltr; font-family:var(--en); font-size:13.5px;
+               color:var(--soft); margin-top:6px}
+  .hask-list{display:grid; gap:16px}
+  .hask-item{background:#fff; border:1px solid var(--line); border-right:3px solid var(--tan-dp);
+             border-radius:8px; padding:20px 24px}
+  .hask-item b{display:block; font-size:19px; color:var(--navy)}
+  .hask-item .role{font-size:15px; color:var(--soft)}
+  .hask-item .words{margin-top:9px; font-size:16px}
+
+  /* ---------- print box ---------- */
+  .print{background:var(--tan); border:1px solid var(--tan-dp); border-radius:10px;
+         padding:22px 26px}
+  .print b{color:var(--gold)}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--slate); color:#e9edf1; padding:34px 0 28px; text-align:center;
+         font-size:15px; line-height:1.9}
+  footer a{color:#fff}
+  footer .ded{font-size:16px; margin-bottom:14px}
+  footer .tel{direction:ltr; display:inline-block; font-family:var(--en); font-size:15px}
+  footer .fine{font-size:12.5px; opacity:.72; margin-top:16px; font-family:var(--en);
+               direction:ltr}
+</style>
+
+<div class="top"><div class="wrap">
+  <b>לוח טהרה</b>
+  <span>TAHARA CALENDAR</span>
+</div></div>
+
+<!-- ============ hero ============ -->
+<div class="hero"><div class="wrap">
+  <h1>לוח טהרה</h1>
+  <p class="sub">
+    לוח להדפסה לרישום ימי הראיה, הפסק טהרה וטבילה — ולסימון ימי הוסת מראש.
+    שנה שלמה על גליון אחד.
+  </p>
+  <p class="sub-en">
+    A printable calendar for recording the days and marking the vesos ahead —
+    a full year on a single sheet.
+  </p>
+
+  <div class="panel">
+    <label for="y">בחר שנה</label>
+    <select id="y" onchange="upd()">{{OPTIONS}}</select>
+    <div class="btns">
+      <a class="btn"     id="pdf"    href="{{PDF_HREF}}">הורד את הלוח&nbsp;&nbsp;(A4)</a>
+      <a class="btn alt" id="poster" href="{{POSTER_HREF}}">כרזה גדולה&nbsp;&nbsp;(<bdi>4×A4</bdi>)</a>
+    </div>
+    <p class="note">
+      שני עמודים: עמוד הלוח לרישום ביד, ועמוד הוראות בלשון הקודש ובאנגלית.
+      הלוח מתחיל מחודש אלול של השנה הקודמת, כדי שאפשר להתחיל בו עוד קודם ראש השנה.
+    </p>
+  </div>
+</div></div>
+
+<!-- ============ the benefit ============ -->
+<section><div class="wrap">
+  <h2>למצוא את ימי הוסת בנקל</h2>
+  <p class="h2en">Find the vesos at a glance</p>
+
+  <div class="feature">
+    <div class="two">
+      <div>
+        <p class="lead">
+          כל שורה בלוח היא חודש אחד, וכל השורות מסודרות לפי ימי החודש —
+          יום א׳ בקצה הימני, ויום ל׳ בקצה השמאלי.
+        </p>
+        <p>
+          לכן המשבצת שמתחת לראיה — אותו מקום ממש בשורה שלמטה — היא תמיד
+          אותו יום בחודש, והיא <b>וסת החודש</b>.
+        </p>
+        <p>
+          ולפי שהחודש כ״ט או ל׳ יום, אותה משבצת עצמה היא גם
+          <b>יום הל׳ — עונה בינונית</b> בחודש חסר,
+          או <b>יום הל״א — אור זרוע</b> בחודש מלא.
+        </p>
+        <p class="punch">אין צריך לספור. די להסתכל למטה.</p>
+        <p class="en" style="margin-top:16px">
+          Every row is one month, and every row is aligned by day of month. So the
+          cell directly below a re'iyah is always the same Hebrew date — the veset
+          hachodesh — and because a month is 29 or 30 days, that same cell is also
+          day 30 (onah beinonis) or day 31 (or zarua).
+          <b>No counting. Just look down.</b>
+        </p>
+      </div>
+
+      <figure>
+        <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="שתי שורות של הלוח, והמשבצת שמתחת לראיה מסומנת">
+          <style>
+            .cw{fill:#fff;stroke:#AEB6BE;stroke-width:1.1}
+            .cn{fill:#EDEFF2}
+            .dv{stroke:#C2C7CD;stroke-width:.9}
+            /* sizes run large because the whole svg scales down on a phone */
+            .gm{font:600 14px 'FrankRuhl',serif;fill:#7C848D}
+            .mk{font:700 21px 'FrankRuhl',serif;fill:#1A237E}
+            .lb{font:700 16px 'FrankRuhl',serif;fill:#1A237E}
+            .an{font:600 14.5px 'FrankRuhl',serif;fill:#A04000}
+          </style>
+
+          <!-- row 1 : Elul -->
+          <text class="lb" x="548" y="60" text-anchor="end">אלול</text>
+          <g>
+            <rect class="cw" x="404" y="26" width="86" height="62" rx="3"/>
+            <rect class="cn" x="404.6" y="26.6" width="84.8" height="30" rx="3"/>
+            <line class="dv" x1="404" y1="57" x2="490" y2="57"/>
+            <text class="gm" x="410" y="82">ז</text>
+
+            <rect class="cw" x="310" y="26" width="86" height="62" rx="3"/>
+            <rect class="cn" x="310.6" y="26.6" width="84.8" height="30" rx="3"/>
+            <line class="dv" x1="310" y1="57" x2="396" y2="57"/>
+            <text class="gm" x="316" y="82">ח</text>
+            <text class="mk" x="353" y="79" text-anchor="middle">ר</text>
+
+            <rect class="cw" x="216" y="26" width="86" height="62" rx="3"/>
+            <rect class="cn" x="216.6" y="26.6" width="84.8" height="30" rx="3"/>
+            <line class="dv" x1="216" y1="57" x2="302" y2="57"/>
+            <text class="gm" x="222" y="82">ט</text>
+
+            <rect class="cw" x="122" y="26" width="86" height="62" rx="3"/>
+            <rect class="cn" x="122.6" y="26.6" width="84.8" height="30" rx="3"/>
+            <line class="dv" x1="122" y1="57" x2="208" y2="57"/>
+            <text class="gm" x="128" y="82">י</text>
+          </g>
+
+          <!-- the arrow -->
+          <line x1="353" y1="96" x2="353" y2="150" stroke="#A04000" stroke-width="1.6"
+                stroke-dasharray="4 3"/>
+          <path d="M353 158 l-5.5 -9 h11 z" fill="#A04000"/>
+          <text class="an" x="364" y="130">אותו מקום</text>
+
+          <!-- row 2 : Tishrei -->
+          <text class="lb" x="548" y="200" text-anchor="end">תשרי</text>
+          <g>
+            <rect class="cw" x="404" y="166" width="86" height="62" rx="3"/>
+            <rect class="cn" x="404.6" y="166.6" width="84.8" height="30" rx="3"/>
+            <line class="dv" x1="404" y1="197" x2="490" y2="197"/>
+            <text class="gm" x="410" y="222">ז</text>
+
+            <rect x="310" y="166" width="86" height="62" rx="3"
+                  fill="#FFF9DA" stroke="#A04000" stroke-width="1.9"/>
+            <rect x="311" y="167" width="84" height="30" rx="3" fill="#FFF0B5"/>
+            <line class="dv" x1="310" y1="197" x2="396" y2="197"/>
+            <text class="gm" x="316" y="222" fill="#5c4a2a">ח</text>
+            <text class="mk" x="353" y="219" text-anchor="middle" fill="#A04000">ח</text>
+
+            <rect class="cw" x="216" y="166" width="86" height="62" rx="3"/>
+            <rect class="cn" x="216.6" y="166.6" width="84.8" height="30" rx="3"/>
+            <line class="dv" x1="216" y1="197" x2="302" y2="197"/>
+            <text class="gm" x="222" y="222">ט</text>
+
+            <rect class="cw" x="122" y="166" width="86" height="62" rx="3"/>
+            <rect class="cn" x="122.6" y="166.6" width="84.8" height="30" rx="3"/>
+            <line class="dv" x1="122" y1="197" x2="208" y2="197"/>
+            <text class="gm" x="128" y="222">י</text>
+          </g>
+
+          <!-- annotations under the highlighted cell -->
+          <line x1="353" y1="236" x2="353" y2="250" stroke="#A04000" stroke-width="1"/>
+          <text class="an" x="353" y="266" text-anchor="middle">וסת החודש</text>
+          <text class="an" x="353" y="285" text-anchor="middle"
+                fill="#7A3B3B">— וגם יום הל׳ / הל״א —</text>
+        </svg>
+        <figcaption>
+          ראיה ביום ח׳ באלול. המשבצת שמתחתיה בדיוק היא ח׳ בתשרי — וסת החודש.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ the cell ============ -->
+<section><div class="wrap">
+  <h2>מבנה המשבצת</h2>
+  <p class="h2en">How each day is built</p>
+
+  <div class="two">
+    <div>
+      <p class="lead">
+        היום העברי מתחיל משקיעת החמה, ולכן כל משבצת נחלקת לשתים:
+      </p>
+      <p>
+        <b>החלק העליון — עונת לילה.</b> <b>החלק התחתון — עונת יום.</b>
+        את הסימן כותבת בתוך החלק של העונה שבה אירע הדבר.
+      </p>
+      <p>
+        בכל משבצת: יום השבוע באותיות לועזיות למעלה מימין, התאריך הלועזי
+        למעלה משמאל, והתאריך העברי למטה. הפרשה נדפסת ביום א׳ ובשבת קודש,
+        כדי לתחום את השבוע משני קצותיו.
+      </p>
+      <p class="en">
+        The Hebrew day begins at sunset, so every cell is split: the tinted upper
+        half is the night onah, the white lower half is the day onah. She writes
+        the mark inside the half it happened in.
+      </p>
+    </div>
+
+    <figure>
+      <svg viewBox="100 10 320 170" xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-label="משבצת אחת, חציה העליון עונת לילה וחציה התחתון עונת יום">
+        <style>
+          .lbl{font:600 14px 'FrankRuhl',serif;fill:#2F3942}
+          .lblen{font:600 11px sans-serif;fill:#5c666f}
+          .tiny{font:500 10px sans-serif;fill:#969FA8}
+          .gm2{font:600 15px 'FrankRuhl',serif;fill:#7C848D}
+          .mk2{font:700 21px 'FrankRuhl',serif;fill:#1A237E}
+        </style>
+        <rect x="140" y="24" width="150" height="130" rx="6"
+              fill="#fff" stroke="#5A6B7C" stroke-width="1.4"/>
+        <rect x="141" y="25" width="148" height="64" rx="6" fill="#EDEFF2"/>
+        <line x1="140" y1="89" x2="290" y2="89" stroke="#C2C7CD" stroke-width="1.1"/>
+
+        <text class="tiny" x="148" y="41">TUE</text>
+        <text class="tiny" x="282" y="41" text-anchor="end">18/08</text>
+        <text class="gm2" x="148" y="147">יח</text>
+        <text class="mk2" x="215" y="70" text-anchor="middle">ר</text>
+        <text class="mk2" x="215" y="134" text-anchor="middle">ה</text>
+
+        <line x1="290" y1="57" x2="306" y2="57" stroke="#9AA3AC" stroke-width="1"/>
+        <line x1="290" y1="121" x2="306" y2="121" stroke="#9AA3AC" stroke-width="1"/>
+        <text class="lbl" x="312" y="55">עונת לילה</text>
+        <text class="lblen" x="312" y="70">Night onah</text>
+        <text class="lbl" x="312" y="119">עונת יום</text>
+        <text class="lblen" x="312" y="134">Day onah</text>
+
+      </svg>
+    </figure>
+  </div>
+</div></section>
+
+<!-- ============ markings ============ -->
+<section><div class="wrap">
+  <h2>הסימונים</h2>
+  <p class="h2en">The markings</p>
+
+  <div class="marks">
+    <div>
+      <div class="grp">רישום — מה שכותבים בשעת מעשה</div>
+      <div class="mark"><div class="sym">ר׳</div><div class="txt">
+        <b>ראיה</b><span>כשרואה ראיה — בחלק הלילה או היום, כפי שעת הראיה.</span></div></div>
+      <div class="mark"><div class="sym">ה׳</div><div class="txt">
+        <b>הפסק טהרה</b><span>ביום שעשתה הפסק טהרה. (בשבעה נקיים אין צורך.)</span></div></div>
+      <div class="mark"><div class="sym">ט׳</div><div class="txt">
+        <b>טבילה</b><span>בליל הטבילה — בחלק הלילה.</span></div></div>
+    </div>
+    <div>
+      <div class="grp">וסתות — ימי החשש, לסמנם מראש</div>
+      <div class="mark"><div class="sym">ב׳</div><div class="txt">
+        <b>עונה בינונית ואור זרוע</b><span>יום הל׳ מן הראיה, וכן יום הל״א.</span></div></div>
+      <div class="mark"><div class="sym">ח׳</div><div class="txt">
+        <b>וסת החודש</b><span>אותו יום בחודש שראתה בחודש הקודם.</span></div></div>
+      <div class="mark"><div class="sym">פ׳</div><div class="txt">
+        <b>וסת ההפלגה</b><span>מספר ימי ההפלגה, עם המספר (כגון פ 28).</span></div></div>
+    </div>
+  </div>
+  <p style="margin-top:22px; font-size:16px; color:var(--soft)">
+    החשבון מתחיל מיום הראיה עצמו, והוא יום א׳ למנין.
+    כל הסימונים מבוארים בעמוד השני של הלוח, בלשון הקודש ובאנגלית.
+  </p>
+</div></section>
+
+<!-- ============ scope / honesty ============ -->
+<section><div class="wrap">
+  <h2>מה יש בלוח</h2>
+  <p class="h2en">What the luach does — and what it leaves to a Rav</p>
+
+  <div class="scope">
+    <div>
+      <p class="head">בלוח</p>
+      <ul>
+        <li>מקום לרישום ראיה, הפסק טהרה וטבילה</li>
+        <li>סימון ימי הוסת: עונה בינונית ואור זרוע, וסת החודש, וסת ההפלגה</li>
+        <li>שורת דוגמה מלאה, והיא חודש אלול ממש — לרישום כרגיל</li>
+        <li>תאריך עברי ולועזי, יום השבוע, פרשת השבוע וימים טובים</li>
+        <li>מקום למלא בכתב יד את הרישום מן השנה שעברה</li>
+      </ul>
+    </div>
+    <div>
+      <p class="head">אצל מורה הוראה</p>
+      <ul>
+        <li>גדרי הפרישה — כל היום או עונה אחת</li>
+        <li>דיני וסת קבוע</li>
+        <li>וסת הדילוג</li>
+        <li>מנין ימי המינימום</li>
+      </ul>
+      <p style="margin-top:12px; font-size:15.5px; color:var(--soft)">
+        דברים אלו לא נדפסו בלוח בכוונה, לפי שאין ראוי לפסוק בהם בדפוס.
+      </p>
+    </div>
+  </div>
+
+  <p class="en" style="margin-top:22px; max-width:760px">
+    The halachic content is deliberately limited to what is safe to print. Anything
+    that requires a psak — the scope of perishah, kavua veset, veset hadilug,
+    minimum-day counting — is left to a moreh horaah.
+  </p>
+</div></section>
+
+<!-- ============ haskamos ============ -->
+<section><div class="wrap">
+  <h2>הסכמות</h2>
+  <p class="h2en">Haskamos</p>
+  {{HASKAMOS}}
+</div></section>
+
+<!-- ============ download + print ============ -->
+<section id="download"><div class="wrap">
+  <h2>להורדה</h2>
+  <p class="h2en">Download</p>
+
+  <div class="two">
+    <div class="panel" style="margin:0; max-width:none">
+      <label for="y2">בחר שנה</label>
+      <select id="y2" onchange="upd2()">{{OPTIONS}}</select>
+      <div class="btns">
+        <a class="btn"     id="pdf2"    href="{{PDF_HREF}}">הורד את הלוח&nbsp;&nbsp;(A4)</a>
+        <a class="btn alt" id="poster2" href="{{POSTER_HREF}}">כרזה גדולה&nbsp;&nbsp;(<bdi>4×A4</bdi>)</a>
+      </div>
+      <p class="note">
+        הלוח — שני עמודי <bdi>A4</bdi>. הכרזה — אותו לוח מוגדל על ארבעה גליונות
+        <bdi>A4</bdi> להדביקם יחד לגודל <bdi>A2</bdi>, לתלות על הקיר.
+      </p>
+    </div>
+
+    <div class="print">
+      <p style="margin-bottom:10px"><b>להדפסה:</b></p>
+      <p style="margin-bottom:6px">
+        <bdi>A4</bdi> &nbsp;·&nbsp; לרוחב &nbsp;·&nbsp;
+        בגודל מלא <bdi>100%</bdi> — לא ״התאם לעמוד״ &nbsp;·&nbsp; צד אחד.
+      </p>
+      <p class="en" style="margin:0 0 14px">
+        A4 · Landscape · Actual size (100%, <i>not</i> fit-to-page) · single-sided.
+      </p>
+      <p style="font-size:15.5px; margin:0">
+        בכרזה — כל גליון חוזר על כשני סנטימטרים מן הגליון שלידו בשולים.
+        יש להניחם זה על זה עד שהכתב מכוון, ואז להדביק.
+      </p>
+    </div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="ded">מופץ לזכות הרבים &nbsp;·&nbsp; לעילוי נשמת הרה״צ ר׳ דוד בן הרה״ג ר׳ שמעון זצ״ל</div>
+    <div>
+      בכל ספק או דבר שאינו ברור — נכון לשאול אצל רב מורה הוראה.
+    </div>
+    <div style="margin-top:8px">
+      לשאלות: <a class="tel" href="tel:{{TEL_HREF}}">{{TEL}}</a>
+    </div>
+    <div class="fine">
+      Free to print, copy and distribute. For anything unclear or in doubt, ask a Rav.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Templated, because the live service serves PDFs from a route while the
+  // static export ships them as plain files next to this page.
+  var PDF_URL    = '{{PDF_URL}}';
+  var POSTER_URL = '{{POSTER_URL}}';
+
+  function set(a, b, y){
+    document.getElementById(a).href = PDF_URL.replace('{y}', y);
+    document.getElementById(b).href = POSTER_URL.replace('{y}', y);
+  }
+  function upd(){
+    var y = document.getElementById('y').value;
+    document.getElementById('y2').value = y;
+    set('pdf','poster',y); set('pdf2','poster2',y);
+  }
+  function upd2(){
+    var y = document.getElementById('y2').value;
+    document.getElementById('y').value = y;
+    set('pdf','poster',y); set('pdf2','poster2',y);
+  }
+  upd();
+</script>
+</html>
