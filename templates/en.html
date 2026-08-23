@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en" dir="ltr">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Printable Taharas Hamishpacha Calendar {{YEAR}} — Luach Tahara PDF</title>
@@ -31,14 +32,16 @@
       imagesizes="(max-width:1000px) 100vw, 960px" fetchpriority="high">
 <link rel="preload" as="font" type="font/ttf" href="{{FONTS}}/FrankRuhlLibre-Bold.ttf" crossorigin>
 
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230F1319'/><rect x='6' y='7' width='20' height='9' rx='1.5' fill='%23B08D4F'/><rect x='6' y='16' width='20' height='9' rx='1.5' fill='%23F5F1E8'/></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230F1319'/%3E%3Crect x='6' y='7' width='20' height='9' rx='1.5' fill='%23B08D4F'/%3E%3Crect x='6' y='16' width='20' height='9' rx='1.5' fill='%23F5F1E8'/%3E%3C/svg%3E">
 
 {{JSONLD}}
 
 <script>document.documentElement.className += ' js';</script>
 
 {{STYLE}}
+</head>
 
+<body>
 <nav id="nav"><div class="w">
   <div class="brand">Tahara Calendar</div>
   <div class="lk">
@@ -520,4 +523,5 @@
     rv.forEach(function(el){ el.classList.add('in'); });
   }
 </script>
+</body>
 </html>
