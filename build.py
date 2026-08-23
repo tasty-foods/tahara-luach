@@ -369,7 +369,7 @@ y = en_sub("Markings", y)
 y = en_group("Recording — what you write as it happens", y)
 y = en_mark("R", "Re'iyah", "When she sees re'iyah — mark it in the night or day half.", y)
 y = en_mark("H", "Hefsek Taharah", "On the day of the hefsek — mark it.  (Clean days need no mark.)", y)
-y = en_mark("M", "Tevilah", "On the night of tevilah — mark it in the night half.", y)
+y = en_mark("T", "Tevilah", "On the night of tevilah — mark it in the night half.", y)
 y -= 2
 y = en_group("Vesos — days to watch (marked ahead from the last re'iyah)", y)
 y = en_mark("B", "Onah Beinonit & Or Zarua",
@@ -380,10 +380,16 @@ y = en_line("The count starts from the day of the re'iyah itself, which is day 1
 y = en_line("On each veset be poresh the matching onah; ask a Rav for its scope.", y, 8.2)
 en_end = y
 
-y = min(he_end, en_end) - 6
+# The three closing boxes have fixed heights, and the two text columns above them
+# end wherever they end.  Split whatever vertical space is left over the four gaps
+# (above each box and below the last) so page 2 fills the sheet, instead of the
+# boxes bunching at the top with a third of the page blank underneath.
+rh, kh, nh = 48, 42, 26
+_top   = min(he_end, en_end)
+_slack = (_top - MARGIN) - (rh + kh + nh)
+GAP2   = max(10, _slack / 4.0)   # floor keeps the boxes apart if the columns grow
 
-rh = 48
-ry = y - rh
+ry = _top - GAP2 - rh
 c.setFillColor(HexColor('#FFF8E1')); c.rect(MARGIN, ry, INNER_W, rh, fill=1, stroke=0)
 c.setStrokeColor(HexColor('#A04000')); c.setLineWidth(1.0)
 c.rect(MARGIN, ry, INNER_W, rh, fill=0, stroke=1)
@@ -399,10 +405,7 @@ c.setFont('Deja', 8.2)
 c.drawString(EN_L, ry + rh - 24, "The cell directly below a re'iyah — same place, next row — is always the same")
 c.drawString(EN_L, ry + rh - 34, "Hebrew date, i.e. the Veset HaChodesh. In a 29-day month it is also day 30")
 c.drawString(EN_L, ry + rh - 44, "(Onah Beinonit); in a 30-day month it is day 31 (Or Zarua), day 30 being before it.")
-y = ry - 10
-
-kh = 42
-ky = y - kh
+ky = ry - GAP2 - kh
 c.setStrokeColor(HexColor('#5A6B7C')); c.setLineWidth(0.8)
 c.rect(MARGIN, ky, INNER_W, kh, fill=0, stroke=1)
 c.setFillColor(SUB); c.setFont(HEB_BF, hsz(9))
@@ -420,9 +423,7 @@ for i in range(3):
     c.drawRightString(fx + fw - 14, ky + 17, heb(fields_he[i]))
     c.setStrokeColor(HexColor('#9AA3AC')); c.setLineWidth(0.6)
     c.line(fx, ky + 8, fx + fw - 14, ky + 8)
-y = ky - 10
-
-nh = 26; ny = y - nh
+ny = ky - GAP2 - nh
 c.setFillColor(HexColor('#EFF3F7')); c.rect(MARGIN, ny, INNER_W, nh, fill=1, stroke=0)
 c.setStrokeColor(HexColor('#5A6B7C')); c.setLineWidth(1.0)
 c.rect(MARGIN, ny, INNER_W, nh, fill=0, stroke=1)

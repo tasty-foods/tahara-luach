@@ -144,10 +144,16 @@ refactor should be pixel-identical.
 3. Optional: A3/A2 native output, and a version with the instructions page omitted.
 4. Optional: other languages for the instructions page (Yiddish).
 
-### Open questions on page 2
+## Page 2 layout
 
-* The English marking letters mirror the Hebrew ones — ר→R, ה→H, ב→B, ח→C, פ→P —
-  but **tevilah is ט in Hebrew and "M" in English**. Either it should be T, or the
-  M is deliberate (M for mikvah) and worth a note. Not changed without a decision.
-* The bottom ~30% of page 2 is empty once the boxes are laid out. Room for more
-  content, or the blocks could be spaced out to fill the page.
+The English marking letters **mirror the Hebrew ones** — ר→R, ה→H, ט→T, ב→B,
+ח→C, פ→P. Keep that mapping if you add a mark. (Tevilah was "M" until it was
+corrected to T; the whole point is that the English column reads as a key to the
+Hebrew letters she actually writes.)
+
+The three closing boxes — rule / carry-over / guidance — are **not** stacked with
+fixed gaps. Their heights are fixed (`rh, kh, nh`) and whatever vertical space is
+left below the two text columns is divided into four equal gaps (`GAP2`): above
+each box and below the last. So the page fills the sheet at any content length,
+and adding a line to the columns just tightens the gaps instead of leaving a
+third of the page blank. Currently that works out to ~27pt each.
