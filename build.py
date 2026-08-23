@@ -113,7 +113,7 @@ YOM_TOV = {(7,1),(7,2),(7,10),(7,15),(7,16),(7,22),(7,23),
            (1,15),(1,16),(1,21),(1,22),(3,6),(3,7)}
 YT_LABEL = {'ראש השנה':'ר״ה','יום כיפור':'יו״כ','סוכות':'סוכות',
             'שמיני עצרת':'שמ״ע','שמחת תורה':'שמח״ת','פסח':'פסח','שבועות':'שבועות'}
-SAMPLE_ANN = {(4,'day'):'ב',(5,'day'):'פ 28',(7,'day'):'ח',
+SAMPLE_ANN = {(4,'day'):'ב',(5,'day'):'ב',(6,'day'):'פ 28',(7,'day'):'ח',
               (8,'night'):'ר',(9,'day'):'ר',(10,'day'):'ה',(17,'night'):'ט'}
 
 INTRA, EDGE, V_INSET, RAD = 0.3, 0.6, 0.4, 1.6
@@ -348,8 +348,8 @@ y = he_mark("ה'", 'הפסק טהרה', "ביום שעשתה הפסק טהרה �
 y = he_mark("ט'", 'טבילה', "בליל הטבילה — אות ט' בחלק הלילה.", y)
 y -= 2
 y = he_group('וסתות — ימי החשש (לסמנם מראש מן הראיה האחרונה)', y)
-y = he_mark("ב'", 'עונה בינונית ואור זרוע',
-            'יום הל\' מן הראיה — אות ב\'; וכן יום הל"א — עונת אור זרוע.', y)
+y = he_mark("ב'", 'יום הל\' ויום הל"א',
+            'מיום הראיה: יום הל\' ויום הל"א — שניהם ימי חשש, לסמן שניהם.', y)
 y = he_mark("ח'", 'וסת החודש', "אותו יום בחודש שראתה בחודש הקודם — אות ח'.", y)
 y = he_mark("פ'", 'וסת ההפלגה', 'מספר ימי ההפלגה — אות פ\' עם המספר (כגון "פ 28").', y)
 y = he_line("החשבון מתחיל מיום הראיה עצמו, והוא יום א' למנין.", y, 8.2)
@@ -372,8 +372,8 @@ y = en_mark("H", "Hefsek Taharah", "On the day of the hefsek — mark it.  (Clea
 y = en_mark("T", "Tevilah", "On the night of tevilah — mark it in the night half.", y)
 y -= 2
 y = en_group("Vesos — days to watch (marked ahead from the last re'iyah)", y)
-y = en_mark("B", "Onah Beinonit & Or Zarua",
-            "Day 30 from the re'iyah — and day 31, the Or Zarua.", y)
+y = en_mark("B", "Day 30 and day 31",
+            "Counting from the re'iyah itself: mark both days.", y)
 y = en_mark("C", "Veset HaChodesh", "The same Hebrew date as the previous re'iyah.", y)
 y = en_mark("P", "Haflagah", 'The interval in days — mark it with the number (e.g. "28").', y)
 y = en_line("The count starts from the day of the re'iyah itself, which is day 1.", y, 8.2)
@@ -399,12 +399,12 @@ c.setFont('Deja-B', 9.5)
 c.drawString(EN_L, ry + rh - 12, "The rule of this luach — finding the veset days at a glance")
 c.setFillColor(BODY); c.setFont(HEB_F, hsz(8.2))
 c.drawRightString(HE_R, ry + rh - 24, heb('המשבצת שמתחת לראיה — אותו מקום בשורה הבאה — היא תמיד אותו יום בחודש, והיא וסת החודש.'))
-c.drawRightString(HE_R, ry + rh - 34, heb('ולפי שהחודש כ"ט או ל\' יום: בחודש חסר היא גם יום הל\' (עונה בינונית),'))
-c.drawRightString(HE_R, ry + rh - 44, heb('ובחודש מלא היא יום הל"א (אור זרוע), ויום הל\' הוא היום שלפניו.'))
+c.drawRightString(HE_R, ry + rh - 34, heb('בחודש חסר היא יום הל\' מן הראיה, ויום הל"א הוא המשבצת שמשמאלה;'))
+c.drawRightString(HE_R, ry + rh - 44, heb('ובחודש מלא היא יום הל"א, ויום הל\' הוא המשבצת שמימינה. ויש לסמן שניהם.'))
 c.setFont('Deja', 8.2)
 c.drawString(EN_L, ry + rh - 24, "The cell directly below a re'iyah — same place, next row — is always the same")
-c.drawString(EN_L, ry + rh - 34, "Hebrew date, i.e. the Veset HaChodesh. In a 29-day month it is also day 30")
-c.drawString(EN_L, ry + rh - 44, "(Onah Beinonit); in a 30-day month it is day 31 (Or Zarua), day 30 being before it.")
+c.drawString(EN_L, ry + rh - 34, "Hebrew date, i.e. the Veset HaChodesh. In a 29-day month it is day 30 and day 31")
+c.drawString(EN_L, ry + rh - 44, "is the cell left of it; in a 30-day month it is day 31, day 30 right of it. Mark both.")
 ky = ry - GAP2 - kh
 c.setStrokeColor(HexColor('#5A6B7C')); c.setLineWidth(0.8)
 c.rect(MARGIN, ky, INNER_W, kh, fill=0, stroke=1)

@@ -14,8 +14,9 @@ Hashana; that row also carries the worked example (דוגמה).
 
 Every row is aligned by day-of-month, so the cell **directly below** a re'iyah is always
 the same Hebrew date — the **וסת החודש**. And because a month is 29 or 30 days, that same
-cell is also the **30th day (עונה בינונית)** in a 29-day month, or the **31st (אור זרוע)**
-in a 30-day month. That makes the vesos findable at a glance instead of by counting.
+cell is also the **30th day** of the count in a 29-day month, or the **31st** in a
+30-day month — with the other of the two in the cell beside it. That makes the vesos
+findable at a glance instead of by counting.
 
 ## Install & run
 

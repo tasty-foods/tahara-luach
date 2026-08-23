@@ -25,8 +25,8 @@ Because every row is aligned by day-of-month, the cell **directly below** a re'i
 always the **same Hebrew date = וסת החודש**. And since a month is 29 or 30 days, that
 same cell is also:
 
-* **chodesh chaser (29 days)** → day 30 of the count = **עונה בינונית**
-* **chodesh malei (30 days)** → day 31 = **עונת אור זרוע**, and day 30 is the day before it
+* **chodesh chaser (29 days)** → day 30 of the count; day 31 is the next cell along
+* **chodesh malei (30 days)** → day 31 of the count; day 30 is the cell before it
 
 Verified against a full year: 0 mismatches. This column alignment *is* the feature of
 this luach — it's why finding the vesos is easy. **Never reflow the grid into a
@@ -70,7 +70,7 @@ deliberately **not** colored — earlier versions were too busy.
 Included on page 2, in two groups:
 
 * **רישום (as it happens):** ר׳ ראיה · ה׳ הפסק טהרה · ט׳ טבילה
-* **וסתות (marked ahead):** ב׳ עונה בינונית **ואור זרוע (יום הל״א)** · ח׳ וסת החודש · פ׳ וסת ההפלגה
+* **וסתות (marked ahead):** ב׳ **יום הל׳ ויום הל״א — שניהם** · ח׳ וסת החודש · פ׳ וסת ההפלגה
 * the count starts from the day of the re'iyah itself = day 1
 * on each veset, perishah in the matching onah — **scope left to a מורה הוראה**
 * a fill-in-by-hand box carrying last year's data forward (last re'iyah, last haflagah, kavua veset)
@@ -150,6 +150,11 @@ The English marking letters **mirror the Hebrew ones** — ר→R, ה→H, ט→
 ח→C, פ→P. Keep that mapping if you add a mark. (Tevilah was "M" until it was
 corrected to T; the whole point is that the English column reads as a key to the
 Hebrew letters she actually writes.)
+
+**ב׳ is now the odd one out.** It began as ב for **ב**ינונית, but the mark is no
+longer named after a shita — it is just "יום הל׳ ויום הל״א", both of which are
+marked. The letter is kept anyway, because women carrying over a luach from a
+previous year already know it. Don't "fix" it to a letter matching the new name.
 
 The three closing boxes — rule / carry-over / guidance — are **not** stacked with
 fixed gaps. Their heights are fixed (`rh, kh, nh`) and whatever vertical space is

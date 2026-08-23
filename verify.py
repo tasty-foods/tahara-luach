@@ -5,9 +5,10 @@ The grid is one row per month, aligned by day-of-month.  So the cell *directly
 below* a re'iyah is the same Hebrew date in the next month — the וסת החודש.
 And because a month is 29 or 30 days, that same cell is also:
 
-    chodesh chaser (29 days) -> day 30 of the count = עונה בינונית
-    chodesh malei  (30 days) -> day 31 of the count = עונת אור זרוע
-                                (and day 30 is the cell before it)
+    chodesh chaser (29 days) -> day 30 of the count (day 31 is the next cell)
+    chodesh malei  (30 days) -> day 31 of the count (day 30 is the cell before)
+
+Both days are marked; the luach names neither after a particular shita.
 
 The count starts from the day of the re'iyah itself = day 1, so the day number
 of a later date d relative to re'iyah r is (d - r) + 1 in real days.
@@ -78,9 +79,9 @@ def check_year(year):
 
             # 3. and that lands on the right vesos concept
             if mlen == 29 and count != 30:
-                fails.append(f"{year} {hm}/{day}: chodesh chaser but not onah beinonis")
+                fails.append(f"{year} {hm}/{day}: chodesh chaser but cell below is not day 30")
             if mlen == 30 and count != 31:
-                fails.append(f"{year} {hm}/{day}: chodesh malei but not or zarua")
+                fails.append(f"{year} {hm}/{day}: chodesh malei but cell below is not day 31")
 
     return fails
 
