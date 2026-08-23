@@ -4,12 +4,7 @@
     {
       "name": "luach-web",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "uvicorn", "app:app", "--port", "8077", "--reload",
-                      "--reload-dir", ".", "--reload-include", "*.py",
-                      "--reload-include", "*.html",
-                      "--reload-exclude", "dist/*",
-                      "--reload-exclude", "cache/*",
-                      "--reload-exclude", "out/*"],
+      "runtimeArgs": ["-m", "uvicorn", "app:app", "--port", "8077"],
       "port": 8077
     }
   ]

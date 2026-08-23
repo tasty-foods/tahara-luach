@@ -7,639 +7,751 @@
 <meta property="og:title" content="לוח טהרה — שנה שלמה על גליון אחד">
 <meta property="og:description" content="לוח להדפסה לרישום ולסימון ימי הוסת. חנם, לזכות הרבים.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%2316205C'/><rect x='6' y='7' width='20' height='9' rx='2' fill='%23EFE3CC'/><rect x='6' y='16' width='20' height='9' rx='2' fill='%23fff'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230F1319'/><rect x='6' y='7' width='20' height='9' rx='1.5' fill='%23B08D4F'/><rect x='6' y='16' width='20' height='9' rx='1.5' fill='%23F5F1E8'/></svg>">
+
+<script>document.documentElement.className += ' js';</script>
 
 <style>
-  @font-face { font-family:'FrankRuhl'; src:url('{{FONTS}}/FrankRuhlLibre-Regular.ttf');
-               font-weight:400; font-display:swap; }
-  @font-face { font-family:'FrankRuhl'; src:url('{{FONTS}}/FrankRuhlLibre-Bold.ttf');
-               font-weight:700; font-display:swap; }
+  @font-face{font-family:'FR'; src:url('{{FONTS}}/FrankRuhlLibre-Regular.ttf');
+             font-weight:400; font-display:swap}
+  @font-face{font-family:'FR'; src:url('{{FONTS}}/FrankRuhlLibre-Bold.ttf');
+             font-weight:700; font-display:swap}
 
   :root{
-    --ink:#2A3138; --soft:#5b6670; --navy:#16205C; --slate:#55636F;
-    --paper:#FBF8F2; --card:#fff; --line:#E4DFD5; --rule:#CFC8BA;
-    --tan:#EFE3CC; --frame:#C9A961; --cream:#FDF6DE; --gold:#9A6B22;
-    --maroon:#7A3B3B;
-    --he:'FrankRuhl','Frank Ruhl Libre',Georgia,'Times New Roman',serif;
-    --en:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-    --shadow:0 1px 2px rgba(42,49,56,.04), 0 8px 24px rgba(42,49,56,.06);
+    /* A sefer binding: ink, bone, antique gold, oxblood. Four colours, used
+       with conviction — the restraint is the point. */
+    --ink:#0F1319; --ink-2:#161C26; --ink-3:#232B38;
+    --bone:#F5F1E8; --bone-2:#EBE4D6; --bone-3:#DED5C2;
+    --gold:#B08D4F; --gold-lt:#D6BB84; --oxblood:#7B3030;
+    --on-dark:#C3CAD6; --on-dark-dim:#8791A1;
+    --on-bone:#4A4740; --on-bone-dim:#7C7669;
+
+    --d:'FR','Frank Ruhl Libre',Georgia,'Times New Roman',serif;
+    --s:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --gut:clamp(20px,5vw,40px);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0; background:var(--paper); color:var(--ink);
-       font-family:var(--he); font-size:17.5px; line-height:1.8;
-       -webkit-font-smoothing:antialiased}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  body{margin:0; background:var(--bone); color:var(--on-bone);
+       font-family:var(--d); font-size:18px; line-height:1.75;
+       -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
   img{max-width:100%; height:auto; display:block}
-  .en{direction:ltr; text-align:left; font-family:var(--en);
-      font-size:14px; line-height:1.65; color:var(--soft)}
-  .wrap{max-width:1060px; margin:0 auto; padding:0 22px}
-  .narrow{max-width:780px}
+  a{color:inherit}
 
-  /* ---------- nav ---------- */
-  nav{position:sticky; top:0; z-index:50; background:rgba(251,248,242,.94);
-      backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex; align-items:center; justify-content:space-between;
-            gap:16px; padding-top:11px; padding-bottom:11px}
-  nav .brand{font-size:19px; font-weight:700; color:var(--navy); white-space:nowrap}
-  nav .links{display:flex; gap:22px; align-items:center; font-size:15.5px}
-  nav .links a{color:var(--slate); text-decoration:none}
-  nav .links a:hover{color:var(--navy)}
-  nav .go{background:var(--navy); color:#fff !important; text-decoration:none;
-          padding:8px 17px; border-radius:6px; font-size:15.5px; white-space:nowrap}
-  @media(max-width:760px){ nav .links a:not(.go){display:none} }
+  .w{max-width:1160px; margin:0 auto; padding-inline:var(--gut)}
+  .w-nar{max-width:820px; margin:0 auto; padding-inline:var(--gut)}
 
-  /* ---------- hero ---------- */
-  .hero{padding:58px 0 0; text-align:center; position:relative}
-  .shaar{border:1px solid var(--frame); border-radius:3px; padding:36px 30px 32px;
-         position:relative; background:#fff}
-  .shaar::after{content:''; position:absolute; inset:5px; border:1px solid var(--frame);
-                opacity:.38; border-radius:2px; pointer-events:none}
-  .eyebrow{font-size:15px; letter-spacing:.13em; color:var(--gold); margin:0 0 10px}
-  .hero h1{font-size:56px; line-height:1.15; margin:0 0 16px; color:var(--navy);
-           font-weight:700}
-  .hero .promise{font-size:23px; line-height:1.6; margin:0 auto 10px; max-width:600px}
-  .hero .promise b{color:var(--gold)}
-  .hero .promise-en{direction:ltr; font-family:var(--en); font-size:15px;
-                    color:var(--soft); max-width:540px; margin:0 auto 4px}
-  .trust{display:flex; gap:10px 26px; justify-content:center; flex-wrap:wrap;
-         font-size:15px; color:var(--slate); margin-top:24px}
-  .trust span{display:inline-flex; align-items:center; gap:7px}
-  .trust svg{flex:none; color:var(--gold)}
+  /* ---- micro-label: letterspaced latin, the one sans in the design ---- */
+  .lbl{font-family:var(--s); font-size:10.5px; letter-spacing:.24em;
+       text-transform:uppercase; color:var(--gold); direction:ltr;
+       text-align:right; margin:0 0 18px; font-weight:600}
+  .dark .lbl{color:var(--gold-lt)}
 
-  .cta{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:26px}
-  a.btn{text-decoration:none; padding:14px 26px; border-radius:7px; font-size:17.5px;
-        font-family:var(--he); border:1px solid var(--navy); background:var(--navy);
-        color:#fff; transition:transform .12s, box-shadow .12s;
-        box-shadow:0 2px 8px rgba(22,32,92,.18)}
-  a.btn.alt{background:#fff; color:var(--navy); box-shadow:none}
-  a.btn:hover{transform:translateY(-1px); box-shadow:0 4px 14px rgba(22,32,92,.22)}
-  a.btn.wide{display:block; width:100%; text-align:center; padding:15px 16px}
+  /* ---- section numeral: the luach's own alphabet ---- */
+  .num{display:flex; align-items:center; gap:14px; margin:0 0 26px}
+  .num i{font-style:normal; font-size:15px; color:var(--gold); flex:none;
+         width:34px; height:34px; border:1px solid var(--gold); border-radius:50%;
+         display:flex; align-items:center; justify-content:center; opacity:.9}
+  .num hr{flex:1; border:0; border-top:1px solid var(--bone-3); margin:0}
+  .dark .num hr{border-top-color:rgba(214,187,132,.22)}
 
-  .shot{margin:46px auto 0; max-width:960px; padding:0 22px}
-  .shot img{border:1px solid var(--rule); border-radius:4px; box-shadow:var(--shadow)}
-  .shot figcaption{font-size:14px; color:var(--soft); margin-top:13px; text-align:center}
+  h2{font-size:clamp(30px,4.4vw,50px); line-height:1.22; font-weight:700;
+     color:var(--ink); margin:0 0 18px; letter-spacing:.005em}
+  .dark h2{color:var(--bone)}
+  h3{font-size:22px; margin:0 0 6px; color:var(--ink); font-weight:700}
+  .dark h3{color:var(--bone)}
+  p{margin:0 0 16px}
+  .lede{font-size:clamp(19px,2.1vw,23px); line-height:1.68; color:var(--on-bone)}
+  .dark .lede{color:var(--on-dark)}
+  .en{direction:ltr; text-align:left; font-family:var(--s); font-size:14px;
+      line-height:1.7; color:var(--on-bone-dim)}
+  .dark .en{color:var(--on-dark-dim)}
 
-  /* ---------- sections ---------- */
-  section{padding:74px 0; scroll-margin-top:62px}
-  .alt-bg{background:#fff; border-block:1px solid var(--line)}
-  h2{font-size:35px; line-height:1.3; color:var(--navy); margin:0 0 6px; font-weight:700}
-  .h2en{direction:ltr; text-align:right; font-family:var(--en); font-size:11.5px;
-        letter-spacing:.17em; text-transform:uppercase; color:var(--gold); margin:0 0 30px}
-  p{margin:0 0 15px}
-  .lead{font-size:19.5px; line-height:1.75}
+  section{padding:clamp(72px,10vw,124px) 0; scroll-margin-top:70px}
+  .dark{background:var(--ink); color:var(--on-dark); position:relative;
+        overflow:hidden}
+  .dark::before{content:''; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(90% 60% at 70% 0%, rgba(176,141,79,.10), transparent 60%)}
+  .dark > *{position:relative}
 
-  /* ---------- detail strip ---------- */
-  .detail{background:var(--navy); color:#EDEFF4; padding:64px 0}
-  .detail h2{color:#fff}
-  .detail .h2en{color:#C9A961}
-  .detail p{color:#C7CEDA}
-  .detail .shotwrap{background:#fff; border-radius:5px; padding:9px;
-                    box-shadow:0 10px 34px rgba(0,0,0,.28); margin-top:8px;
-                    overflow-x:auto}
-  .detail .shotwrap img{min-width:640px; border-radius:2px}
-  .detail .keys{display:flex; gap:12px 30px; flex-wrap:wrap; margin-top:24px;
-                font-size:15.5px; color:#C7CEDA}
-  .detail .keys b{color:#fff}
+  /* ---- buttons ---- */
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px;
+       font-family:var(--d); font-size:18px; text-decoration:none;
+       padding:16px 32px; border-radius:2px; border:1px solid var(--gold);
+       background:var(--gold); color:var(--ink); font-weight:700;
+       transition:background .18s, color .18s, transform .18s}
+  .btn:hover{background:var(--gold-lt); transform:translateY(-1px)}
+  .btn.ghost{background:transparent; color:var(--gold-lt); font-weight:400}
+  .btn.ghost:hover{background:rgba(176,141,79,.12); color:var(--gold-lt)}
+  .bone .btn.ghost{color:var(--ink); border-color:var(--bone-3)}
+  .btn.full{width:100%}
 
-  /* ---------- features ---------- */
-  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
-  @media(max-width:900px){ .grid3{grid-template-columns:repeat(2,1fr)} }
-  @media(max-width:600px){ .grid3{grid-template-columns:1fr} }
-  .feat{background:var(--paper); border:1px solid var(--line); border-radius:9px;
-        padding:24px 22px}
-  .feat .ic{color:var(--gold); margin-bottom:12px}
-  .feat b{display:block; font-size:19px; color:var(--navy); margin-bottom:5px}
-  .feat span{font-size:16px; color:var(--soft); line-height:1.7}
+  /* ---- nav ---- */
+  nav{position:fixed; inset-inline:0; top:0; z-index:60;
+      transition:background .3s, border-color .3s, backdrop-filter .3s;
+      border-bottom:1px solid transparent}
+  nav .w{display:flex; align-items:center; justify-content:space-between;
+         gap:18px; height:64px}
+  nav .brand{font-size:20px; font-weight:700; color:var(--bone);
+             white-space:nowrap; transition:color .3s; letter-spacing:.02em}
+  nav .lk{display:flex; gap:30px; align-items:center; font-size:16px}
+  nav .lk a{color:var(--on-dark); text-decoration:none; transition:color .2s}
+  nav .lk a:hover{color:var(--gold-lt)}
+  nav .lk .cta{color:var(--ink); background:var(--gold); padding:9px 20px;
+               border-radius:2px; font-weight:700; font-size:16px}
+  nav .lk .cta:hover{color:var(--ink); background:var(--gold-lt)}
+  nav.stuck{background:rgba(15,19,25,.93); backdrop-filter:blur(10px);
+            border-bottom-color:rgba(214,187,132,.16)}
+  @media(max-width:820px){ nav .lk a:not(.cta){display:none} }
 
-  /* ---------- the alignment feature ---------- */
-  .keybox{background:var(--cream); border:1px solid var(--frame); border-radius:10px;
-          padding:30px 32px}
-  .keybox .punch{font-size:25px; color:var(--gold); font-weight:700; margin:20px 0 4px}
-  .two{display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center}
-  @media(max-width:860px){ .two{grid-template-columns:1fr; gap:24px} }
+  /* ---- hero ---- */
+  .hero{background:var(--ink); color:var(--on-dark); padding:150px 0 0;
+        position:relative; overflow:hidden; text-align:center}
+  .hero::before{content:''; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(75% 48% at 50% 4%, rgba(176,141,79,.16), transparent 62%)}
+  .hero > *{position:relative}
+  /* Hebrew does not take wide tracking — it just falls apart. The date line
+     stays in the display face with modest spacing; only the Latin numeral,
+     which does take it, is tracked out. */
+  .hero .yr{font-size:16px; letter-spacing:.05em; color:var(--gold); margin:0 0 28px}
+  .hero .yr bdi{font-family:var(--s); font-size:12.5px; letter-spacing:.28em}
+  .hero h1{font-size:clamp(52px,10.5vw,116px); line-height:1.02; font-weight:700;
+           color:var(--bone); margin:0 0 26px; letter-spacing:.02em}
+  .hero .pr{font-size:clamp(20px,2.7vw,29px); line-height:1.55; color:var(--bone-2);
+            max-width:660px; margin:0 auto 12px}
+  .hero .pr b{color:var(--gold-lt); font-weight:700}
+  .hero .pr-en{font-family:var(--s); direction:ltr; font-size:14.5px;
+               color:var(--on-dark-dim); max-width:520px; margin:0 auto}
+  .hero .acts{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
+              margin-top:38px}
+  .facts{display:flex; gap:12px 34px; justify-content:center; flex-wrap:wrap;
+         margin-top:34px; font-family:var(--s); font-size:12.5px;
+         letter-spacing:.06em; color:var(--on-dark-dim)}
+  .facts span{display:inline-flex; align-items:center; gap:8px}
+  .facts b{color:var(--gold); font-weight:700}
+
+  /* the sheet, presented as an object */
+  .sheet{margin:clamp(52px,7vw,86px) auto -1px; max-width:1000px;
+         padding-inline:var(--gut)}
+  .sheet img{border:1px solid rgba(214,187,132,.30); border-radius:2px;
+             box-shadow:0 40px 90px rgba(0,0,0,.55), 0 4px 14px rgba(0,0,0,.4)}
+  .sheet figcaption{font-family:var(--s); font-size:12px; letter-spacing:.05em;
+                    color:var(--on-dark-dim); margin-top:18px; padding-bottom:clamp(56px,7vw,90px)}
+
+  /* ---- specimen (the zoomed row) ---- */
+  .spec{background:var(--bone-2); border-block:1px solid var(--bone-3)}
+  .spec .frame{background:#fff; padding:10px; border:1px solid var(--bone-3);
+               box-shadow:0 22px 50px rgba(15,19,25,.13); overflow-x:auto}
+  .spec .frame img{min-width:660px}
+  .legend{display:flex; gap:10px 26px; flex-wrap:wrap; margin-top:26px;
+          font-size:16px; color:var(--on-bone-dim)}
+  .legend span{display:inline-flex; align-items:baseline; gap:8px}
+  .legend b{color:var(--oxblood); font-size:19px; font-weight:700}
+
+  /* ---- editorial rows (replaces feature cards) ---- */
+  .rows{border-top:1px solid var(--bone-3)}
+  .dark .rows{border-top-color:rgba(214,187,132,.18)}
+  .row{display:grid; grid-template-columns:64px 1fr 1.15fr; gap:clamp(14px,3vw,40px);
+       padding:30px 0; border-bottom:1px solid var(--bone-3); align-items:baseline}
+  .dark .row{border-bottom-color:rgba(214,187,132,.18)}
+  .row .ix{font-family:var(--s); font-size:11px; letter-spacing:.16em;
+           color:var(--gold); direction:ltr; text-align:right; padding-top:6px}
+  .row h3{margin:0}
+  .row p{margin:0; font-size:17px; color:var(--on-bone-dim)}
+  .dark .row p{color:var(--on-dark-dim)}
+  @media(max-width:760px){
+    .row{grid-template-columns:1fr; gap:6px; padding:24px 0}
+    .row .ix{padding-top:0}
+  }
+
+  /* ---- split: text + figure ---- */
+  .split{display:grid; grid-template-columns:1fr 1.05fr; gap:clamp(28px,5vw,64px);
+         align-items:center}
+  @media(max-width:900px){ .split{grid-template-columns:1fr; gap:30px} }
   figure{margin:0}
-  /* The page is dir=rtl, and in SVG that flips what text-anchor start/end mean —
-     which throws every label off. The diagrams use explicit coordinates, so pin
-     them to ltr; Hebrew inside a <text> still shapes RTL. */
+  /* dir=rtl flips what text-anchor start/end mean in SVG, which throws every
+     label off; the diagram uses explicit coordinates, so pin it to ltr.
+     Hebrew inside a <text> still shapes RTL. */
   figure svg{width:100%; height:auto; display:block; direction:ltr}
-  figcaption{font-size:14px; color:var(--soft); margin-top:11px; text-align:center}
+  .plate{background:var(--bone); border:1px solid var(--bone-3); padding:26px 24px;
+         box-shadow:0 26px 60px rgba(0,0,0,.34)}
+  .plate figcaption{font-size:15px; color:var(--on-bone-dim); margin-top:14px;
+                    text-align:center}
+  .punch{font-size:clamp(23px,3.1vw,33px); line-height:1.4; color:var(--gold-lt);
+         font-weight:700; margin:26px 0 0}
 
-  /* ---------- steps ---------- */
-  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:26px}
-  @media(max-width:800px){ .steps{grid-template-columns:1fr} }
-  .step .n{width:38px; height:38px; border-radius:50%; background:var(--navy);
-           color:#fff; display:flex; align-items:center; justify-content:center;
-           font-size:18px; font-weight:700; margin-bottom:14px}
-  .step b{display:block; font-size:21px; color:var(--navy); margin-bottom:5px}
-  .step span{font-size:16.5px; color:var(--soft)}
+  /* ---- pages ---- */
+  .pair{display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px,3.5vw,40px)}
+  @media(max-width:800px){ .pair{grid-template-columns:1fr} }
+  .pair a{text-decoration:none; display:block}
+  .pair img{border:1px solid var(--bone-3);
+            box-shadow:0 18px 44px rgba(15,19,25,.14); transition:transform .25s}
+  .pair a:hover img{transform:translateY(-3px)}
+  .pair .cap{margin-top:16px; font-size:18px; color:var(--ink); font-weight:700}
+  .pair .cap em{display:block; font-style:normal; font-size:15.5px;
+                color:var(--on-bone-dim); font-weight:400; margin-top:2px}
 
-  /* ---------- pages preview ---------- */
-  .pages{display:grid; grid-template-columns:1fr 1fr; gap:26px}
-  @media(max-width:800px){ .pages{grid-template-columns:1fr} }
-  .pages a{display:block; text-decoration:none; color:inherit}
-  .pages img{border:1px solid var(--rule); border-radius:4px; box-shadow:var(--shadow);
-             transition:transform .15s}
-  .pages a:hover img{transform:translateY(-2px)}
-  .pages .cap{font-size:16.5px; margin-top:13px; text-align:center; color:var(--navy)}
-  .pages .cap span{display:block; font-size:14.5px; color:var(--soft)}
-
-  /* ---------- marks ---------- */
-  .marks{display:grid; grid-template-columns:1fr 1fr; gap:0 38px}
+  /* ---- marks ---- */
+  .marks{display:grid; grid-template-columns:1fr 1fr; gap:0 clamp(24px,5vw,56px)}
   @media(max-width:820px){ .marks{grid-template-columns:1fr} }
-  .grp{font-size:14px; letter-spacing:.05em; color:var(--gold); font-weight:700;
-       border-bottom:1px solid var(--rule); padding-bottom:8px; margin:26px 0 4px}
-  .mark{display:flex; gap:14px; align-items:baseline; padding:10px 0;
-        border-bottom:1px dotted var(--line)}
-  .mark .sym{flex:0 0 36px; text-align:center; font-size:21px; font-weight:700;
-             color:var(--navy)}
-  .mark .txt b{display:block; font-size:17px}
-  .mark .txt span{font-size:15.5px; color:var(--soft)}
+  .grp{font-family:var(--s); font-size:10.5px; letter-spacing:.2em;
+       text-transform:uppercase; color:var(--gold); padding-bottom:10px;
+       border-bottom:1px solid var(--bone-3); margin:30px 0 6px}
+  .mk{display:grid; grid-template-columns:44px 1fr; gap:14px; padding:14px 0;
+      border-bottom:1px solid rgba(222,213,194,.55); align-items:baseline}
+  .mk .sy{font-size:23px; font-weight:700; color:var(--oxblood); text-align:center}
+  .mk b{display:block; font-size:17.5px; color:var(--ink)}
+  .mk span{font-size:16px; color:var(--on-bone-dim)}
 
-  /* ---------- scope ---------- */
-  .scope{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+  /* ---- scope ---- */
+  .scope{display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,5vw,58px)}
   @media(max-width:820px){ .scope{grid-template-columns:1fr} }
-  .scope > div{background:var(--paper); border:1px solid var(--line);
-               border-radius:9px; padding:24px 26px}
-  .scope .head{font-size:18.5px; font-weight:700; color:var(--navy); margin-bottom:4px}
-  .scope ul{margin:10px 0 0; padding-inline-start:20px}
-  .scope li{margin-bottom:8px; font-size:16.5px}
+  .scope ul{list-style:none; margin:16px 0 0; padding:0}
+  .scope li{position:relative; padding-inline-start:20px; margin-bottom:11px;
+            font-size:17px}
+  .scope li::before{content:''; position:absolute; inset-inline-start:0; top:.72em;
+                    width:7px; height:1px; background:var(--gold)}
 
-  /* ---------- faq ---------- */
-  details{border-bottom:1px solid var(--line)}
-  summary{cursor:pointer; padding:16px 0; font-size:18px; color:var(--navy);
-          font-weight:700; list-style:none; display:flex; justify-content:space-between;
-          align-items:center; gap:14px}
+  /* ---- faq ---- */
+  details{border-bottom:1px solid var(--bone-3)}
+  summary{cursor:pointer; padding:22px 0; font-size:20px; color:var(--ink);
+          font-weight:700; list-style:none; display:flex;
+          justify-content:space-between; align-items:center; gap:16px}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:'+'; color:var(--gold); font-size:23px; font-weight:400;
-                 flex:none; line-height:1}
-  details[open] summary::after{content:'\2212'}
-  details p{margin:0 0 18px; font-size:16.5px; color:var(--soft); max-width:70ch}
+  summary::after{content:''; flex:none; width:11px; height:11px;
+                 border-inline-end:1.5px solid var(--gold);
+                 border-block-end:1.5px solid var(--gold);
+                 transform:rotate(45deg) translateY(-3px); transition:transform .2s}
+  details[open] summary::after{transform:rotate(225deg) translateY(-3px)}
+  details p{margin:0 0 24px; font-size:17px; color:var(--on-bone-dim); max-width:66ch}
 
-  /* ---------- haskamos ---------- */
-  .hask{border:1px dashed var(--frame); border-radius:10px; padding:32px;
-        text-align:center; background:var(--paper)}
-  .hask .ph{color:var(--slate); font-size:17.5px}
-  .hask .ph-en{direction:ltr; font-family:var(--en); font-size:13.5px;
-               color:var(--soft); margin-top:6px}
-  .hask-list{display:grid; gap:16px}
-  .hask-item{background:var(--paper); border:1px solid var(--line);
-             border-right:3px solid var(--frame); border-radius:8px; padding:22px 26px}
-  .hask-item b{display:block; font-size:19.5px; color:var(--navy)}
-  .hask-item .role{font-size:15px; color:var(--soft)}
-  .hask-item .words{margin-top:10px; font-size:16.5px}
+  /* ---- haskamos (markup comes from page.py) ---- */
+  .hask{border:1px solid rgba(214,187,132,.34); padding:clamp(34px,6vw,58px);
+        text-align:center; background:rgba(255,255,255,.03)}
+  .hask .ph{color:var(--bone-2); font-size:20px; margin:0}
+  .hask .ph-en{font-family:var(--s); direction:ltr; font-size:12.5px;
+               letter-spacing:.16em; text-transform:uppercase;
+               color:var(--on-dark-dim); margin:12px 0 0}
+  .hask-list{display:grid; gap:18px}
+  .hask-item{border:1px solid rgba(214,187,132,.3); padding:26px 30px;
+             background:rgba(255,255,255,.03)}
+  .hask-item b{display:block; font-size:21px; color:var(--bone)}
+  .hask-item .role{font-size:15.5px; color:var(--on-dark-dim)}
+  .hask-item .words{margin-top:12px; font-size:17px; color:var(--on-dark)}
 
-  /* ---------- download ---------- */
-  .panel{background:var(--card); border:1px solid var(--line); border-radius:11px;
-         padding:28px; box-shadow:var(--shadow)}
-  .panel label{display:block; font-size:14.5px; color:var(--slate); margin-bottom:8px}
-  select{font-family:var(--he); font-size:21px; padding:12px 14px; width:100%;
-         border:1px solid var(--rule); border-radius:7px; background:#fff;
-         color:var(--ink); cursor:pointer}
-  select:focus{outline:2px solid var(--navy); outline-offset:1px}
-  .panel .note{font-size:14.5px; color:var(--soft); margin:15px 0 0; line-height:1.65}
-  .print{background:var(--tan); border:1px solid var(--frame); border-radius:11px;
-         padding:24px 28px}
-  .print b{color:var(--gold)}
+  /* ---- download ---- */
+  .getgrid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,4vw,48px);
+           align-items:start}
+  @media(max-width:860px){ .getgrid{grid-template-columns:1fr} }
+  .picker{border:1px solid rgba(214,187,132,.3); padding:clamp(24px,3.4vw,34px);
+          background:rgba(255,255,255,.03)}
+  .picker label{display:block; font-family:var(--s); font-size:10.5px;
+                letter-spacing:.2em; text-transform:uppercase;
+                color:var(--gold-lt); margin-bottom:11px}
+  select{font-family:var(--d); font-size:22px; padding:14px 16px; width:100%;
+         border:1px solid rgba(214,187,132,.4); border-radius:2px;
+         background:var(--ink-2); color:var(--bone); cursor:pointer}
+  select:focus{outline:2px solid var(--gold); outline-offset:2px}
+  .picker .stack{display:grid; gap:12px; margin-top:18px}
+  .picker .fine{font-family:var(--s); font-size:12.5px; color:var(--on-dark-dim);
+                margin:16px 0 0; letter-spacing:.03em}
+  .howto{border-inline-start:1px solid rgba(214,187,132,.26);
+         padding-inline-start:clamp(22px,3vw,38px)}
+  @media(max-width:860px){ .howto{border-inline-start:0; padding-inline-start:0} }
+  .howto .k{color:var(--gold-lt); font-weight:700}
 
-  /* ---------- footer ---------- */
-  footer{background:var(--navy); color:#D9DEEA; padding:44px 0 34px; text-align:center;
-         font-size:15.5px; line-height:1.9}
-  footer a{color:#fff}
-  footer .ded{font-size:17px; color:#fff; margin-bottom:16px}
-  footer .tel{direction:ltr; display:inline-block; font-family:var(--en)}
-  footer .fine{font-size:12.5px; opacity:.6; margin-top:20px; font-family:var(--en);
-               direction:ltr}
+  /* ---- footer ---- */
+  footer{background:var(--ink-2); color:var(--on-dark-dim); text-align:center;
+         padding:56px 0 44px; border-top:1px solid rgba(214,187,132,.16)}
+  footer .ded{font-size:18px; color:var(--bone-2); margin-bottom:18px}
+  footer .tel{direction:ltr; display:inline-block; font-family:var(--s);
+              color:var(--gold-lt); text-decoration:none; letter-spacing:.04em}
+  footer .fine{font-family:var(--s); direction:ltr; font-size:11.5px;
+               letter-spacing:.05em; opacity:.55; margin-top:24px}
+
+  /* ---- reveal on scroll ----
+     Scoped to .js so the page is fully visible with scripting off, rather than
+     a blank sheet waiting for an observer that will never run. */
+  .js .rv{opacity:0; transform:translateY(16px);
+          transition:opacity .7s cubic-bezier(.22,.7,.3,1),
+                     transform .7s cubic-bezier(.22,.7,.3,1)}
+  .js .rv.in{opacity:1; transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .js .rv{opacity:1; transform:none; transition:none}
+    .btn:hover,.pair a:hover img{transform:none}
+  }
 </style>
 
-<nav><div class="wrap">
+<nav id="nav"><div class="w">
   <div class="brand">לוח טהרה</div>
-  <div class="links">
-    <a href="#why">למה</a>
-    <a href="#inside">מה בפנים</a>
+  <div class="lk">
+    <a href="#idea">הרעיון</a>
+    <a href="#pages">מה בפנים</a>
     <a href="#marks">הסימונים</a>
     <a href="#faq">שאלות</a>
-    <a class="go" href="#download">הורד חנם</a>
+    <a class="cta" href="#get">הורד חנם</a>
   </div>
 </div></nav>
 
-<!-- ============ hero ============ -->
-<div class="hero">
-  <div class="wrap narrow">
-    <div class="shaar">
-      <p class="eyebrow">שנת {{HEBYEAR}} &nbsp;·&nbsp; <bdi>{{YEAR}}</bdi></p>
-      <h1>לוח טהרה</h1>
-      <p class="promise">
-        שנה שלמה על גליון אחד —<br><b>וימי הוסת נמצאים מאליהם.</b>
-      </p>
-      <p class="promise-en">
-        A full year on a single sheet — and the vesos find themselves.
-      </p>
+<!-- ═══════════ hero ═══════════ -->
+<header class="hero">
+  <div class="w-nar">
+    <p class="yr">שנת {{HEBYEAR}} &nbsp;·&nbsp; <bdi>{{YEAR}}</bdi></p>
+    <h1>לוח טהרה</h1>
+    <p class="pr">שנה שלמה על גליון אחד —<br><b>וימי הוסת נמצאים מאליהם.</b></p>
+    <p class="pr-en">A full year on a single sheet — and the vesos find themselves.</p>
 
-      <div class="cta">
-        <a class="btn" href="#download">הורד את הלוח</a>
-        <a class="btn alt" href="#inside">ראה מה בפנים</a>
-      </div>
+    <div class="acts">
+      <a class="btn" href="#get">הורד את הלוח</a>
+      <a class="btn ghost" href="#idea">ראה מה בפנים</a>
+    </div>
 
-      <div class="trust">
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20 6L9 17l-5-5"/></svg> חנם לגמרי</span>
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20 6L9 17l-5-5"/></svg> בלי הרשמה</span>
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20 6L9 17l-5-5"/></svg> לכל שנה, גם מעוברת</span>
-      </div>
+    <div class="facts">
+      <span><b>חנם</b> לגמרי</span>
+      <span><b>בלי</b> הרשמה</span>
+      <span><b>כל שנה</b> — גם מעוברת</span>
     </div>
   </div>
 
-  <figure class="shot">
+  <figure class="sheet">
     <img src="{{PREVIEWS}}/page1.jpg" width="2021" height="1429"
          alt="עמוד הלוח — שורה לכל חודש, שלושים משבצות לכל שורה">
-    <figcaption>עמוד הלוח — שורה לכל חודש, יום א׳ בקצה הימני. שנת {{HEBYEAR}}.</figcaption>
+    <figcaption>עמוד הלוח · שנת {{HEBYEAR}}</figcaption>
   </figure>
-</div>
+</header>
 
-<!-- ============ detail strip ============ -->
-<div class="detail"><div class="wrap">
-  <h2>וכך זה נראה מקרוב</h2>
-  <p class="h2en">A closer look</p>
-  <p class="lead" style="max-width:720px; margin-bottom:22px">
-    כל משבצת נושאת את יום השבוע, את שני התאריכים ואת הפרשה — ועדיין נשאר בה
-    מקום פנוי לכתוב בו ביד, בחלק הלילה או בחלק היום.
-  </p>
+<!-- ═══════════ specimen ═══════════ -->
+<section class="spec bone">
+  <div class="w">
+    <div class="rv">
+      <p class="lbl">A closer look</p>
+      <h2>וכך זה נראה מקרוב</h2>
+      <p class="lede" style="max-width:660px; margin-bottom:34px">
+        כל משבצת נושאת את יום השבוע, את שני התאריכים ואת הפרשה — ועדיין נשאר בה
+        מקום פנוי לכתוב בו ביד, בחלק הלילה או בחלק היום.
+      </p>
+    </div>
 
-  <div class="shotwrap">
-    <img src="{{PREVIEWS}}/detail.jpg" loading="lazy"
-         alt="מבט מקרוב על שורת הדוגמה שבלוח">
+    <div class="frame rv">
+      <img src="{{PREVIEWS}}/detail.jpg" loading="lazy"
+           alt="מבט מקרוב על שורת הדוגמה שבלוח">
+    </div>
+
+    <div class="legend rv">
+      <span><b>ר׳</b> ראיה</span>
+      <span><b>ה׳</b> הפסק טהרה</span>
+      <span><b>ב׳</b> עונה בינונית</span>
+      <span><b>ח׳</b> וסת החודש</span>
+      <span><b>פ 28</b> הפלגה</span>
+      <span style="opacity:.72">— זו שורת הדוגמה, והיא חודש אלול ממש</span>
+    </div>
   </div>
+</section>
 
-  <div class="keys">
-    <span><b>ר׳</b> ראיה</span>
-    <span><b>ה׳</b> הפסק טהרה</span>
-    <span><b>ב׳</b> עונה בינונית</span>
-    <span><b>ח׳</b> וסת החודש</span>
-    <span><b>פ 28</b> הפלגה</span>
-    <span style="color:#9FB0C9">— זו שורת הדוגמה, והיא חודש אלול ממש</span>
-  </div>
-</div></div>
+<!-- ═══════════ the idea ═══════════ -->
+<section class="dark" id="idea">
+  <div class="w">
+    <div class="num rv"><i>א</i><hr></div>
+    <div class="rv">
+      <p class="lbl">The idea</p>
+      <h2>למצוא את ימי הוסת בנקל</h2>
+    </div>
 
-<!-- ============ why ============ -->
-<section id="why"><div class="wrap">
-  <h2>למצוא את ימי הוסת בנקל</h2>
-  <p class="h2en">Find the vesos at a glance</p>
-
-  <div class="keybox">
-    <div class="two">
-      <div>
-        <p class="lead">
+    <div class="split" style="margin-top:34px">
+      <div class="rv">
+        <p class="lede">
           כל שורה בלוח היא חודש אחד, וכל השורות מסודרות לפי ימי החודש —
           יום א׳ בקצה הימני, ויום ל׳ בקצה השמאלי.
         </p>
-        <p>
+        <p style="color:var(--on-dark)">
           לכן המשבצת שמתחת לראיה — אותו מקום ממש בשורה שלמטה — היא תמיד
-          אותו יום בחודש, והיא <b>וסת החודש</b>.
+          אותו יום בחודש, והיא <b style="color:var(--gold-lt)">וסת החודש</b>.
         </p>
-        <p>
+        <p style="color:var(--on-dark)">
           ולפי שהחודש כ״ט או ל׳ יום, אותה משבצת עצמה היא גם
-          <b>יום הל׳ — עונה בינונית</b> בחודש חסר,
-          או <b>יום הל״א — אור זרוע</b> בחודש מלא.
+          <b style="color:var(--gold-lt)">יום הל׳ — עונה בינונית</b> בחודש חסר,
+          או <b style="color:var(--gold-lt)">יום הל״א — אור זרוע</b> בחודש מלא.
         </p>
-        <p class="punch">אין צריך לספור. די להסתכל למטה.</p>
-        <p class="en" style="margin-top:18px">
+        <p class="punch">אין צריך לספור.<br>די להסתכל למטה.</p>
+        <p class="en" style="margin-top:28px">
           Every row is one month, aligned by day of month. So the cell directly
           below a re'iyah is always the same Hebrew date — the veset hachodesh —
           and because a month is 29 or 30 days, that same cell is also day 30
-          (onah beinonis) or day 31 (or zarua). <b>No counting. Just look down.</b>
+          (onah beinonis) or day 31 (or zarua).
         </p>
       </div>
 
-      <figure data-export="veset-alignment">
+      <figure class="plate rv" data-export="veset-alignment">
         <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img"
              aria-label="שתי שורות של הלוח, והמשבצת שמתחת לראיה מסומנת">
           <style>
             /* sizes run large because the whole svg scales down on a phone */
-            .cw{fill:#fff;stroke:#AEB6BE;stroke-width:1.1}
-            .cn{fill:#EDEFF2}
-            .dv{stroke:#C2C7CD;stroke-width:.9}
-            .gm{font:600 14px 'FrankRuhl',serif;fill:#7C848D}
-            .mk{font:700 21px 'FrankRuhl',serif;fill:#16205C}
-            .lb{font:700 16px 'FrankRuhl',serif;fill:#16205C}
-            .an{font:600 14.5px 'FrankRuhl',serif;fill:#9A6B22}
+            .cw{fill:#fff;stroke:#B9AF9B;stroke-width:1.1}
+            .cn{fill:#EAE4D6}
+            .dv{stroke:#CFC6B2;stroke-width:.9}
+            .gm{font:600 14px 'FR',serif;fill:#8A8272}
+            .mk{font:700 21px 'FR',serif;fill:#0F1319}
+            .lb{font:700 16px 'FR',serif;fill:#0F1319}
+            .an{font:600 14.5px 'FR',serif;fill:#8A6A2E}
           </style>
 
           <text class="lb" x="548" y="60" text-anchor="end">אלול</text>
           <g>
-            <rect class="cw" x="404" y="26" width="86" height="62" rx="3"/>
-            <rect class="cn" x="404.6" y="26.6" width="84.8" height="30" rx="3"/>
+            <rect class="cw" x="404" y="26" width="86" height="62" rx="2"/>
+            <rect class="cn" x="404.6" y="26.6" width="84.8" height="30" rx="2"/>
             <line class="dv" x1="404" y1="57" x2="490" y2="57"/>
             <text class="gm" x="410" y="82">ז</text>
 
-            <rect class="cw" x="310" y="26" width="86" height="62" rx="3"/>
-            <rect class="cn" x="310.6" y="26.6" width="84.8" height="30" rx="3"/>
+            <rect class="cw" x="310" y="26" width="86" height="62" rx="2"/>
+            <rect class="cn" x="310.6" y="26.6" width="84.8" height="30" rx="2"/>
             <line class="dv" x1="310" y1="57" x2="396" y2="57"/>
             <text class="gm" x="316" y="82">ח</text>
             <text class="mk" x="353" y="79" text-anchor="middle">ר</text>
 
-            <rect class="cw" x="216" y="26" width="86" height="62" rx="3"/>
-            <rect class="cn" x="216.6" y="26.6" width="84.8" height="30" rx="3"/>
+            <rect class="cw" x="216" y="26" width="86" height="62" rx="2"/>
+            <rect class="cn" x="216.6" y="26.6" width="84.8" height="30" rx="2"/>
             <line class="dv" x1="216" y1="57" x2="302" y2="57"/>
             <text class="gm" x="222" y="82">ט</text>
 
-            <rect class="cw" x="122" y="26" width="86" height="62" rx="3"/>
-            <rect class="cn" x="122.6" y="26.6" width="84.8" height="30" rx="3"/>
+            <rect class="cw" x="122" y="26" width="86" height="62" rx="2"/>
+            <rect class="cn" x="122.6" y="26.6" width="84.8" height="30" rx="2"/>
             <line class="dv" x1="122" y1="57" x2="208" y2="57"/>
             <text class="gm" x="128" y="82">י</text>
           </g>
 
-          <line x1="353" y1="96" x2="353" y2="150" stroke="#9A6B22" stroke-width="1.6"
+          <line x1="353" y1="96" x2="353" y2="150" stroke="#B08D4F" stroke-width="1.6"
                 stroke-dasharray="4 3"/>
-          <path d="M353 158 l-5.5 -9 h11 z" fill="#9A6B22"/>
+          <path d="M353 158 l-5.5 -9 h11 z" fill="#B08D4F"/>
           <text class="an" x="364" y="130">אותו מקום</text>
 
           <text class="lb" x="548" y="200" text-anchor="end">תשרי</text>
           <g>
-            <rect class="cw" x="404" y="166" width="86" height="62" rx="3"/>
-            <rect class="cn" x="404.6" y="166.6" width="84.8" height="30" rx="3"/>
+            <rect class="cw" x="404" y="166" width="86" height="62" rx="2"/>
+            <rect class="cn" x="404.6" y="166.6" width="84.8" height="30" rx="2"/>
             <line class="dv" x1="404" y1="197" x2="490" y2="197"/>
             <text class="gm" x="410" y="222">ז</text>
 
-            <rect x="310" y="166" width="86" height="62" rx="3"
-                  fill="#FDF6DE" stroke="#9A6B22" stroke-width="1.9"/>
-            <rect x="311" y="167" width="84" height="30" rx="3" fill="#F6E9BE"/>
+            <rect x="310" y="166" width="86" height="62" rx="2"
+                  fill="#FBF3DC" stroke="#B08D4F" stroke-width="2"/>
+            <rect x="311" y="167" width="84" height="30" rx="2" fill="#F2E4BC"/>
             <line class="dv" x1="310" y1="197" x2="396" y2="197"/>
-            <text class="gm" x="316" y="222" fill="#5c4a2a">ח</text>
-            <text class="mk" x="353" y="219" text-anchor="middle" fill="#9A6B22">ח</text>
+            <text class="gm" x="316" y="222" fill="#6B5A34">ח</text>
+            <text class="mk" x="353" y="219" text-anchor="middle" fill="#8A6A2E">ח</text>
 
-            <rect class="cw" x="216" y="166" width="86" height="62" rx="3"/>
-            <rect class="cn" x="216.6" y="166.6" width="84.8" height="30" rx="3"/>
+            <rect class="cw" x="216" y="166" width="86" height="62" rx="2"/>
+            <rect class="cn" x="216.6" y="166.6" width="84.8" height="30" rx="2"/>
             <line class="dv" x1="216" y1="197" x2="302" y2="197"/>
             <text class="gm" x="222" y="222">ט</text>
 
-            <rect class="cw" x="122" y="166" width="86" height="62" rx="3"/>
-            <rect class="cn" x="122.6" y="166.6" width="84.8" height="30" rx="3"/>
+            <rect class="cw" x="122" y="166" width="86" height="62" rx="2"/>
+            <rect class="cn" x="122.6" y="166.6" width="84.8" height="30" rx="2"/>
             <line class="dv" x1="122" y1="197" x2="208" y2="197"/>
             <text class="gm" x="128" y="222">י</text>
           </g>
 
-          <line x1="353" y1="236" x2="353" y2="250" stroke="#9A6B22" stroke-width="1"/>
+          <line x1="353" y1="236" x2="353" y2="250" stroke="#B08D4F" stroke-width="1"/>
           <text class="an" x="353" y="266" text-anchor="middle">וסת החודש</text>
           <text class="an" x="353" y="285" text-anchor="middle"
-                fill="#7A3B3B">— וגם יום הל׳ / הל״א —</text>
+                fill="#7B3030">— וגם יום הל׳ / הל״א —</text>
         </svg>
-        <figcaption>
-          ראיה ביום ח׳ באלול. המשבצת שמתחתיה בדיוק היא ח׳ בתשרי — וסת החודש.
-        </figcaption>
+        <figcaption>ראיה ביום ח׳ באלול. המשבצת שמתחתיה בדיוק היא ח׳ בתשרי.</figcaption>
       </figure>
     </div>
   </div>
-</div></section>
+</section>
 
-<!-- ============ features ============ -->
-<section class="alt-bg"><div class="wrap">
-  <h2>מה שיש בו</h2>
-  <p class="h2en">What you get</p>
+<!-- ═══════════ what it holds ═══════════ -->
+<section class="bone">
+  <div class="w">
+    <div class="num rv"><i>ב</i><hr></div>
+    <div class="rv">
+      <p class="lbl">What it holds</p>
+      <h2>מה שיש בו</h2>
+    </div>
 
-  <div class="grid3">
-    <div class="feat">
-      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 12h20M8 5v14M15 5v14"/></svg></div>
-      <b>שנה שלמה, גליון אחד</b>
-      <span>כל חדשי השנה זה תחת זה, בלי לדפדף ובלי לחפש.</span>
-    </div>
-    <div class="feat">
-      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2" fill="none"/><rect x="4.8" y="4.8" width="14.4" height="7.2" rx="1.6" fill="currentColor" opacity=".18" stroke="none"/><path d="M4 12h16"/></svg></div>
-      <b>עונת לילה ועונת יום</b>
-      <span>כל משבצת חלוקה לשתים, שתכתוב בעונה שבה אירע הדבר.</span>
-    </div>
-    <div class="feat">
-      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v13"/><path d="M6.5 11.5L12 17l5.5-5.5"/></svg></div>
-      <b>הוסתות מאליהם</b>
-      <span>המשבצת שמתחת לראיה היא וסת החודש, וגם יום הל׳ או הל״א.</span>
-    </div>
-    <div class="feat">
-      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h4L18.5 9.5a2.47 2.47 0 10-3.5-3.5L4.5 16.5 4 20z"/></svg></div>
-      <b>שורת דוגמה מלאה</b>
-      <span>ואינה שורה מיותרת — היא חודש אלול ממש, לרישום כרגיל.</span>
-    </div>
-    <div class="feat">
-      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
-      <b>שנה מעוברת מאליה</b>
-      <span>י״ג חדשים כשצריך, בלי לבקש ובלי לבדוק.</span>
-    </div>
-    <div class="feat">
-      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.5 6 .85-4.35 4.2 1.05 6L12 17.2 6.7 20.05l1.05-6L3.4 9.85l6-.85z"/></svg></div>
-      <b>פרשה וימים טובים</b>
-      <span>הפרשה ביום א׳ ובשבת, וימים טובים בצבעם — לדעת היכן אתה עומד.</span>
+    <div class="rows" style="margin-top:38px">
+      <div class="row rv"><div class="ix">01</div>
+        <h3>שנה שלמה, גליון אחד</h3>
+        <p>כל חדשי השנה זה תחת זה, בלי לדפדף ובלי לחפש.</p></div>
+      <div class="row rv"><div class="ix">02</div>
+        <h3>עונת לילה ועונת יום</h3>
+        <p>כל משבצת חלוקה לשתים, שתכתוב בעונה שבה אירע הדבר.</p></div>
+      <div class="row rv"><div class="ix">03</div>
+        <h3>הוסתות מאליהם</h3>
+        <p>המשבצת שמתחת לראיה היא וסת החודש, וגם יום הל׳ או הל״א.</p></div>
+      <div class="row rv"><div class="ix">04</div>
+        <h3>שורת דוגמה מלאה</h3>
+        <p>ואינה שורה מיותרת — היא חודש אלול ממש, לרישום כרגיל.</p></div>
+      <div class="row rv"><div class="ix">05</div>
+        <h3>שנה מעוברת מאליה</h3>
+        <p>י״ג חדשים כשצריך, בלי לבקש ובלי לבדוק.</p></div>
+      <div class="row rv"><div class="ix">06</div>
+        <h3>פרשה וימים טובים</h3>
+        <p>הפרשה ביום א׳ ובשבת, וימים טובים בצבעם — לדעת היכן אתה עומד.</p></div>
     </div>
   </div>
-</div></section>
+</section>
 
-<!-- ============ inside — both pages ============ -->
-<section id="inside"><div class="wrap">
-  <h2>שני עמודים</h2>
-  <p class="h2en">Two pages</p>
-
-  <div class="pages">
-    <a href="{{PDF_HREF}}">
-      <img src="{{PREVIEWS}}/page1.jpg" width="2021" height="1429" loading="lazy"
-           alt="עמוד ראשון — הלוח לרישום">
-      <div class="cap">עמוד א׳ — הלוח
-        <span>זה העמוד שמסמנים בו ביד</span></div>
-    </a>
-    <a href="{{PDF_HREF}}">
-      <img src="{{PREVIEWS}}/page2.jpg" width="2021" height="1429" loading="lazy"
-           alt="עמוד שני — ההוראות בלשון הקודש ובאנגלית">
-      <div class="cap">עמוד ב׳ — ההוראות
-        <span>בלשון הקודש מימין, באנגלית משמאל</span></div>
-    </a>
-  </div>
-</div></section>
-
-<!-- ============ how ============ -->
-<section class="alt-bg"><div class="wrap">
-  <h2>שלושה דברים בלבד</h2>
-  <p class="h2en">How it works</p>
-
-  <div class="steps">
-    <div class="step">
-      <div class="n">א</div>
-      <b>הדפס</b>
-      <span><bdi>A4</bdi> לרוחב, בגודל מלא. תלה אותו, או שים אותו בסידור.</span>
-    </div>
-    <div class="step">
-      <div class="n">ב</div>
-      <b>סמן</b>
-      <span>אות ר׳ בשעת הראיה — בחלק הלילה או בחלק היום, כפי שעת הראיה.</span>
-    </div>
-    <div class="step">
-      <div class="n">ג</div>
-      <b>הסתכל למטה</b>
-      <span>המשבצת שמתחת היא וסת החודש, והיא גם יום הל׳ או הל״א.</span>
-    </div>
-  </div>
-</div></section>
-
-<!-- ============ markings ============ -->
-<section id="marks"><div class="wrap">
-  <h2>הסימונים</h2>
-  <p class="h2en">The markings</p>
-
-  <div class="marks">
-    <div>
-      <div class="grp">רישום — מה שכותבים בשעת מעשה</div>
-      <div class="mark"><div class="sym">ר׳</div><div class="txt">
-        <b>ראיה</b><span>כשרואה ראיה — בחלק הלילה או היום, כפי שעת הראיה.</span></div></div>
-      <div class="mark"><div class="sym">ה׳</div><div class="txt">
-        <b>הפסק טהרה</b><span>ביום שעשתה הפסק טהרה. (בשבעה נקיים אין צורך.)</span></div></div>
-      <div class="mark"><div class="sym">ט׳</div><div class="txt">
-        <b>טבילה</b><span>בליל הטבילה — בחלק הלילה.</span></div></div>
-    </div>
-    <div>
-      <div class="grp">וסתות — ימי החשש, לסמנם מראש</div>
-      <div class="mark"><div class="sym">ב׳</div><div class="txt">
-        <b>עונה בינונית ואור זרוע</b><span>יום הל׳ מן הראיה, וכן יום הל״א.</span></div></div>
-      <div class="mark"><div class="sym">ח׳</div><div class="txt">
-        <b>וסת החודש</b><span>אותו יום בחודש שראתה בחודש הקודם.</span></div></div>
-      <div class="mark"><div class="sym">פ׳</div><div class="txt">
-        <b>וסת ההפלגה</b><span>מספר ימי ההפלגה, עם המספר (כגון פ 28).</span></div></div>
-    </div>
-  </div>
-  <p style="margin-top:24px; font-size:16.5px; color:var(--soft)">
-    החשבון מתחיל מיום הראיה עצמו, והוא יום א׳ למנין.
-    הכל מבואר בעמוד השני של הלוח, בלשון הקודש ובאנגלית.
-  </p>
-</div></section>
-
-<!-- ============ scope ============ -->
-<section class="alt-bg"><div class="wrap">
-  <h2>ומה שאינו בו</h2>
-  <p class="h2en">And what it leaves to a Rav</p>
-
-  <div class="scope">
-    <div>
-      <p class="head">בלוח</p>
-      <ul>
-        <li>מקום לרישום ראיה, הפסק טהרה וטבילה</li>
-        <li>סימון ימי הוסת: עונה בינונית ואור זרוע, וסת החודש, וסת ההפלגה</li>
-        <li>תאריך עברי ולועזי, יום השבוע, פרשת השבוע וימים טובים</li>
-        <li>מקום למלא בכתב יד את הרישום מן השנה שעברה</li>
-      </ul>
-    </div>
-    <div>
-      <p class="head">אצל מורה הוראה</p>
-      <ul>
-        <li>גדרי הפרישה — כל היום או עונה אחת</li>
-        <li>דיני וסת קבוע</li>
-        <li>וסת הדילוג</li>
-        <li>מנין ימי המינימום</li>
-      </ul>
-      <p style="margin-top:14px; font-size:16px; color:var(--soft)">
-        דברים אלו לא נדפסו בלוח בכוונה, לפי שאין ראוי לפסוק בהם בדפוס.
+<!-- ═══════════ the two pages ═══════════ -->
+<section class="spec bone" id="pages">
+  <div class="w">
+    <div class="num rv"><i>ג</i><hr></div>
+    <div class="rv">
+      <p class="lbl">Two pages</p>
+      <h2>שני עמודים</h2>
+      <p class="lede" style="max-width:640px; margin-bottom:38px">
+        עמוד הלוח לרישום ביד, ועמוד הוראות שמבאר כל סימן — בלשון הקודש ובאנגלית.
       </p>
     </div>
+
+    <div class="pair">
+      <a class="rv" href="{{PDF_HREF}}">
+        <img src="{{PREVIEWS}}/page1.jpg" width="2021" height="1429" loading="lazy"
+             alt="עמוד ראשון — הלוח לרישום">
+        <div class="cap">עמוד א׳ — הלוח<em>זה העמוד שמסמנים בו ביד</em></div>
+      </a>
+      <a class="rv" href="{{PDF_HREF}}">
+        <img src="{{PREVIEWS}}/page2.jpg" width="2021" height="1429" loading="lazy"
+             alt="עמוד שני — ההוראות בלשון הקודש ובאנגלית">
+        <div class="cap">עמוד ב׳ — ההוראות<em>בלשון הקודש מימין, באנגלית משמאל</em></div>
+      </a>
+    </div>
   </div>
-</div></section>
+</section>
 
-<!-- ============ faq ============ -->
-<section id="faq"><div class="wrap narrow">
-  <h2>שאלות</h2>
-  <p class="h2en">Questions</p>
+<!-- ═══════════ how ═══════════ -->
+<section class="dark">
+  <div class="w">
+    <div class="num rv"><i>ד</i><hr></div>
+    <div class="rv">
+      <p class="lbl">How it works</p>
+      <h2>שלושה דברים בלבד</h2>
+    </div>
 
-  <details open>
-    <summary>איזו שנה אני צריכה?</summary>
-    <p>השנה הנוכחית. והלוח מתחיל מחודש אלול של השנה הקודמת, כדי שאפשר להתחיל
-       בו עוד קודם ראש השנה — ואותה שורת אלול היא גם שורת הדוגמה.</p>
-  </details>
+    <div class="rows" style="margin-top:38px">
+      <div class="row rv"><div class="ix">01</div>
+        <h3>הדפס</h3>
+        <p><bdi>A4</bdi> לרוחב, בגודל מלא. תלה אותו, או שים אותו בסידור.</p></div>
+      <div class="row rv"><div class="ix">02</div>
+        <h3>סמן</h3>
+        <p>אות ר׳ בשעת הראיה — בחלק הלילה או בחלק היום, כפי שעת הראיה.</p></div>
+      <div class="row rv"><div class="ix">03</div>
+        <h3>הסתכל למטה</h3>
+        <p>המשבצת שמתחת היא וסת החודש, והיא גם יום הל׳ או הל״א.</p></div>
+    </div>
+  </div>
+</section>
 
-  <details>
-    <summary>ומה עם שנה מעוברת?</summary>
-    <p>מאליה. הלוח בודק את השנה ומדפיס י״ג חדשים כשצריך, עם אדר א׳ ואדר ב׳.
-       אין מה לבחור ואין מה לבדוק.</p>
-  </details>
+<!-- ═══════════ markings ═══════════ -->
+<section class="bone" id="marks">
+  <div class="w">
+    <div class="num rv"><i>ה</i><hr></div>
+    <div class="rv">
+      <p class="lbl">The markings</p>
+      <h2>הסימונים</h2>
+    </div>
 
-  <details>
-    <summary>אפשר להתחיל באמצע השנה?</summary>
-    <p>בודאי. יש בעמוד השני מקום למלא בכתב יד את הרישום מן השנה שעברה —
-       הראיה האחרונה, ההפלגה האחרונה, ווסת קבוע אם יש — וממשיכים משם.</p>
-  </details>
-
-  <details>
-    <summary>צריך לדעת תאריכים עבריים?</summary>
-    <p>לא. בכל משבצת נדפסים שני התאריכים, העברי והלועזי, וגם יום השבוע.</p>
-  </details>
-
-  <details>
-    <summary>מה ההבדל בין הלוח לכרזה?</summary>
-    <p>אותו לוח ממש. הכרזה מוגדלת על ארבעה גליונות <bdi>A4</bdi>, להדביקם יחד
-       לגודל <bdi>A2</bdi> ולתלות על הקיר.</p>
-  </details>
-
-  <details>
-    <summary>זה עולה משהו?</summary>
-    <p>לא. חנם לגמרי, בלי הרשמה ובלי שום פרט אישי. מופץ לזכות הרבים,
-       ומותר להדפיס ולהעתיק ולחלק לכל מי שירצה.</p>
-  </details>
-</div></section>
-
-<!-- ============ haskamos ============ -->
-<section class="alt-bg"><div class="wrap">
-  <h2>הסכמות</h2>
-  <p class="h2en">Haskamos</p>
-  {{HASKAMOS}}
-</div></section>
-
-<!-- ============ download ============ -->
-<section id="download"><div class="wrap">
-  <h2>להורדה</h2>
-  <p class="h2en">Download</p>
-
-  <div class="two" style="align-items:start">
-    <div class="panel">
-      <label for="y">בחר שנה</label>
-      <select id="y" onchange="upd()">{{OPTIONS}}</select>
-      <div style="margin-top:15px; display:grid; gap:11px">
-        <a class="btn wide"     id="pdf"    href="{{PDF_HREF}}">הורד את הלוח &nbsp;(<bdi>A4</bdi>, ב׳ עמודים)</a>
-        <a class="btn alt wide" id="poster" href="{{POSTER_HREF}}">כרזה גדולה &nbsp;(<bdi>4×A4</bdi>)</a>
+    <div class="marks rv">
+      <div>
+        <div class="grp">Recording</div>
+        <div class="mk"><div class="sy">ר׳</div><div>
+          <b>ראיה</b><span>כשרואה ראיה — בחלק הלילה או היום, כפי שעת הראיה.</span></div></div>
+        <div class="mk"><div class="sy">ה׳</div><div>
+          <b>הפסק טהרה</b><span>ביום שעשתה הפסק טהרה. (בשבעה נקיים אין צורך.)</span></div></div>
+        <div class="mk"><div class="sy">ט׳</div><div>
+          <b>טבילה</b><span>בליל הטבילה — בחלק הלילה.</span></div></div>
       </div>
-      <p class="note">חנם, בלי הרשמה. מותר להדפיס, להעתיק ולחלק.</p>
+      <div>
+        <div class="grp">Vesos — marked ahead</div>
+        <div class="mk"><div class="sy">ב׳</div><div>
+          <b>עונה בינונית ואור זרוע</b><span>יום הל׳ מן הראיה, וכן יום הל״א.</span></div></div>
+        <div class="mk"><div class="sy">ח׳</div><div>
+          <b>וסת החודש</b><span>אותו יום בחודש שראתה בחודש הקודם.</span></div></div>
+        <div class="mk"><div class="sy">פ׳</div><div>
+          <b>וסת ההפלגה</b><span>מספר ימי ההפלגה, עם המספר (כגון פ 28).</span></div></div>
+      </div>
     </div>
 
-    <div class="print">
-      <p style="margin-bottom:10px"><b>להדפסה:</b></p>
-      <p style="margin-bottom:6px">
-        <bdi>A4</bdi> &nbsp;·&nbsp; לרוחב &nbsp;·&nbsp;
-        בגודל מלא <bdi>100%</bdi> — לא ״התאם לעמוד״ &nbsp;·&nbsp; צד אחד.
-      </p>
-      <p class="en" style="margin:0 0 16px">
-        A4 · Landscape · Actual size (100%, <i>not</i> fit-to-page) · single-sided.
-      </p>
-      <p style="font-size:16px; margin:0">
-        בכרזה — כל גליון חוזר על כשני סנטימטרים מן הגליון שלידו בשולים.
-        יש להניחם זה על זה עד שהכתב מכוון, ואז להדביק.
-      </p>
+    <p class="rv" style="margin-top:30px; font-size:16.5px; color:var(--on-bone-dim)">
+      החשבון מתחיל מיום הראיה עצמו, והוא יום א׳ למנין.
+      הכל מבואר בעמוד השני של הלוח.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════ scope ═══════════ -->
+<section class="dark">
+  <div class="w">
+    <div class="num rv"><i>ו</i><hr></div>
+    <div class="rv">
+      <p class="lbl">And what it leaves to a Rav</p>
+      <h2>ומה שאינו בו</h2>
+    </div>
+
+    <div class="scope rv" style="margin-top:34px">
+      <div>
+        <h3 style="color:var(--gold-lt)">בלוח</h3>
+        <ul>
+          <li>מקום לרישום ראיה, הפסק טהרה וטבילה</li>
+          <li>סימון ימי הוסת: עונה בינונית ואור זרוע, וסת החודש, וסת ההפלגה</li>
+          <li>תאריך עברי ולועזי, יום השבוע, פרשת השבוע וימים טובים</li>
+          <li>מקום למלא בכתב יד את הרישום מן השנה שעברה</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color:var(--gold-lt)">אצל מורה הוראה</h3>
+        <ul>
+          <li>גדרי הפרישה — כל היום או עונה אחת</li>
+          <li>דיני וסת קבוע</li>
+          <li>וסת הדילוג</li>
+          <li>מנין ימי המינימום</li>
+        </ul>
+        <p style="margin-top:18px; font-size:16px; color:var(--on-dark-dim)">
+          דברים אלו לא נדפסו בלוח בכוונה, לפי שאין ראוי לפסוק בהם בדפוס.
+        </p>
+      </div>
     </div>
   </div>
-</div></section>
+</section>
+
+<!-- ═══════════ faq ═══════════ -->
+<section class="bone" id="faq">
+  <div class="w-nar">
+    <div class="num rv"><i>ז</i><hr></div>
+    <div class="rv">
+      <p class="lbl">Questions</p>
+      <h2>שאלות</h2>
+    </div>
+
+    <div class="rv" style="margin-top:26px">
+      <details open>
+        <summary>איזו שנה אני צריכה?</summary>
+        <p>השנה הנוכחית. והלוח מתחיל מחודש אלול של השנה הקודמת, כדי שאפשר להתחיל
+           בו עוד קודם ראש השנה — ואותה שורת אלול היא גם שורת הדוגמה.</p>
+      </details>
+      <details>
+        <summary>ומה עם שנה מעוברת?</summary>
+        <p>מאליה. הלוח בודק את השנה ומדפיס י״ג חדשים כשצריך, עם אדר א׳ ואדר ב׳.
+           אין מה לבחור ואין מה לבדוק.</p>
+      </details>
+      <details>
+        <summary>אפשר להתחיל באמצע השנה?</summary>
+        <p>בודאי. יש בעמוד השני מקום למלא בכתב יד את הרישום מן השנה שעברה —
+           הראיה האחרונה, ההפלגה האחרונה, ווסת קבוע אם יש — וממשיכים משם.</p>
+      </details>
+      <details>
+        <summary>צריך לדעת תאריכים עבריים?</summary>
+        <p>לא. בכל משבצת נדפסים שני התאריכים, העברי והלועזי, וגם יום השבוע.</p>
+      </details>
+      <details>
+        <summary>מה ההבדל בין הלוח לכרזה?</summary>
+        <p>אותו לוח ממש. הכרזה מוגדלת על ארבעה גליונות <bdi>A4</bdi>, להדביקם יחד
+           לגודל <bdi>A2</bdi> ולתלות על הקיר.</p>
+      </details>
+      <details>
+        <summary>זה עולה משהו?</summary>
+        <p>לא. חנם לגמרי, בלי הרשמה ובלי שום פרט אישי. מופץ לזכות הרבים,
+           ומותר להדפיס ולהעתיק ולחלק לכל מי שירצה.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ haskamos ═══════════ -->
+<section class="dark">
+  <div class="w-nar">
+    <div class="rv" style="text-align:center">
+      <p class="lbl" style="text-align:center">Haskamos</p>
+      <h2 style="margin-bottom:30px">הסכמות</h2>
+    </div>
+    <div class="rv">{{HASKAMOS}}</div>
+  </div>
+</section>
+
+<!-- ═══════════ download ═══════════ -->
+<section class="dark" id="get" style="padding-top:clamp(56px,7vw,86px)">
+  <div class="w">
+    <div class="rv" style="text-align:center; margin-bottom:44px">
+      <p class="lbl" style="text-align:center">Download</p>
+      <h2>קח אותו</h2>
+      <p class="lede" style="max-width:520px; margin-inline:auto">
+        חנם, בלי הרשמה. מותר להדפיס, להעתיק ולחלק.
+      </p>
+    </div>
+
+    <div class="getgrid rv">
+      <div class="picker">
+        <label for="y">בחר שנה</label>
+        <select id="y" onchange="upd()">{{OPTIONS}}</select>
+        <div class="stack">
+          <a class="btn full"       id="pdf"    href="{{PDF_HREF}}">הורד את הלוח</a>
+          <a class="btn ghost full" id="poster" href="{{POSTER_HREF}}">כרזה גדולה &nbsp;<bdi>4×A4</bdi></a>
+        </div>
+        <p class="fine">A4 · 2 pages · PDF</p>
+      </div>
+
+      <div class="howto">
+        <h3 style="color:var(--gold-lt)">להדפסה</h3>
+        <p style="color:var(--on-dark)">
+          <bdi>A4</bdi> &nbsp;·&nbsp; לרוחב &nbsp;·&nbsp;
+          בגודל מלא <span class="k"><bdi>100%</bdi></span> — לא ״התאם לעמוד״
+          &nbsp;·&nbsp; צד אחד.
+        </p>
+        <p class="en" style="margin-bottom:22px">
+          A4 · Landscape · Actual size (100%, <i>not</i> fit-to-page) · single-sided.
+        </p>
+        <p style="font-size:16.5px; color:var(--on-dark-dim); margin:0">
+          בכרזה — כל גליון חוזר על כשני סנטימטרים מן הגליון שלידו בשולים.
+          יש להניחם זה על זה עד שהכתב מכוון, ואז להדביק.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer>
-  <div class="wrap">
+  <div class="w">
     <div class="ded">מופץ לזכות הרבים &nbsp;·&nbsp; לעילוי נשמת הרה״צ ר׳ דוד בן הרה״ג ר׳ שמעון זצ״ל</div>
     <div>בכל ספק או דבר שאינו ברור — נכון לשאול אצל רב מורה הוראה.</div>
-    <div style="margin-top:8px">
+    <div style="margin-top:10px">
       לשאלות: <a class="tel" href="tel:{{TEL_HREF}}">{{TEL}}</a>
     </div>
-    <div class="fine">
-      Free to print, copy and distribute. For anything unclear or in doubt, ask a Rav.
-    </div>
+    <div class="fine">Free to print, copy and distribute. For anything unclear or in doubt, ask a Rav.</div>
   </div>
 </footer>
 
 <script>
-  // Templated, because the live service serves PDFs from a route while the
-  // static export ships them as plain files next to this page.
-  var PDF_URL    = '{{PDF_URL}}';
-  var POSTER_URL = '{{POSTER_URL}}';
-
+  // Templated: the live service serves PDFs from a route, the static export
+  // ships them as plain files next to this page.
+  var PDF_URL = '{{PDF_URL}}', POSTER_URL = '{{POSTER_URL}}';
   function upd(){
     var y = document.getElementById('y').value;
     document.getElementById('pdf').href    = PDF_URL.replace('{y}', y);
     document.getElementById('poster').href = POSTER_URL.replace('{y}', y);
   }
   upd();
+
+  // Solidify the nav once the hero has scrolled past its own height.
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('stuck', window.scrollY > 40); }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Reveal on scroll. Anything not observed stays visible, so the page still
+  // reads with JS off — .rv only hides once we know we can un-hide it.
+  var rv = [].slice.call(document.querySelectorAll('.rv'));
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e, i){
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        setTimeout(function(){ el.classList.add('in'); }, Math.min(i, 5) * 70);
+        io.unobserve(el);
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+    rv.forEach(function(el){ io.observe(el); });
+  } else {
+    rv.forEach(function(el){ el.classList.add('in'); });
+  }
 </script>
 </html>
