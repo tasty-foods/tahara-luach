@@ -16,10 +16,40 @@ from bidi.algorithm import get_display
 YEAR = int(sys.argv[1]) if len(sys.argv) > 1 else 5787
 QUESTIONS_TEL = "+32 491 28 03 50"
 
-FD = os.environ.get('FONT_DIR', '/usr/share/fonts/truetype/dejavu')
-pdfmetrics.registerFont(TTFont('Deja',   f'{FD}/DejaVuSans.ttf'))
-pdfmetrics.registerFont(TTFont('Deja-B', f'{FD}/DejaVuSans-Bold.ttf'))
-pdfmetrics.registerFont(TTFont('DejaC',  f'{FD}/DejaVuSansMono.ttf'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+FD   = os.environ.get('FONT_DIR', os.path.join(HERE, 'fonts'))
+
+# Latin/mono = DejaVu; Hebrew = Frank Ruhl Libre.  Both are vendored in fonts/ so the
+# build is identical on every OS; FONT_DIR can point elsewhere, system dirs are a fallback.
+_SYS_FONT_DIRS = [FD,
+    '/usr/share/fonts/truetype/dejavu', '/usr/share/fonts/truetype/frank-ruhl-libre',
+    'C:/Windows/Fonts', os.path.expanduser('~/AppData/Local/Microsoft/Windows/Fonts'),
+    '/Library/Fonts', os.path.expanduser('~/Library/Fonts')]
+
+def _font(fname):
+    for d in _SYS_FONT_DIRS:
+        p = os.path.join(d, fname)
+        if os.path.isfile(p):
+            return p
+    sys.exit(f"Font not found: {fname}\n"
+             f"Looked in: {', '.join(_SYS_FONT_DIRS)}\n"
+             f"The fonts/ directory should hold DejaVu* and FrankRuhlLibre-*.ttf.")
+
+pdfmetrics.registerFont(TTFont('Deja',   _font('DejaVuSans.ttf')))
+pdfmetrics.registerFont(TTFont('Deja-B', _font('DejaVuSans-Bold.ttf')))
+pdfmetrics.registerFont(TTFont('DejaC',  _font('DejaVuSansMono.ttf')))
+pdfmetrics.registerFont(TTFont('Heb',    _font('FrankRuhlLibre-Regular.ttf')))
+pdfmetrics.registerFont(TTFont('Heb-B',  _font('FrankRuhlLibre-Bold.ttf')))
+
+HEB_F, HEB_BF = 'Heb', 'Heb-B'
+# Frank Ruhl Libre runs smaller than DejaVu at the same point size; sizes in the layout
+# below are DejaVu-calibrated, so Hebrew is scaled up to match its optical weight.
+HEB_SCALE = float(os.environ.get('HEB_SCALE', '1.12'))
+
+def hsz(sz):
+    return sz * HEB_SCALE
+def hwidth(s, sz, bold=False):
+    return pdfmetrics.stringWidth(s, HEB_BF if bold else HEB_F, hsz(sz))
 
 def heb(s):
     return get_display(s)
@@ -121,17 +151,18 @@ hy0 = PAGE_H - MARGIN - HEADER_H
 c.setFillColor(HEADER_BG); c.rect(MARGIN, hy0, INNER_W, HEADER_H, fill=1, stroke=0)
 c.setFillColor(HEADER_TX); c.setFont('Deja-B', 10.5)
 c.drawString(MARGIN + 10, hy0 + 4.5, "TAHARA CALENDAR")
+c.setFont(HEB_BF, hsz(10.5))
 c.drawRightString(MARGIN + INNER_W - 10, hy0 + 4.5, heb(heb_year(YEAR)) + f"  ·  {YEAR}")
 title = heb('לוח טהרה')
 ded   = heb("מופץ לזכות הרבים לעילוי נשמת הרה''צ ר' דוד בן הרה''ג ר' שמעון זצ''ל")
 sep   = "   ·   "
-dw = pdfmetrics.stringWidth(ded, 'Deja', 6.5)
+dw = hwidth(ded, 6.5)
 sw = pdfmetrics.stringWidth(sep, 'Deja', 8)
-tw = pdfmetrics.stringWidth(title, 'Deja-B', 10.5)
+tw = hwidth(title, 10.5, bold=True)
 gl = MARGIN + INNER_W/2 - (tw+sw+dw)/2
-c.setFont('Deja', 6.5); c.drawString(gl, hy0 + 5, ded)
-c.setFont('Deja', 8);   c.drawString(gl + dw, hy0 + 5, sep)
-c.setFont('Deja-B', 10.5); c.drawString(gl + dw + sw, hy0 + 4.5, title)
+c.setFont(HEB_F, hsz(6.5));   c.drawString(gl, hy0 + 5, ded)
+c.setFont('Deja', 8);         c.drawString(gl + dw, hy0 + 5, sep)
+c.setFont(HEB_BF, hsz(10.5)); c.drawString(gl + dw + sw, hy0 + 4.5, title)
 
 for ri, (hy, hm) in enumerate(ROW_ORDER):
     row_top = GRID_TOP - ri*ROW_H
@@ -189,7 +220,7 @@ for ri, (hy, hm) in enumerate(ROW_ORDER):
         c.setFillColor(ccol); c.setFont('DejaC', 3.1)
         c.drawRightString(cell_x + cell_w - 1.5, cell_y + cell_h - 7.5,
                           f"{gd.day:02d}/{gd.month:02d}")
-        c.setFillColor(gcol); c.setFont('Deja', 5.4)
+        c.setFillColor(gcol); c.setFont(HEB_F, hsz(5.4))
         c.drawString(cell_x + 2, cell_y + 2.5, gim(day))
 
         if gd.weekday() in (5, 6) and not is_yt:
@@ -199,24 +230,24 @@ for ri, (hy, hm) in enumerate(ROW_ORDER):
                 ps = None
             if ps:
                 pd = heb(ps); fs = 4.8
-                while fs > 3.0 and pdfmetrics.stringWidth(pd, 'Deja', fs) > cell_w - 2:
+                while fs > 3.0 and hwidth(pd, fs) > cell_w - 2:
                     fs -= 0.1
-                c.setFillColor(PARSHA_COL); c.setFont('Deja', fs)
+                c.setFillColor(PARSHA_COL); c.setFont(HEB_F, hsz(fs))
                 c.drawCentredString(cell_x + cell_w/2, mid - 6.5, pd)
 
         if is_yt:
-            c.setFillColor(YT_TEXT); c.setFont('Deja', 4.2)
+            c.setFillColor(YT_TEXT); c.setFont(HEB_F, hsz(4.2))
             c.drawCentredString(cell_x + cell_w/2, mid - 6.5,
                                 heb(YT_LABEL.get(fest, fest or '')))
 
         if is_sample:
             nm = SAMPLE_ANN.get((day, 'night'))
             if nm:
-                c.setFillColor(SAMPLE_TXT); c.setFont('Deja-B', 6)
+                c.setFillColor(SAMPLE_TXT); c.setFont(HEB_BF, hsz(6))
                 c.drawCentredString(cell_x + cell_w/2, mid + 1.5, heb(nm))
             dm = SAMPLE_ANN.get((day, 'day'))
             if dm:
-                c.setFillColor(SAMPLE_TXT); c.setFont('Deja-B', 6)
+                c.setFillColor(SAMPLE_TXT); c.setFont(HEB_BF, hsz(6))
                 c.drawCentredString(cell_x + cell_w/2, cell_y + 6.5, heb(dm))
 
     lx = GRID_X + 30*DAY_W
@@ -227,14 +258,14 @@ for ri, (hy, hm) in enumerate(ROW_ORDER):
     midL = row_bot + ROW_H/2
     hname = dates.HebrewDate(hy, hm, 1).month_name(hebrew=True)
     ename = dates.HebrewDate(hy, hm, 1).month_name()
-    c.setFillColor(MONTH_HE); c.setFont('Deja-B', 11)
+    c.setFillColor(MONTH_HE); c.setFont(HEB_BF, hsz(11))
     c.drawString(lx + 4, midL + 1.5, heb(hname))
     c.setFillColor(MONTH_EN); c.setFont('Deja', 7)
     c.drawString(lx + 4, midL - 9, ename)
     c.setFillColor(YEAR_TX); c.setFont('Deja', 6)
     c.drawRightString(lx + LABEL_W - 3, row_bot + 2.5, str(hy))
     if is_sample:
-        c.setFillColor(HexColor('#A04000')); c.setFont('Deja-B', 6.5)
+        c.setFillColor(HexColor('#A04000')); c.setFont(HEB_BF, hsz(6.5))
         c.drawRightString(lx + LABEL_W - 3, row_bot + ROW_H - 9, heb('דוגמה'))
 
 # ================= PAGE 2 =================
@@ -242,8 +273,10 @@ c.showPage()
 P2T = 22
 yt0 = PAGE_H - MARGIN - P2T
 c.setFillColor(HEADER_BG); c.rect(MARGIN, yt0, INNER_W, P2T, fill=1, stroke=0)
-c.setFillColor(HEADER_TX); c.setFont('Deja-B', 12)
+c.setFillColor(HEADER_TX)
+c.setFont(HEB_BF, hsz(12))
 c.drawRightString(MARGIN + INNER_W - 12, yt0 + 6.5, heb('הוראות שימוש'))
+c.setFont('Deja-B', 12)
 c.drawString(MARGIN + 12, yt0 + 6.5, "INSTRUCTIONS FOR USE")
 
 SUB   = HexColor('#1A237E'); BODY = HexColor('#2F3942')
@@ -266,13 +299,14 @@ c.setStrokeColor(HexColor('#5A6B7C')); c.setLineWidth(0.9)
 c.roundRect(bx, by, bw, bh, 4, fill=0, stroke=1)
 c.setFillColor(WEEKDAY_COL); c.setFont('Deja', 6); c.drawString(bx+4, by+bh-10, "TUE")
 c.setFillColor(CIVIL_DIM); c.setFont('DejaC', 5); c.drawRightString(bx+bw-4, by+bh-10, "18/08")
-c.setFillColor(GIM_DATE); c.setFont('Deja', 7); c.drawString(bx+4, by+5, gim(18))
-c.setFillColor(ANN); c.setFont('Deja-B', 8)
+c.setFillColor(GIM_DATE); c.setFont(HEB_F, hsz(7)); c.drawString(bx+4, by+5, gim(18))
+c.setFillColor(ANN); c.setFont(HEB_BF, hsz(8))
 c.drawCentredString(bx+bw*0.5, by+bh*0.62, heb('ר'))
 c.drawCentredString(bx+bw*0.5, by+bh*0.18, heb('ה'))
-c.setFillColor(BODY); c.setFont('Deja-B', 7.5)
+c.setFillColor(BODY); c.setFont(HEB_BF, hsz(7.5))
 c.drawString(bx+bw+8, by+bh*0.68, heb('עונת לילה'))
 c.drawString(bx+bw+8, by+bh*0.20, heb('עונת יום'))
+c.setFont('Deja-B', 7.5)
 c.drawRightString(bx-8, by+bh*0.68, "Night onah")
 c.drawRightString(bx-8, by+bh*0.20, "Day onah")
 c.setStrokeColor(HexColor('#999999')); c.setLineWidth(0.4)
@@ -284,16 +318,16 @@ c.line(bx-6, by+bh*0.20, bx, by+bh*0.20)
 col_top = by - 14
 
 def he_sub(t, y, sz=11):
-    c.setFillColor(SUB); c.setFont('Deja-B', sz); c.drawRightString(HE_R, y, heb(t)); return y - 13.5
+    c.setFillColor(SUB); c.setFont(HEB_BF, hsz(sz)); c.drawRightString(HE_R, y, heb(t)); return y - 13.5
 def he_line(t, y, sz=8.5, ind=0, col=None):
-    c.setFillColor(col or BODY); c.setFont('Deja', sz); c.drawRightString(HE_R-ind, y, heb(t)); return y - 11
+    c.setFillColor(col or BODY); c.setFont(HEB_F, hsz(sz)); c.drawRightString(HE_R-ind, y, heb(t)); return y - 11
 def he_group(t, y):
-    c.setFillColor(GROUP); c.setFont('Deja-B', 9); c.drawRightString(HE_R, y, heb(t)); return y - 12
+    c.setFillColor(GROUP); c.setFont(HEB_BF, hsz(9)); c.drawRightString(HE_R, y, heb(t)); return y - 12
 def he_mark(sym, name, desc, y):
-    c.setFillColor(ANN); c.setFont('Deja-B', 9.5); c.drawRightString(HE_R, y, heb(sym))
-    c.setFillColor(SUB); c.setFont('Deja-B', 8.5); c.drawRightString(HE_R-15, y, heb(name))
+    c.setFillColor(ANN); c.setFont(HEB_BF, hsz(9.5)); c.drawRightString(HE_R, y, heb(sym))
+    c.setFillColor(SUB); c.setFont(HEB_BF, hsz(8.5)); c.drawRightString(HE_R-15, y, heb(name))
     y -= 10
-    c.setFillColor(BODY); c.setFont('Deja', 8.5); c.drawRightString(HE_R-15, y, heb(desc))
+    c.setFillColor(BODY); c.setFont(HEB_F, hsz(8.5)); c.drawRightString(HE_R-15, y, heb(desc))
     return y - 11.5
 
 def en_sub(t, y, sz=11):
@@ -364,13 +398,15 @@ ry = y - rh
 c.setFillColor(HexColor('#FFF8E1')); c.rect(MARGIN, ry, INNER_W, rh, fill=1, stroke=0)
 c.setStrokeColor(HexColor('#A04000')); c.setLineWidth(1.0)
 c.rect(MARGIN, ry, INNER_W, rh, fill=0, stroke=1)
-c.setFillColor(HexColor('#A04000')); c.setFont('Deja-B', 9.5)
+c.setFillColor(HexColor('#A04000')); c.setFont(HEB_BF, hsz(9.5))
 c.drawRightString(HE_R, ry + rh - 12, heb('כלל הלוח — למצוא את ימי הוסת בנקל'))
+c.setFont('Deja-B', 9.5)
 c.drawString(EN_L, ry + rh - 12, "The rule of this luach — finding the veset days at a glance")
-c.setFillColor(BODY); c.setFont('Deja', 8.2)
+c.setFillColor(BODY); c.setFont(HEB_F, hsz(8.2))
 c.drawRightString(HE_R, ry + rh - 24, heb('המשבצת שמתחת לראיה — אותו מקום בשורה הבאה — היא תמיד אותו יום בחודש, והיא וסת החודש.'))
 c.drawRightString(HE_R, ry + rh - 34, heb('ולפי שהחודש כ"ט או ל\' יום: בחודש חסר היא גם יום הל\' (עונה בינונית),'))
 c.drawRightString(HE_R, ry + rh - 44, heb('ובחודש מלא היא יום הל"א (אור זרוע), ויום הל\' הוא היום שלפניו.'))
+c.setFont('Deja', 8.2)
 c.drawString(EN_L, ry + rh - 24, "The cell directly below a re'iyah — same place, next row — is always the same")
 c.drawString(EN_L, ry + rh - 34, "Hebrew date, i.e. the Veset HaChodesh. In a 29-day month it is also day 30")
 c.drawString(EN_L, ry + rh - 44, "(Onah Beinonit); in a 30-day month it is day 31 (Or Zarua), day 30 being before it.")
@@ -380,8 +416,9 @@ kh = 42
 ky = y - kh
 c.setStrokeColor(HexColor('#5A6B7C')); c.setLineWidth(0.8)
 c.rect(MARGIN, ky, INNER_W, kh, fill=0, stroke=1)
-c.setFillColor(SUB); c.setFont('Deja-B', 9)
+c.setFillColor(SUB); c.setFont(HEB_BF, hsz(9))
 c.drawRightString(HE_R, ky + kh - 12, heb('רישום מן השנה שעברה (למלא בכתב יד)'))
+c.setFont('Deja-B', 9)
 c.drawString(EN_L, ky + kh - 12, "Record carried over from last year (fill in by hand)")
 fields_he = ['הראיה האחרונה — תאריך ועונה:', 'ההפלגה האחרונה — מספר ימים:', 'וסת קבוע (אם יש):']
 fields_en = ["Last re'iyah — date & onah:", "Last haflagah — no. of days:", "Kavua veset (if any):"]
@@ -390,6 +427,7 @@ for i in range(3):
     fx = MARGIN + 12 + i*fw
     c.setFillColor(BODY); c.setFont('Deja', 7)
     c.drawString(fx, ky + 17, fields_en[i])
+    c.setFont(HEB_F, hsz(7))
     c.drawRightString(fx + fw - 14, ky + 17, heb(fields_he[i]))
     c.setStrokeColor(HexColor('#9AA3AC')); c.setLineWidth(0.6)
     c.line(fx, ky + 8, fx + fw - 14, ky + 8)
@@ -399,13 +437,15 @@ nh = 26; ny = y - nh
 c.setFillColor(HexColor('#EFF3F7')); c.rect(MARGIN, ny, INNER_W, nh, fill=1, stroke=0)
 c.setStrokeColor(HexColor('#5A6B7C')); c.setLineWidth(1.0)
 c.rect(MARGIN, ny, INNER_W, nh, fill=0, stroke=1)
-c.setFillColor(HexColor('#2F4A66')); c.setFont('Deja-B', 8.5)
+c.setFillColor(HexColor('#2F4A66')); c.setFont(HEB_BF, hsz(8.5))
 c.drawRightString(HE_R, ny + nh - 10, heb('הדרכה'))
+c.setFont('Deja-B', 8.5)
 c.drawString(EN_L, ny + nh - 10, "Guidance")
-c.setFillColor(HexColor('#2F2F2F')); c.setFont('Deja', 8.2)
+c.setFillColor(HexColor('#2F2F2F')); c.setFont(HEB_F, hsz(8.2))
 _he_txt = heb('בכל ספק או דבר שאינו ברור — נכון לשאול אצל רב מורה הוראה.   לשאלות:')
 c.drawRightString(HE_R, ny + 7, _he_txt)
-_he_w = pdfmetrics.stringWidth(_he_txt, 'Deja', 8.2)
+_he_w = hwidth(_he_txt, 8.2)
+c.setFont('Deja', 8.2)
 c.drawRightString(HE_R - _he_w - 4, ny + 7, QUESTIONS_TEL)
 c.drawString(EN_L, ny + 7, "For anything unclear or in doubt, it is best to ask a Rav.   Questions: " + QUESTIONS_TEL)
 
