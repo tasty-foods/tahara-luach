@@ -108,6 +108,46 @@ this page's CSS, so the layout has to be rebuilt with Sites' own blocks: upload
 button at its file, and insert `dist/diagrams/*.svg` as the two explainer
 images.
 
+## Search
+
+The site is built to be indexable, not to chase tricks.
+
+* **Two languages.** `/` is Hebrew, `/en/` is English, cross-linked with
+  `hreflang` he / en / x-default. The English page exists because most of this
+  audience searches in English or transliteration — an all-Hebrew page gives
+  Google almost nothing to match.
+* **Structured data** as a schema.org `@graph`: WebSite, WebPage, ImageObject,
+  CreativeWork (free PDF) and FAQPage. FAQ entries are parsed back out of the
+  rendered `<details>` blocks, so the schema can never disagree with the page.
+* **sitemap.xml** with hreflang alternates and every PDF; **robots.txt**.
+* **`preview/og.jpg`** — a 1200x630 social card composed from the luach itself.
+* **Performance**: WebP at three widths behind `<picture>`, hero preloaded with
+  `fetchpriority="high"`, explicit `width`/`height` on every image.
+
+### robots.txt lives in a different repo
+
+`robots.txt` is only ever read at the **domain root**. This site sits at
+`tasty-foods.github.io/tahara-luach/`, so its own copy is decorative — the one
+crawlers obey is served from the separate
+[`tasty-foods.github.io`](https://github.com/tasty-foods/tasty-foods.github.io)
+repo, which also carries a sitemap index pointing here.
+
+### What still needs a human
+
+Google Search Console cannot be automated. Verifying the property is what
+unlocks submitting the sitemap and *Request indexing*, and nothing else
+substitutes for it:
+
+1. Add the property `https://tasty-foods.github.io/tahara-luach/` in Search
+   Console, HTML-tag method.
+2. Put the token in `GSC_VERIFY` in `page.py` (or the env var) and push — it
+   renders on both pages.
+3. Submit `sitemap.xml`, then use URL Inspection → Request indexing on both `/`
+   and `/en/`.
+
+IndexNow is pushed automatically after every deploy, but that covers Bing,
+Yandex, Seznam and Naver only — Google does not participate.
+
 ## Deploying the live service
 
 ```bash
