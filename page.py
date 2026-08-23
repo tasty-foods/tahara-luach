@@ -60,10 +60,11 @@ def offered_years(cur=None):
     return list(range(cur + YEAR_SPAN[0], cur + YEAR_SPAN[1] + 1))
 
 
-def render(*, fonts, pdf_url, poster_url, cur=None):
+def render(*, fonts, previews, pdf_url, poster_url, cur=None):
     """Fill the template.
 
     fonts       url prefix for the font files, no trailing slash
+    previews    url prefix for the preview images, no trailing slash
     pdf_url     url pattern for the calendar, with a {y} placeholder
     poster_url  same, for the poster
     """
@@ -80,8 +81,10 @@ def render(*, fonts, pdf_url, poster_url, cur=None):
     return (page
             .replace("{{OPTIONS}}", opts)
             .replace("{{YEAR}}", str(cur))
+            .replace("{{HEBYEAR}}", heb_year(cur))
             .replace("{{HASKAMOS}}", haskamos_html())
             .replace("{{FONTS}}", fonts)
+            .replace("{{PREVIEWS}}", previews)
             .replace("{{PDF_HREF}}", pdf_url.replace("{y}", str(cur)))
             .replace("{{POSTER_HREF}}", poster_url.replace("{y}", str(cur)))
             .replace("{{PDF_URL}}", pdf_url)

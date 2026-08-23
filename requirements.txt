@@ -2,3 +2,5 @@ pyluach>=2.2.0
 python-bidi>=0.4.2
 reportlab>=4.0.0
 pypdf>=5.0.0
+pypdfium2>=4.30.0
+pillow>=10.0.0

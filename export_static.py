@@ -26,6 +26,7 @@ import subprocess
 import sys
 
 import page
+import preview
 from hebyear import heb_year, current_year
 
 # the progress lines carry Hebrew year names, which a cp1252 console cannot encode
@@ -65,14 +66,14 @@ def export_diagrams(html, out_dir):
     A page builder like Google Sites will not take our HTML, but it will happily
     insert an image — so ship the diagrams in a form that can be uploaded.
     """
-    # Only the ones inside a <figure> — the favicon in <head> is also an <svg>,
-    # and a bare search picks it up first.
-    figures = re.findall(r'<figure\b.*?</figure>', html, re.S)
-    svgs = [m.group(0) for f in figures
-            for m in [re.search(r'<svg\b.*?</svg>', f, re.S)] if m]
-    names = ['veset-alignment.svg', 'day-cell.svg']
+    # Only figures carrying data-export — the favicon in <head> is also an <svg>,
+    # and the attribute names the file so adding a diagram cannot mis-name it.
+    figures = re.findall(r'<figure\b[^>]*\bdata-export="([^"]+)"[^>]*>(.*?)</figure>',
+                         html, re.S)
+    pairs = [(m.group(0), f'{name}.svg') for name, body in figures
+             for m in [re.search(r'<svg\b.*?</svg>', body, re.S)] if m]
     written = []
-    for svg, name in zip(svgs, names):
+    for svg, name in pairs:
         # standalone files need the namespace and their own size
         if 'xmlns=' not in svg:
             svg = svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"', 1)
@@ -99,7 +100,7 @@ def main():
         for name in os.listdir(DIST):
             p = os.path.join(DIST, name)
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
-    for d in ('luach', 'fonts', 'diagrams', '_build'):
+    for d in ('luach', 'fonts', 'diagrams', 'preview', '_build'):
         os.makedirs(os.path.join(DIST, d), exist_ok=True)
 
     print(f"Building {len(years)} years into {DIST}\n")
@@ -109,8 +110,15 @@ def main():
         total += cal + pos
         print(f"  {y}  {heb_year(y):>6}   calendar {cal//1024:>4} KB   poster {pos//1024:>5} KB")
 
+    # preview images of the year the page defaults to — the site shows the luach
+    shots = preview.render(os.path.join(WORK, f'Tahara_Calendar_{cur}.pdf'),
+                           os.path.join(DIST, 'preview'))
+    print("\n  previews: " + ", ".join(
+        f"{n} {os.path.getsize(p)//1024} KB" for n, p in shots.items()))
+
     # the page itself, with links pointing at the files we just wrote
     html = page.render(fonts="fonts",
+                       previews="preview",
                        pdf_url="luach/Luach_Tahara_{y}.pdf",
                        poster_url="luach/Luach_Tahara_{y}_poster.pdf",
                        cur=cur)

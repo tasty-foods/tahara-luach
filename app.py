@@ -21,6 +21,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 import page
+import preview
 from hebyear import heb_year
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -85,8 +86,24 @@ def get_poster(year: int):
                         filename=f"Luach_Tahara_{heb_year(year)}_{year}_poster.pdf")
 
 
+@app.get("/preview/{name}.jpg")
+def get_preview(name: str):
+    """Preview images of the current year's luach, rendered once and cached."""
+    if name not in ('page1', 'page2', 'detail'):
+        raise HTTPException(404, "No such preview.")
+
+    out_dir = os.path.join(CACHE, 'preview')
+    path = os.path.join(out_dir, f'{name}.jpg')
+    if not os.path.exists(path):
+        with _lock:
+            if not os.path.exists(path):
+                preview.render(calendar_pdf(page.current_year()), out_dir)
+    return FileResponse(path, media_type="image/jpeg")
+
+
 @app.get("/", response_class=HTMLResponse)
 def index():
     return page.render(fonts="/fonts",
+                       previews="/preview",
                        pdf_url="/luach/{y}.pdf",
                        poster_url="/luach/{y}/poster.pdf")
