@@ -87,22 +87,26 @@ dist/diagrams/*.svg                   the two diagrams as standalone images
 Both the live service and this export render the **same** `templates/index.html`
 through `page.py`, so they cannot drift.
 
-### Publishing on Google Sites
+### Publishing
 
-Google Sites runs no server code, so it can never generate a PDF on demand —
-which is exactly what the static export is for.
+`.github/workflows/deploy.yml` builds `dist/` and publishes it to GitHub Pages
+on every push to `main`, plus once a month. The monthly run matters: the offered
+years come from today's Hebrew date, so the site rolls over to the new year
+after Rosh Hashana on its own.
 
-1. `python3 export_static.py`
-2. Upload `dist/luach/*.pdf` to Google Drive and share them *anyone with the
-   link*.
-3. Build the page in Sites and link each year's button to its Drive file.
-   `dist/diagrams/*.svg` are the two explainer diagrams, ready to insert as
-   images.
+To turn it on: push the repo to GitHub, then **Settings → Pages → Source →
+GitHub Actions**. The workflow runs `verify.py` before it builds, so a broken
+invariant fails the deploy instead of shipping.
 
-Sites' editor will not accept the page's own CSS, so the layout has to be
-rebuilt with its blocks — the copy, the diagrams and the PDFs all carry over.
-To keep the design exactly as built, host `dist/` on a static host instead
-(GitHub Pages, Netlify, Cloudflare Pages) and link to it from Sites.
+For a one-off with no repo, drag `dist/` onto <https://app.netlify.com/drop>.
+
+**Google Sites** runs no server code and cannot generate a PDF on demand, so it
+cannot host the luach itself — link to the published site from a Sites page
+instead. If the page really must live inside Sites, its editor will not take
+this page's CSS, so the layout has to be rebuilt with Sites' own blocks: upload
+`dist/luach/*.pdf` to Drive shared *anyone with the link*, point each year's
+button at its file, and insert `dist/diagrams/*.svg` as the two explainer
+images.
 
 ## Deploying the live service
 

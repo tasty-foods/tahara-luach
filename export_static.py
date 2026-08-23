@@ -122,6 +122,11 @@ def main():
                         os.path.join(DIST, 'fonts', name))
 
     diagrams = export_diagrams(html, os.path.join(DIST, 'diagrams'))
+
+    # GitHub Pages runs Jekyll over an uploaded site unless told not to, which
+    # would drop any file or folder whose name begins with an underscore.
+    io.open(os.path.join(DIST, '.nojekyll'), 'w').close()
+
     shutil.rmtree(WORK)
 
     total += os.path.getsize(os.path.join(DIST, 'index.html'))
