@@ -298,8 +298,78 @@ def sitemap(lastmod, cur=None):
             + "\n".join(urls) + '\n</urlset>\n')
 
 
+# AI answer engines (ChatGPT, Perplexity, Claude, Copilot) crawl with their own
+# named bots rather than relying on the generic '*' rule, and some default to
+# treating an unnamed agent cautiously. Naming them explicitly as Allow is a
+# clear, low-cost signal of intent — there is nothing on this site any of them
+# shouldn't read; it is free and meant to be found and cited.
+_AI_BOTS = [
+    'GPTBot', 'ChatGPT-User', 'OAI-SearchBot',      # OpenAI
+    'PerplexityBot', 'Perplexity-User',             # Perplexity
+    'ClaudeBot', 'Claude-User', 'Claude-SearchBot',  # Anthropic
+    'Google-Extended',                               # Gemini / AI Overviews training
+    'Bingbot',                                       # Copilot rides on the Bing index
+    'Applebot-Extended',                             # Apple Intelligence / Siri
+    'CCBot',                                         # Common Crawl — many models train on this
+    'Amazonbot', 'meta-externalagent',
+]
+
+
 def robots():
+    bots = "\n\n".join(f"User-agent: {b}\nAllow: /" for b in _AI_BOTS)
     return ("User-agent: *\n"
             "Allow: /\n"
             "\n"
+            f"{bots}\n"
+            "\n"
             f"Sitemap: {SITE_URL}/sitemap.xml\n")
+
+
+def llms_txt(cur=None):
+    """llms.txt — a plain-Markdown summary for AI agents and answer engines.
+
+    Not a formal standard, but an increasingly-recognized convention
+    (llmstxt.org): a short, unambiguous brief so a model doesn't have to infer
+    what the site is from styled HTML. Kept in sync with the real content by
+    pulling the same year list and URLs everything else uses.
+    """
+    cur = cur or current_year()
+    site = SITE_URL
+    years = offered_years(cur)
+
+    lines = [
+        "# Tahara Calendar (Luach Tahara)",
+        "",
+        "> A free printable taharas hamishpacha calendar. A full Hebrew year on one "
+        "A4 sheet for recording re'iyah, hefsek taharah and tevilah, and marking the "
+        "vesos (day 30 and day 31 of the count, veset hachodesh, haflagah). Rows are "
+        "aligned by day-of-month, so the cell directly below a re'iyah is always the "
+        "same Hebrew date — the veset hachodesh — and also day 30 or day 31 of the "
+        "count. Free, no signup, distributed לזכות הרבים. In loshon hakodesh and "
+        "English.",
+        "",
+        "## Pages",
+        "",
+        f"- [English]({site}/en/): full explanation, markings, FAQ, download",
+        f"- [עברית]({site}/): same content in Hebrew",
+        "",
+        "## Download",
+        "",
+    ]
+    for y in years:
+        lines.append(f"- {heb_year(y)} / {y}: "
+                     f"[calendar]({site}/luach/Luach_Tahara_{y}.pdf) · "
+                     f"[wall poster]({site}/luach/Luach_Tahara_{y}_poster.pdf)")
+    lines += [
+        "",
+        "## Scope",
+        "",
+        "The luach covers: recording re'iyah, hefsek taharah and tevilah; marking "
+        "day 30 and day 31 of the count from the re'iyah, veset hachodesh, and "
+        "haflagah. It deliberately does not rule on the scope of perishah, kavua "
+        "veset, veset hadilug, or minimum-day counting — those are left to a moreh "
+        "horaah, and the luach says so on its own instructions page.",
+        "",
+        f"Source: {site}/",
+    ]
+    return "\n".join(lines) + "\n"

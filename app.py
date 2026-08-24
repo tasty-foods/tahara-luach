@@ -142,3 +142,8 @@ def sitemap():
 @app.get("/robots.txt")
 def robots():
     return Response(page.robots(), media_type="text/plain")
+
+
+@app.get("/llms.txt")
+def llms_txt():
+    return Response(page.llms_txt(), media_type="text/plain")

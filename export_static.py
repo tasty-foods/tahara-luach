@@ -148,6 +148,8 @@ def main():
         f.write(page.sitemap(lastmod, cur))
     with io.open(os.path.join(DIST, 'robots.txt'), 'w', encoding='utf-8') as f:
         f.write(page.robots())
+    with io.open(os.path.join(DIST, 'llms.txt'), 'w', encoding='utf-8') as f:
+        f.write(page.llms_txt(cur))
 
     # IndexNow proves ownership by serving the key back at <key>.txt.
     with io.open(os.path.join(DIST, f'{page.INDEXNOW_KEY}.txt'), 'w') as f:
