@@ -28,6 +28,12 @@ QUESTIONS_TEL = "+32 491 28 03 50"
 # is by far the fastest route into the index; nothing else here substitutes.
 GSC_VERIFY = os.environ.get('GSC_VERIFY', '0CrbzMblGw3tPxyqL1XeqNlRx5ADKzFL_WXpqdG2_34')
 
+# Bing Webmaster Tools verification token, HTML-tag method. Bing matters beyond
+# its own search share: Copilot and parts of ChatGPT's live browsing answer from
+# Bing's index rather than crawling independently, so this is one of the more
+# direct levers for AI-answer-engine visibility, not just classic web search.
+BING_VERIFY = os.environ.get('BING_VERIFY', '6F45EE3707AC713E811AB7B99AA27628')
+
 # IndexNow key. Bing, Yandex, Seznam and Naver accept an instant push; Google
 # does not participate, so this speeds up everyone except the one that matters
 # most. Free, so worth doing anyway.
@@ -258,7 +264,10 @@ def render(*, fonts, previews, pdf_url, poster_url, lang='he', cur=None):
             .replace("{{TEL}}", QUESTIONS_TEL)
             .replace("{{GSC}}",
                      f'<meta name="google-site-verification" content="{escape(GSC_VERIFY)}">'
-                     if GSC_VERIFY else ''))
+                     if GSC_VERIFY else '')
+            .replace("{{BING}}",
+                     f'<meta name="msvalidate.01" content="{escape(BING_VERIFY)}">'
+                     if BING_VERIFY else ''))
 
     # JSON-LD last: the FAQ entries are read back out of the finished markup.
     return page.replace("{{JSONLD}}", _jsonld(lang, cur, canon, page))
