@@ -58,11 +58,10 @@ up without a restart.
 
 ### Haskamos
 
-`HASKAMOS` in `page.py` holds the site's rabbinic approvals — currently one,
-from הרב א. קובה שליט״א (רב ומרא דהוראה, בית הוראה, תל אביב-יפו). Add a Rav
-only once he has actually seen the luach and agreed to be named — the section
-renders itself either way, and shows an honest "to be added" placeholder while
-the list is empty:
+`HASKAMOS` in `page.py` is an empty list, and the site shows an honest
+"to be added" placeholder. Add a Rav only once he has actually seen the luach
+and a real signed letter exists — a photo of the physical page, not a
+regenerated image of one — then the section renders itself:
 
 ```python
 HASKAMOS = [
@@ -70,9 +69,9 @@ HASKAMOS = [
 ]
 ```
 
-The current entry's `words` is transcribed from a scanned letter; a couple of
-words in the source weren't fully legible and were left out of the quote
-rather than guessed at — see the comment above `HASKAMOS` before editing it.
+See the comment above `HASKAMOS` for what happened the one time this held an
+entry: the source image traced back to what looked like an AI-generated file
+rather than a scan, so it was reverted.
 
 ## Static export
 

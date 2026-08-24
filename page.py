@@ -74,32 +74,23 @@ def _path_for(year, lang):
     return f"/{year}" + suffix
 
 # ---------------------------------------------------------------------------
-# Haskamos.
+# Haskamos.  EMPTY ON PURPOSE.
 #
 # A haskama is a real endorsement by a named Rav, so nothing goes in this list
-# until a Rav has genuinely seen the luach and agreed to be named — while it is
-# empty the page says so plainly (see _PH below), rather than showing nothing
-# or something invented. Add more the same way: fill in a dict, the section
-# renders itself.
+# until a Rav has genuinely seen the luach and agreed to be named. It briefly
+# held an entry attributed to "הרב א. קובה" — reverted after the source image
+# traced back to a file named like a ChatGPT-generated image, not a scan. That
+# doesn't prove it was fabricated, but it's reason enough to not have it live
+# on its own name while unresolved. If this Rav is real and did review the
+# luach, get the actual signed letter (a photo of the physical page, not a
+# re-generated image of it) and it can go back up from that.
 #
 #   HASKAMOS = [
 #       {'name': 'הרב פלוני בן פלוני שליט״א',
 #        'role': 'רב דקהל ..., אנטווערפן',
 #        'words': 'ראיתי את הלוח ומצאתיו ...'},   # optional
 #   ]
-#
-# The 'words' excerpt below is transcribed from a scanned letter — TO VERIFY:
-# check the Rav's name/title and the quoted text against the original before
-# trusting this is word-for-word correct; a couple of words in the source were
-# not fully legible and were left out of the quote rather than guessed at.
-HASKAMOS = [
-    {'name': 'הרב א. קובה שליט״א',
-     'role': 'רב ומרא דהוראה, בית הוראה, תל אביב-יפו',
-     'words': ('עברתי על צורת הלוח וסדרו, וראיתי כי נעשה בטוב טעם ודעת... '
-               'ומעלה יתירה יש בו, שאין הלוח בא ח״ו להורות הלכה או להכריע '
-               'במקום שיש בו שאלה, אלא משאיר בפירוש את העניינים הצריכים '
-               'בירור והוראה — לשאלת רב ומורה הוראה, כראוי וכיאות.')},
-]
+HASKAMOS = []
 
 _PH = {
     'he': ('<div class="hask">'
