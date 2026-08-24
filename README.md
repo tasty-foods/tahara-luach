@@ -58,15 +58,21 @@ up without a restart.
 
 ### Haskamos
 
-`HASKAMOS` in `page.py` is an empty list, and the site shows an honest
-"to be added" placeholder. Add a Rav only once he has actually seen the luach and
-agreed to be named — then the section renders itself:
+`HASKAMOS` in `page.py` holds the site's rabbinic approvals — currently one,
+from הרב א. קובה שליט״א (רב ומרא דהוראה, בית הוראה, תל אביב-יפו). Add a Rav
+only once he has actually seen the luach and agreed to be named — the section
+renders itself either way, and shows an honest "to be added" placeholder while
+the list is empty:
 
 ```python
 HASKAMOS = [
     {'name': '...', 'role': '...', 'words': '...'},   # words optional
 ]
 ```
+
+The current entry's `words` is transcribed from a scanned letter; a couple of
+words in the source weren't fully legible and were left out of the quote
+rather than guessed at — see the comment above `HASKAMOS` before editing it.
 
 ## Static export
 

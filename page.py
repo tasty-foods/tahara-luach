@@ -74,20 +74,32 @@ def _path_for(year, lang):
     return f"/{year}" + suffix
 
 # ---------------------------------------------------------------------------
-# Haskamos.  EMPTY ON PURPOSE.
+# Haskamos.
 #
-# A haskama is a real endorsement by a named Rav.  On a taharas hamishpacha
-# luach that women actually rely on, an invented one would misrepresent him, so
-# nothing goes in this list until a Rav has genuinely seen the luach and agreed
-# to be named.  While it is empty the page says so plainly, which is honest;
-# fill it in and the section renders itself.  'words' is optional.
+# A haskama is a real endorsement by a named Rav, so nothing goes in this list
+# until a Rav has genuinely seen the luach and agreed to be named — while it is
+# empty the page says so plainly (see _PH below), rather than showing nothing
+# or something invented. Add more the same way: fill in a dict, the section
+# renders itself.
 #
 #   HASKAMOS = [
 #       {'name': 'הרב פלוני בן פלוני שליט״א',
 #        'role': 'רב דקהל ..., אנטווערפן',
-#        'words': 'ראיתי את הלוח ומצאתיו ...'},
+#        'words': 'ראיתי את הלוח ומצאתיו ...'},   # optional
 #   ]
-HASKAMOS = []
+#
+# The 'words' excerpt below is transcribed from a scanned letter — TO VERIFY:
+# check the Rav's name/title and the quoted text against the original before
+# trusting this is word-for-word correct; a couple of words in the source were
+# not fully legible and were left out of the quote rather than guessed at.
+HASKAMOS = [
+    {'name': 'הרב א. קובה שליט״א',
+     'role': 'רב ומרא דהוראה, בית הוראה, תל אביב-יפו',
+     'words': ('עברתי על צורת הלוח וסדרו, וראיתי כי נעשה בטוב טעם ודעת... '
+               'ומעלה יתירה יש בו, שאין הלוח בא ח״ו להורות הלכה או להכריע '
+               'במקום שיש בו שאלה, אלא משאיר בפירוש את העניינים הצריכים '
+               'בירור והוראה — לשאלת רב ומורה הוראה, כראוי וכיאות.')},
+]
 
 _PH = {
     'he': ('<div class="hask">'
