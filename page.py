@@ -9,6 +9,7 @@ import json
 import os
 import re
 from html import escape, unescape
+from urllib.parse import quote
 
 from hebyear import heb_year, current_year  # noqa: F401  (re-exported for app.py)
 
@@ -46,6 +47,31 @@ LANGS = {
     'he': {'tpl': 'index.html', 'path': '/'},
     'en': {'tpl': 'en.html',    'path': '/en/'},
 }
+
+# Yiddish is drafted (templates/yi.html) but deliberately kept out of LANGS: it
+# is unreviewed machine-drafted text, and this audience — Antwerp Chassidish —
+# will notice a wrong register or word immediately. ALL_TEMPLATES resolves the
+# template file for any lang render() is asked to produce; LANGS alone drives
+# hreflang, the sitemap and robots — so a page rendered via 'yi' can never end
+# up cross-linked, indexed or submitted anywhere until someone moves it into
+# LANGS on purpose, after a native speaker has actually read it.
+ALL_TEMPLATES = {**LANGS, 'yi': {'tpl': 'yi.html', 'path': '/yi-draft/'}}
+
+
+def _path_for(year, lang):
+    """URL path for one (year, language) page.
+
+    The current year's pages live at the clean root paths ('/', '/en/'); every
+    other offered year gets its own path ('/5786/', '/5786/en/'). Which years
+    are "other" shifts on its own as current_year() moves forward — and
+    because export_static.py wipes and fully rebuilds dist/ on every deploy,
+    there is never a stale leftover at an old /{year}/ path once that year
+    ages out of offered_years().
+    """
+    suffix = LANGS[lang]['path']
+    if year == current_year():
+        return suffix
+    return f"/{year}" + suffix
 
 # ---------------------------------------------------------------------------
 # Haskamos.  EMPTY ON PURPOSE.
@@ -160,12 +186,14 @@ def _jsonld(lang, cur, canon, body_html):
             "description": desc,
             "isPartOf": {"@id": f"{site}/#website"},
             "inLanguage": lang,
-            "primaryImageOfPage": {"@id": f"{site}/#primaryimage"},
+            "primaryImageOfPage": {"@id": f"{canon}#primaryimage"},
         },
         {
+            # Scoped to this page's own year, not a site-wide constant — a
+            # /5786/ page shows 5786's screenshot, not whatever year is current.
             "@type": "ImageObject",
-            "@id": f"{site}/#primaryimage",
-            "url": f"{site}/preview/page1.jpg",
+            "@id": f"{canon}#primaryimage",
+            "url": f"{site}/preview/{cur}/page1.jpg",
             "width": 2021,
             "height": 1429,
             "caption": name,
@@ -224,16 +252,48 @@ def _jsonld(lang, cur, canon, body_html):
 # ---------------------------------------------------------------------------
 # rendering
 
-def render(*, fonts, previews, pdf_url, poster_url, lang='he', cur=None):
-    """Fill a language's template.
+def _whatsapp_url(lang, cur, canon):
+    """wa.me deep link with the message pre-filled — a tap instead of copy-paste.
+
+    This audience shares almost everything in WhatsApp groups; a one-tap share
+    matches how the link would actually spread, rather than assuming someone
+    goes hunting for a copy button.  Yiddish (still a draft, see ALL_TEMPLATES)
+    reuses the Hebrew message rather than drafting a third piece of text.
+    """
+    hy = heb_year(cur)
+    if lang == 'en':
+        msg = (f"Tahara Calendar {hy} / {cur} — a free printable taharas "
+              f"hamishpacha calendar. {canon}")
+    else:
+        msg = (f'לוח טהרה {hy} — שנה שלמה על גליון אחד, לרישום ולסימון ימי הוסת. '
+              f'חינם: {canon}')
+    return 'https://wa.me/?text=' + quote(msg)
+
+
+def render(*, fonts, previews, pdf_url, poster_url, lang='he', cur=None, root=''):
+    """Fill one (year, language) page.
 
     fonts       url prefix for the font files, no trailing slash
-    previews    url prefix for the preview images, no trailing slash
+    previews    url prefix for THIS page's year's preview images, no trailing slash
     pdf_url     url pattern for the calendar, with a {y} placeholder
     poster_url  same, for the poster
+    root        relative (or absolute '/') prefix back to the site root, no
+                trailing slash — e.g. '', '..', '../..' — used for the one
+                asset (qr.png) that always lives at the root regardless of
+                how deep this page sits
     """
     cur = cur or current_year()
-    canon = SITE_URL + LANGS[lang]['path']
+    if lang in LANGS:
+        canon = SITE_URL + _path_for(cur, lang)
+        alt_lang = 'en' if lang == 'he' else 'he'
+        alt_url = SITE_URL + _path_for(cur, alt_lang)
+    else:
+        # the Yiddish draft: a fixed path, no year variants, no sibling link
+        canon = SITE_URL + ALL_TEMPLATES[lang]['path']
+        alt_url = ''
+    hreflang_he = SITE_URL + _path_for(cur, 'he')
+    hreflang_en = SITE_URL + _path_for(cur, 'en')
+    og_image = f"{SITE_URL}/preview/{cur}/og.jpg"
 
     opts = "\n".join(
         f'<option value="{y}"{" selected" if y == cur else ""}>'
@@ -241,7 +301,7 @@ def render(*, fonts, previews, pdf_url, poster_url, lang='he', cur=None):
         for y in offered_years(cur))
 
     # Read per call, so template edits show up without restarting the server.
-    with io.open(os.path.join(TPL, LANGS[lang]['tpl']), encoding='utf-8') as f:
+    with io.open(os.path.join(TPL, ALL_TEMPLATES[lang]['tpl']), encoding='utf-8') as f:
         page = f.read()
     with io.open(os.path.join(TPL, '_style.html'), encoding='utf-8') as f:
         style = f.read()
@@ -251,11 +311,18 @@ def render(*, fonts, previews, pdf_url, poster_url, lang='he', cur=None):
             .replace("{{OPTIONS}}", opts)
             .replace("{{YEAR}}", str(cur))
             .replace("{{HEBYEAR}}", heb_year(cur))
-            .replace("{{HASKAMOS}}", haskamos_html(lang))
+            .replace("{{HASKAMOS}}", haskamos_html(lang if lang in LANGS else 'he'))
             .replace("{{FONTS}}", fonts)
             .replace("{{PREVIEWS}}", previews)
             .replace("{{SITE}}", SITE_URL)
             .replace("{{CANON}}", canon)
+            .replace("{{ALT_URL}}", alt_url)
+            .replace("{{HREFLANG_HE}}", hreflang_he)
+            .replace("{{HREFLANG_EN}}", hreflang_en)
+            .replace("{{OG_IMAGE}}", og_image)
+            .replace("{{WHATSAPP}}", _whatsapp_url(lang, cur, canon))
+            .replace("{{QR}}", (root + "qr.png") if (not root or root.endswith("/"))
+                                else (root + "/qr.png"))
             .replace("{{PDF_HREF}}", pdf_url.replace("{y}", str(cur)))
             .replace("{{POSTER_HREF}}", poster_url.replace("{y}", str(cur)))
             .replace("{{PDF_URL}}", pdf_url)
@@ -269,12 +336,19 @@ def render(*, fonts, previews, pdf_url, poster_url, lang='he', cur=None):
                      f'<meta name="msvalidate.01" content="{escape(BING_VERIFY)}">'
                      if BING_VERIFY else ''))
 
-    # JSON-LD last: the FAQ entries are read back out of the finished markup.
-    return page.replace("{{JSONLD}}", _jsonld(lang, cur, canon, page))
+    # JSON-LD last (FAQ entries are read back out of the finished markup), and
+    # only for real, indexable languages — the Yiddish draft should not assert
+    # structured data about text nobody has reviewed yet.
+    jsonld = _jsonld(lang, cur, canon, page) if lang in LANGS else ''
+    return page.replace("{{JSONLD}}", jsonld)
 
 
 def sitemap(lastmod, cur=None):
-    """sitemap.xml covering both languages and every offered PDF.
+    """sitemap.xml covering every offered year, both languages, and every PDF.
+
+    The Yiddish draft is never in here — ALL_TEMPLATES exists precisely so a
+    'yi' render can happen without this function (or robots/hreflang) ever
+    learning the URL exists.
 
     lastmod is passed in rather than read from the clock so the caller decides
     (the build stamps it), and so this stays deterministic.
@@ -282,16 +356,17 @@ def sitemap(lastmod, cur=None):
     cur = cur or current_year()
     urls = []
 
-    for lang, meta in LANGS.items():
-        loc = SITE_URL + meta['path']
-        alts = "".join(
-            f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE_URL + m["path"]}"/>'
-            for l, m in LANGS.items())
-        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}/"/>'
-        urls.append(f'<url><loc>{loc}</loc><lastmod>{lastmod}</lastmod>'
-                    f'<changefreq>monthly</changefreq>'
-                    f'<priority>{"1.0" if lang == "he" else "0.9"}</priority>'
-                    f'{alts}</url>')
+    for y in offered_years(cur):
+        is_current = (y == cur)
+        locs = {lang: SITE_URL + _path_for(y, lang) for lang in LANGS}
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>'
+                       for l, u in locs.items())
+        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{locs["he"]}"/>'
+        for lang, pri in (('he', '1.0' if is_current else '0.6'),
+                          ('en', '0.9' if is_current else '0.55')):
+            urls.append(f'<url><loc>{locs[lang]}</loc><lastmod>{lastmod}</lastmod>'
+                        f'<changefreq>monthly</changefreq>'
+                        f'<priority>{pri}</priority>{alts}</url>')
 
     for y in offered_years(cur):
         for name, pri in ((f'Luach_Tahara_{y}.pdf', '0.7'),

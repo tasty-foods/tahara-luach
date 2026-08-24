@@ -28,6 +28,7 @@ import sys
 
 import page
 import preview
+import qr
 from hebyear import heb_year, current_year
 
 # the progress lines carry Hebrew year names, which a cp1252 console cannot encode
@@ -105,7 +106,7 @@ def main():
         for name in os.listdir(DIST):
             p = os.path.join(DIST, name)
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
-    for d in ('luach', 'fonts', 'diagrams', 'preview', 'en', '_build'):
+    for d in ('luach', 'fonts', 'diagrams', 'preview', '_build'):
         os.makedirs(os.path.join(DIST, d), exist_ok=True)
 
     print(f"Building {len(years)} years into {DIST}\n")
@@ -115,34 +116,65 @@ def main():
         total += cal + pos
         print(f"  {y}  {heb_year(y):>6}   calendar {cal//1024:>4} KB   poster {pos//1024:>5} KB")
 
-    # preview images of the year the page defaults to — the site shows the luach
-    shots = preview.render(os.path.join(WORK, f'Tahara_Calendar_{cur}.pdf'),
-                           os.path.join(DIST, 'preview'), heb_year(cur))
-    print("\n  previews: " + ", ".join(
-        f"{n} {sum(os.path.getsize(p) for p in ps)//1024} KB"
-        for n, ps in shots.items()))
+    # A full preview set (page1/page2/detail/og) per offered year, not just the
+    # current one — a /5786/ page has to show 5786's actual screenshot, not the
+    # current year's, or the "here's the luach" pitch on that page would be
+    # visibly wrong (the year is printed right in the header of the image).
+    print()
+    for y in years:
+        shots = preview.render(os.path.join(WORK, f'Tahara_Calendar_{y}.pdf'),
+                               os.path.join(DIST, 'preview', str(y)), heb_year(y))
+        size = sum(os.path.getsize(p) for ps in shots.values() for p in ps)
+        print(f"  preview/{y}   {size // 1024} KB")
 
-    # Both languages. The English page is not decoration: most of this audience
+    # The code always points at the site root, and the root always resolves to
+    # whichever year is current — so one code, printed once, never goes stale.
+    qr_path = qr.render(page.SITE_URL + '/', os.path.join(DIST, 'qr.png'))
+    print(f"  qr.png        {os.path.getsize(qr_path) // 1024} KB")
+
+    # Every offered year gets its own pages, not just the current one. The
+    # current year keeps the clean root paths ('/', '/en/'); every other year
+    # gets its own (page._path_for gives '/5786/', '/5786/en/', ...) — a real,
+    # distinct landing page per year, each with its own canonical and its own
+    # year-specific screenshot, for whoever searches for that exact year.
+    #
+    # The English page is not decoration either: most of this audience
     # searches in English or transliteration ("taharas hamishpacha calendar"),
     # and an all-Hebrew page gives Google almost nothing to match on.
+    print()
     html = None
-    for lang, meta in page.LANGS.items():
-        # '/'  -> index.html ;  '/en/' -> en/index.html
-        rel = meta['path'].strip('/')
-        out_dir = os.path.join(DIST, rel) if rel else DIST
-        os.makedirs(out_dir, exist_ok=True)
-        depth = '../' * len(rel.split('/')) if rel else ''
+    for y in years:
+        for lang, meta in page.LANGS.items():
+            rel = page._path_for(y, lang).strip('/')   # '' | 'en' | '5786' | '5786/en'
+            out_dir = os.path.join(DIST, rel) if rel else DIST
+            os.makedirs(out_dir, exist_ok=True)
+            depth = ('../' * len(rel.split('/'))) if rel else ''
 
-        rendered = page.render(fonts=f"{depth}fonts",
-                               previews=f"{depth}preview",
-                               pdf_url=depth + "luach/Luach_Tahara_{y}.pdf",
-                               poster_url=depth + "luach/Luach_Tahara_{y}_poster.pdf",
-                               lang=lang, cur=cur)
-        with io.open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
-            f.write(rendered)
-        print(f"  {meta['path']:6} {len(rendered)//1024:3d} KB  ({lang})")
-        if lang == 'he':
-            html = rendered
+            rendered = page.render(fonts=f"{depth}fonts",
+                                   previews=f"{depth}preview/{y}",
+                                   pdf_url=depth + "luach/Luach_Tahara_{y}.pdf",
+                                   poster_url=depth + "luach/Luach_Tahara_{y}_poster.pdf",
+                                   lang=lang, cur=y, root=depth)
+            with io.open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
+                f.write(rendered)
+            print(f"  /{rel}/  {len(rendered)//1024:3d} KB  ({lang}, {y})")
+            if y == cur and lang == 'he':
+                html = rendered
+
+    # Yiddish: drafted, but deliberately NOT wired into LANGS/sitemap/robots/nav
+    # (see page.ALL_TEMPLATES) — unreviewed text, reachable only by a direct
+    # link, for a native speaker to check before it goes anywhere real.
+    yi_dir = os.path.join(DIST, 'yi-draft')
+    os.makedirs(yi_dir, exist_ok=True)
+    yi_rendered = page.render(fonts="../fonts",
+                              previews=f"../preview/{cur}",
+                              pdf_url="../luach/Luach_Tahara_{y}.pdf",
+                              poster_url="../luach/Luach_Tahara_{y}_poster.pdf",
+                              lang='yi', cur=cur, root='../')
+    with io.open(os.path.join(yi_dir, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(yi_rendered)
+    print(f"\n  /yi-draft/  {len(yi_rendered)//1024} KB  "
+          f"(DRAFT — not linked, not indexed, needs a native reviewer)")
 
     with io.open(os.path.join(DIST, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write(page.sitemap(lastmod, cur))

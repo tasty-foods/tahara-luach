@@ -247,6 +247,25 @@
   @media(max-width:860px){ .howto{border-inline-start:0; padding-inline-start:0} }
   .howto .k{color:var(--gold-lt); font-weight:700}
 
+  /* ---- share (whatsapp + qr) ---- */
+  .share{margin-top:clamp(20px,3vw,32px); border:1px solid rgba(214,187,132,.3);
+         background:rgba(255,255,255,.03); padding:clamp(22px,3vw,30px);
+         display:flex; align-items:center; gap:clamp(20px,3vw,32px); flex-wrap:wrap}
+  .share .txt{flex:1 1 260px}
+  .share .txt b{display:block; font-size:19px; color:var(--bone); margin-bottom:4px}
+  .share .txt span{font-size:15.5px; color:var(--on-dark-dim)}
+  a.btn.whatsapp{background:transparent; border-color:#3fae5a; color:#5fce7d;
+                 display:inline-flex; align-items:center; gap:9px; width:auto;
+                 padding:12px 22px; font-size:16px; margin-top:12px}
+  a.btn.whatsapp:hover{background:rgba(63,174,90,.12)}
+  a.btn.whatsapp svg{flex:none}
+  .share .qr{flex:none; text-align:center}
+  .share .qr img{width:104px; height:104px; border-radius:4px;
+                 border:1px solid rgba(214,187,132,.3)}
+  .share .qr span{display:block; font-family:var(--s); font-size:11px;
+                  letter-spacing:.06em; color:var(--on-dark-dim); margin-top:8px;
+                  max-width:120px}
+
   /* ---- footer ---- */
   footer{background:var(--ink-2); color:var(--on-dark-dim); text-align:center;
          padding:56px 0 44px; border-top:1px solid rgba(214,187,132,.16)}

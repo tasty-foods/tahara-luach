@@ -24,6 +24,7 @@ from fastapi.staticfiles import StaticFiles
 
 import page
 import preview
+import qr
 from hebyear import heb_year
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -93,19 +94,24 @@ def get_poster(year: int):
 _PREVIEW_RE = re.compile(r'^(page1|page2|detail|og)(-\d{3,4})?\.(jpg|webp)$')
 
 
-@app.get("/preview/{name}")
-def get_preview(name: str):
-    """Preview images of the current year's luach, rendered once and cached."""
+@app.get("/preview/{year}/{name}")
+def get_preview(year: int, name: str):
+    """Preview images of one year's luach, rendered once and cached.
+
+    Namespaced by year to match the static export's dist/preview/{year}/
+    layout — page.render()'s og:image and structured data assume that exact
+    shape regardless of which build produced the page.
+    """
+    _check_year(year)
     if not _PREVIEW_RE.match(name):
         raise HTTPException(404, "No such preview.")
 
-    out_dir = os.path.join(CACHE, 'preview')
+    out_dir = os.path.join(CACHE, 'preview', str(year))
     path = os.path.join(out_dir, name)
     if not os.path.exists(path):
-        cur = page.current_year()
         with _lock:
             if not os.path.exists(path):
-                preview.render(calendar_pdf(cur), out_dir, heb_year(cur))
+                preview.render(calendar_pdf(year), out_dir, heb_year(year))
     if not os.path.exists(path):
         raise HTTPException(404, "No such preview.")
 
@@ -114,12 +120,25 @@ def get_preview(name: str):
                         headers={"Cache-Control": "public, max-age=86400"})
 
 
+@app.get("/qr.png")
+def get_qr():
+    """The QR code, rendered once and cached. Always points at the site root."""
+    path = os.path.join(CACHE, 'qr.png')
+    if not os.path.exists(path):
+        with _lock:
+            if not os.path.exists(path):
+                qr.render(page.SITE_URL + '/', path)
+    return FileResponse(path, media_type="image/png",
+                        headers={"Cache-Control": "public, max-age=86400"})
+
+
 def _render(lang):
+    cur = page.current_year()
     return page.render(fonts="/fonts",
-                       previews="/preview",
+                       previews=f"/preview/{cur}",
                        pdf_url="/luach/{y}.pdf",
                        poster_url="/luach/{y}/poster.pdf",
-                       lang=lang)
+                       lang=lang, root="/")
 
 
 @app.get("/", response_class=HTMLResponse)
