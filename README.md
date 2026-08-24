@@ -125,22 +125,38 @@ The site is built to be indexable, not to chase tricks.
 * **Performance**: WebP at three widths behind `<picture>`, hero preloaded with
   `fetchpriority="high"`, explicit `width`/`height` on every image.
 
-### robots.txt lives in a different repo
+### Custom domain: hluach.org
 
-`robots.txt` is only ever read at the **domain root**. This site sits at
-`tasty-foods.github.io/tahara-luach/`, so its own copy is decorative — the one
-crawlers obey is served from the separate
-[`tasty-foods.github.io`](https://github.com/tasty-foods/tasty-foods.github.io)
-repo, which also carries a sitemap index pointing here.
+The site now serves from **hluach.org** (a GoDaddy domain) rather than
+`tasty-foods.github.io/tahara-luach/`. Two moving parts, both required:
+
+* **DNS at GoDaddy** — the apex (`@`) has the four GitHub Pages A records
+  (`185.199.108/109/110/111.153`), and `www` is a CNAME to
+  `tasty-foods.github.io.`
+* **`dist/CNAME`** — `export_static.py` writes this on every build (from
+  `CUSTOM_DOMAIN`, default `hluach.org`) rather than it being a committed
+  file, because `dist/` is wiped and rebuilt on every run; a static CNAME
+  file would vanish on the next deploy.
+
+GitHub Pages issues its own TLS certificate for the domain once DNS
+propagates — that can take up to 24 hours the first time, though it's
+usually much faster. Because `robots.txt` is only ever read at the domain
+root, moving to a real custom domain also retired the previous workaround of
+serving it from a separate `tasty-foods.github.io` repo — `hluach.org/robots.txt`
+*is* the root now.
+
+`SITE_URL` in `page.py` (canonical tags, hreflang, the sitemap, og:image) is
+hardcoded to `https://hluach.org` — update it there (or via the `SITE_URL` env
+var) if the domain ever changes again.
 
 ### What still needs a human
 
 Google Search Console cannot be automated. Verifying the property is what
 unlocks submitting the sitemap and *Request indexing*, and nothing else
-substitutes for it:
+substitutes for it. The old `tasty-foods.github.io/tahara-luach/` property is
+still verified in Search Console but now redirects — add the new one:
 
-1. Add the property `https://tasty-foods.github.io/tahara-luach/` in Search
-   Console, HTML-tag method.
+1. Add the property `https://hluach.org/` in Search Console, HTML-tag method.
 2. Put the token in `GSC_VERIFY` in `page.py` (or the env var) and push — it
    renders on both pages.
 3. Submit `sitemap.xml`, then use URL Inspection → Request indexing on both `/`

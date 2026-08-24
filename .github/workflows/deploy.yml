@@ -63,11 +63,11 @@ jobs:
           curl -sS -X POST https://api.indexnow.org/IndexNow \
             -H 'Content-Type: application/json' \
             -d '{
-              "host": "tasty-foods.github.io",
+              "host": "hluach.org",
               "key": "a7f3c1e94b2d48a6b5e0d9c8f1a24b73",
-              "keyLocation": "https://tasty-foods.github.io/tahara-luach/a7f3c1e94b2d48a6b5e0d9c8f1a24b73.txt",
+              "keyLocation": "https://hluach.org/a7f3c1e94b2d48a6b5e0d9c8f1a24b73.txt",
               "urlList": [
-                "https://tasty-foods.github.io/tahara-luach/",
-                "https://tasty-foods.github.io/tahara-luach/en/"
+                "https://hluach.org/",
+                "https://hluach.org/en/"
               ]
             }' -w '\nIndexNow HTTP %{http_code}\n'

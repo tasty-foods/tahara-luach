@@ -163,6 +163,13 @@ def main():
     # would drop any file or folder whose name begins with an underscore.
     io.open(os.path.join(DIST, '.nojekyll'), 'w').close()
 
+    # Custom domain for GitHub Pages. dist/ is wiped and rebuilt on every run
+    # (see above), so this has to be written here rather than committed as a
+    # static file, or the domain mapping would vanish on the next deploy.
+    custom_domain = os.environ.get('CUSTOM_DOMAIN', 'hluach.org')
+    if custom_domain:
+        io.open(os.path.join(DIST, 'CNAME'), 'w').write(custom_domain + '\n')
+
     shutil.rmtree(WORK)
 
     total += os.path.getsize(os.path.join(DIST, 'index.html'))

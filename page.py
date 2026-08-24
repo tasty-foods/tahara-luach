@@ -18,7 +18,7 @@ TPL = os.path.join(HERE, 'templates')
 # Absolute origin + path the site is served from, no trailing slash.  Canonical
 # tags, hreflang, the sitemap and og:image all need absolute URLs, so this has to
 # be right or Google quietly indexes nothing useful.
-SITE_URL = os.environ.get('SITE_URL', 'https://tasty-foods.github.io/tahara-luach')
+SITE_URL = os.environ.get('SITE_URL', 'https://hluach.org')
 
 QUESTIONS_TEL = "+32 491 28 03 50"
 
