@@ -23,9 +23,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: pip
@@ -40,9 +40,12 @@ jobs:
       - name: Build the site
         run: python export_static.py
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+          # v4 and later leave dotfiles out unless asked; keep .nojekyll in,
+          # so the artifact is the same set of files v3 used to upload.
+          include-hidden-files: true
 
   deploy:
     needs: build
@@ -51,23 +54,23 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment
 
       # Instant push to Bing, Yandex, Seznam and Naver. Google does not take
       # part in IndexNow — for Google the sitemap plus Search Console is the
       # route, and Search Console needs a human to verify the property once.
+      #
+      # The payload is indexnow.json from the site that was just deployed —
+      # export_static.py writes it from the same year list as the sitemap, so
+      # every page is announced and the host/key are not repeated here.
       - name: Tell IndexNow the site changed
         continue-on-error: true
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
+          curl -fsS --retry 3 --retry-delay 5 --retry-all-errors \
+            "${PAGE_URL%/}/indexnow.json" -o indexnow.json
           curl -sS -X POST https://api.indexnow.org/IndexNow \
             -H 'Content-Type: application/json' \
-            -d '{
-              "host": "hluach.org",
-              "key": "a7f3c1e94b2d48a6b5e0d9c8f1a24b73",
-              "keyLocation": "https://hluach.org/a7f3c1e94b2d48a6b5e0d9c8f1a24b73.txt",
-              "urlList": [
-                "https://hluach.org/",
-                "https://hluach.org/en/"
-              ]
-            }' -w '\nIndexNow HTTP %{http_code}\n'
+            --data-binary @indexnow.json -w '\nIndexNow HTTP %{http_code}\n'

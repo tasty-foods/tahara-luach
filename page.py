@@ -412,6 +412,24 @@ def robots():
             f"Sitemap: {SITE_URL}/sitemap.xml\n")
 
 
+def indexnow_payload(cur=None):
+    """The IndexNow submission: every page the sitemap lists, both languages.
+
+    Built from the same year list and paths as sitemap(), so the two cannot
+    disagree about which pages exist.  PDFs are left out — they only change
+    when the luach itself does, and the pages link to them anyway.
+    """
+    cur = cur or current_year()
+    host = SITE_URL.split('://')[-1].split('/')[0]
+    return {
+        "host": host,
+        "key": INDEXNOW_KEY,
+        "keyLocation": f"{SITE_URL}/{INDEXNOW_KEY}.txt",
+        "urlList": [SITE_URL + _path_for(y, lang)
+                    for y in offered_years(cur) for lang in LANGS],
+    }
+
+
 def llms_txt(cur=None):
     """llms.txt — a plain-Markdown summary for AI agents and answer engines.
 

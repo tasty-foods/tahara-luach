@@ -19,7 +19,7 @@ import sys
 import threading
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, HTMLResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 import page
@@ -35,7 +35,11 @@ os.makedirs(CACHE, exist_ok=True)
 # a crawler from filling the disk with PDFs nobody asked for.
 MIN_YEAR, MAX_YEAR = 5700, 5900
 
-_lock = threading.Lock()
+# Re-entrant on purpose: get_preview() holds this while it calls calendar_pdf(),
+# which takes it again when the PDF is not cached yet. With a plain Lock that
+# was a deadlock on the first preview request of a cold cache — i.e. the hero
+# image of the very first page view — and every later build then hung behind it.
+_lock = threading.RLock()
 
 app = FastAPI(title="Tahara Luach")
 app.mount("/fonts", StaticFiles(directory=os.path.join(HERE, "fonts")), name="fonts")
@@ -132,13 +136,13 @@ def get_qr():
                         headers={"Cache-Control": "public, max-age=86400"})
 
 
-def _render(lang):
-    cur = page.current_year()
+def _render(lang, year=None):
+    cur = year or page.current_year()
     return page.render(fonts="/fonts",
                        previews=f"/preview/{cur}",
                        pdf_url="/luach/{y}.pdf",
                        poster_url="/luach/{y}/poster.pdf",
-                       lang=lang, root="/")
+                       lang=lang, cur=cur, root="/")
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -150,6 +154,38 @@ def index():
 @app.get("/en", response_class=HTMLResponse)
 def index_en():
     return _render('en')
+
+
+def _year_page(year, lang):
+    """One offered year's own landing page, as the static export writes it.
+
+    The sitemap, the hreflang tags and the canonicals all point at /{year}/ for
+    every offered year but the current one, so these have to resolve here too.
+    The current year lives at the clean root path, exactly as in page._path_for,
+    so its /{year}/ form redirects there rather than serving a duplicate.
+    """
+    if year not in page.offered_years():
+        raise HTTPException(404, "No page for that year.")
+    if year == page.current_year():
+        return RedirectResponse(page.LANGS[lang]['path'], status_code=308)
+    return HTMLResponse(_render(lang, year))
+
+
+# {year:int} keeps these from swallowing /en, /robots.txt and the rest.
+@app.get("/{year:int}/")
+def year_page(year: int):
+    return _year_page(year, 'he')
+
+
+@app.get("/{year:int}/en/")
+def year_page_en(year: int):
+    return _year_page(year, 'en')
+
+
+@app.get("/yi-draft/", response_class=HTMLResponse)
+def yi_draft():
+    """The unreviewed Yiddish draft — direct link only, see page.ALL_TEMPLATES."""
+    return _render('yi')
 
 
 @app.get("/sitemap.xml")

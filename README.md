@@ -47,6 +47,8 @@ alongside; no photographs.
 | route | |
 |---|---|
 | `GET /` | the site + year picker (defaults to next year once Elul arrives) |
+| `GET /en/` | the same page in English |
+| `GET /{year}/`, `/{year}/en/` | another offered year's own page, as in the static export |
 | `GET /luach/{year}.pdf` | the 2-page calendar |
 | `GET /luach/{year}/poster.pdf` | the 4×A4 poster |
 
@@ -168,7 +170,13 @@ still verified in Search Console but now redirects — add the new one:
    and `/en/`.
 
 IndexNow is pushed automatically after every deploy, but that covers Bing,
-Yandex, Seznam and Naver only — Google does not participate.
+Yandex, Seznam and Naver only — Google does not participate. The workflow
+posts `indexnow.json`, which `export_static.py` writes from the same year list
+as the sitemap, so every page is announced and nothing is listed twice by hand.
+
+The PDFs carry their own title, subject and keywords (`build.py` sets them,
+`tile.py` copies them to the poster) — that title is what a search result, a
+browser tab and a print queue show for the file.
 
 ## Deploying the live service
 
@@ -206,12 +214,14 @@ content lines up, then tape.
 | `tile.py` | splits page 1 into a 4×A4 poster (A2) |
 | `app.py` | web service — serves the site, generates and caches the PDFs |
 | `page.py` | renders the page; shared by the service and the static export |
-| `templates/index.html` | the public page (Hebrew/English, RTL) |
+| `preview.py` | renders the page images and the social card from a built PDF |
+| `qr.py` | the QR code pointing at the site, for print |
+| `templates/` | the public pages — `index.html` (Hebrew), `en.html`, shared `_style.html`, and the unlinked Yiddish draft |
 | `export_static.py` | builds `dist/` — the site as plain files, no server |
 | `Dockerfile` | container for deploying the live service |
 | `verify.py` | checks the column-alignment invariant the luach is built on |
 | `hebyear.py` | Hebrew year in gimatria, shared by `build.py` and `app.py` |
-| `fonts/` | vendored Frank Ruhl Libre (Hebrew, OFL) + DejaVu (Latin/mono) |
+| `fonts/` | vendored Frank Ruhl Libre (Hebrew, OFL) + DejaVu (Latin/mono); the `.woff2` files are the web copies of the two Frank Ruhl TTFs |
 | `CLAUDE.md` | design + halachic decisions, code gotchas — read this before changing anything |
 
 ## Notes
