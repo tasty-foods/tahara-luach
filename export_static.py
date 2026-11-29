@@ -20,6 +20,7 @@ is what makes the luach hostable there: upload the PDFs, link to them.
 """
 import datetime
 import io
+import json
 import os
 import re
 import shutil
@@ -130,7 +131,7 @@ def main():
     # The code always points at the site root, and the root always resolves to
     # whichever year is current — so one code, printed once, never goes stale.
     qr_path = qr.render(page.SITE_URL + '/', os.path.join(DIST, 'qr.png'))
-    print(f"  qr.png        {os.path.getsize(qr_path) // 1024} KB")
+    print(f"  qr.png        {os.path.getsize(qr_path)} bytes")
 
     # Every offered year gets its own pages, not just the current one. The
     # current year keeps the clean root paths ('/', '/en/'); every other year
@@ -186,8 +187,15 @@ def main():
     # IndexNow proves ownership by serving the key back at <key>.txt.
     with io.open(os.path.join(DIST, f'{page.INDEXNOW_KEY}.txt'), 'w') as f:
         f.write(page.INDEXNOW_KEY)
+    # ...and the deploy workflow posts this file as-is once the site is live, so
+    # the list of pages it announces is this build's own, not a copy in YAML.
+    with io.open(os.path.join(DIST, 'indexnow.json'), 'w', encoding='utf-8') as f:
+        json.dump(page.indexnow_payload(cur), f, indent=1)
 
-    for name in ('FrankRuhlLibre-Regular.ttf', 'FrankRuhlLibre-Bold.ttf'):
+    # WOFF2 is what browsers actually fetch; the TTFs are the @font-face fallback.
+    web_fonts = [f'FrankRuhlLibre-{w}.{ext}' for w in ('Regular', 'Bold')
+                 for ext in ('woff2', 'ttf')]
+    for name in web_fonts:
         shutil.copyfile(os.path.join(HERE, 'fonts', name),
                         os.path.join(DIST, 'fonts', name))
 
@@ -208,7 +216,7 @@ def main():
 
     total += os.path.getsize(os.path.join(DIST, 'index.html'))
     print(f"\n  index.html + {len(diagrams)} diagrams ({', '.join(diagrams)})")
-    print(f"  fonts/ 2 files")
+    print(f"  fonts/ {len(web_fonts)} files")
     print(f"\nWrote {DIST} — {total/1024/1024:.1f} MB total, defaults to {cur}.")
     print("Static: open dist/index.html, or upload the folder to any host.")
 

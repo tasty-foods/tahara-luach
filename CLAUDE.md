@@ -92,6 +92,15 @@ may not start. Contact phone is in `QUESTIONS_TEL` in build.py.
   `parshios.getparsha_string(date, israel=False, hebrew=True)` (returns the *week's*
   parsha for any weekday, `None` on Yom Tov weeks). Month 13 exists only in leap years —
   `year_months()` handles this; leap years get 13 month rows + Elul = 14 rows.
+* **PDF document properties are the one exception to the `heb()` rule.**
+  `c.setTitle()` / `setSubject()` / `setKeywords()` take Hebrew in plain logical
+  order — the viewer lays them out itself. `tile.py` copies them onto the poster.
+* **`app.py`'s `_lock` must stay an `RLock`.** `get_preview()` holds it while
+  calling `calendar_pdf()`, which takes it again on a cold cache; with a plain
+  `Lock` the first preview request deadlocked the whole service.
+* **A module `app.py` imports must also be on the `COPY` line in the Dockerfile.**
+  CI only builds the static site, so nothing catches an image that cannot boot.
+
 ## Fonts
 
 Two faces, and they are **not interchangeable**:
@@ -114,6 +123,18 @@ Both faces are vendored in `fonts/`; `_font()` searches `FONT_DIR` (default
 `./fonts`) then the usual system dirs. Frank Ruhl Libre ships as a variable font —
 the static Regular/Bold are instanced from it at wght 400/700 with
 `fontTools.varLib.instancer`.
+
+The website loads **WOFF2 copies** of those two static TTFs (same glyphs, ~28 KB
+instead of ~71 KB), with the TTF as the `@font-face` fallback; `build.py` only
+ever reads the TTFs. If the TTFs change, regenerate the web copies
+(`pip install brotli` first):
+
+```bash
+python3 -c "from fontTools.ttLib import TTFont
+for w in ('Regular','Bold'):
+    f = TTFont(f'fonts/FrankRuhlLibre-{w}.ttf'); f.flavor = 'woff2'
+    f.save(f'fonts/FrankRuhlLibre-{w}.woff2')"
+```
 
 ## Verifying a build
 

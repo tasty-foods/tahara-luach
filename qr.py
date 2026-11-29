@@ -19,7 +19,7 @@ import qrcode
 INK = "#0F1319"
 BONE = "#F5F1E8"
 
-SIZE = 900  # px square; a QR pattern is flat colour, so this stays a few KB
+SIZE = 900  # px square, near enough; a QR pattern is flat colour, so a few KB
 
 
 def render(url, out_path, size=SIZE):
@@ -27,8 +27,13 @@ def render(url, out_path, size=SIZE):
     qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=3)
     qr.add_data(url)
     qr.make(fit=True)
+    # Draw every module as a whole number of pixels instead of drawing small and
+    # resizing: a resize blurs each edge into dozens of in-between shades, which
+    # is softer in print and made the file twenty times the size it should be.
+    # The result is the nearest whole-module size at or under `size`.
+    qr.box_size = max(1, size // (qr.modules_count + 2 * qr.border))
     img = qr.make_image(fill_color=INK, back_color=BONE).convert('RGB')
-    img = img.resize((size, size))
+    img = img.quantize(colors=2)          # two flat colours -> a 1-bit palette
     img.save(out_path, 'PNG', optimize=True)
     return out_path
 
@@ -37,7 +42,7 @@ def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     p = render(sys.argv[1], sys.argv[2])
-    print(f"  {p}  {os.path.getsize(p)//1024} KB  -> {sys.argv[1]}")
+    print(f"  {p}  {os.path.getsize(p)} bytes  -> {sys.argv[1]}")
 
 
 if __name__ == '__main__':

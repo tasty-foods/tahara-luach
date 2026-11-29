@@ -16,8 +16,10 @@ from hebyear import heb_year
 
 YEAR = int(sys.argv[1]) if len(sys.argv) > 1 else 5787
 QUESTIONS_TEL = "+32 491 28 03 50"
+# Where the luach is published; goes into the PDF's document properties only.
+SITE_NAME = os.environ.get('SITE_URL', 'https://hluach.org').split('://')[-1].strip('/')
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE =os.path.dirname(os.path.abspath(__file__))
 FD   = os.environ.get('FONT_DIR', os.path.join(HERE, 'fonts'))
 
 # Latin/mono = DejaVu; Hebrew = Frank Ruhl Libre.  Both are vendored in fonts/ so the
@@ -135,6 +137,19 @@ OUT_DIR = os.environ.get('OUT_DIR', os.path.join(os.path.dirname(os.path.abspath
 out = os.path.join(OUT_DIR, f'Tahara_Calendar_{YEAR}.pdf')
 os.makedirs(OUT_DIR, exist_ok=True)
 c = canvas.Canvas(out, pagesize=landscape(A4))
+
+# Document properties.  Left unset, reportlab stamps the file "untitled" by
+# "anonymous" — and that is what a browser tab, a print queue and a search
+# result for the PDF then show.  This is the one place Hebrew must NOT go through
+# heb(): properties are plain text the viewer lays out itself, so they stay in
+# logical order.
+c.setTitle(f'לוח טהרה {heb_year(YEAR)} · Tahara Calendar {YEAR}')
+c.setAuthor(SITE_NAME)
+c.setCreator(SITE_NAME)
+c.setSubject(f'לוח טהרה להדפסה לשנת {heb_year(YEAR)} — printable taharas hamishpacha '
+             f'calendar for {YEAR}. Free, from {SITE_NAME}.')
+c.setKeywords('לוח טהרה, טהרת המשפחה, וסתות, luach tahara, '
+              'taharas hamishpacha calendar, vesos')
 
 hy0 = PAGE_H - MARGIN - HEADER_H
 c.setFillColor(HEADER_BG); c.rect(MARGIN, hy0, INNER_W, HEADER_H, fill=1, stroke=0)

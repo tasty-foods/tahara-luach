@@ -8,7 +8,9 @@ RUN pip install --no-cache-dir -r requirements.txt -r requirements-web.txt
 # Fonts are vendored, so no system font packages are needed.
 COPY fonts/ ./fonts/
 COPY templates/ ./templates/
-COPY build.py tile.py app.py hebyear.py verify.py ./
+# Everything app.py imports or runs: page/preview/qr are imported at start-up,
+# build/tile are run as subprocesses. A module missing here is a crash on boot.
+COPY build.py tile.py app.py page.py preview.py qr.py hebyear.py verify.py ./
 
 # Generated PDFs live here. Mount a volume to keep the cache across restarts;
 # without one it simply rebuilds on demand.
