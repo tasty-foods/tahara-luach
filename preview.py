@@ -32,15 +32,16 @@ DETAIL_SCALE = 6.0
 
 # Fraction of page 1 to crop for the detail shot: the sample row, right-hand end,
 # where the dugma marks, the parsha and the dates all appear together.
-DETAIL_BOX = (0.60, 0.040, 0.995, 0.107)
+# Start on the edge of day ten so the mobile close-up has no partial date.
+DETAIL_BOX = (0.6195, 0.055, 0.983, 0.1245)
 
 # Widths served through srcset. The largest is roughly what a 2x desktop needs.
 WIDTHS = {'page1': (760, 1200, 1800), 'page2': (760, 1200), 'detail': (900, 1600)}
 
 OG_SIZE = (1200, 630)
-INK = (15, 19, 25)
-BONE = (245, 241, 232)
-GOLD = (176, 141, 79)
+INK = (65, 33, 50)
+BONE = (250, 248, 242)
+GOLD = (230, 201, 142)
 
 
 def _save_set(img, out_dir, name):
@@ -78,9 +79,11 @@ def _og_card(page1, out_dir, hebyear):
     reg = os.path.join(HERE, 'fonts', 'FrankRuhlLibre-Regular.ttf')
     bold = os.path.join(HERE, 'fonts', 'FrankRuhlLibre-Bold.ttf')
     try:
-        f_title = ImageFont.truetype(bold, 104)
-        f_sub = ImageFont.truetype(reg, 34)
-        f_yr = ImageFont.truetype(reg, 25)
+        # centred() supplies visual-order Hebrew. Keep Pillow from applying
+        # bidi a second time on hosts where its RAQM engine is available.
+        f_title = ImageFont.truetype(bold, 104, layout_engine=ImageFont.Layout.BASIC)
+        f_sub = ImageFont.truetype(reg, 34, layout_engine=ImageFont.Layout.BASIC)
+        f_yr = ImageFont.truetype(reg, 25, layout_engine=ImageFont.Layout.BASIC)
     except Exception:
         f_title = f_sub = f_yr = ImageFont.load_default()
 

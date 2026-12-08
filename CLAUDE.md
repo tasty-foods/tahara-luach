@@ -22,8 +22,9 @@ Print: **A4 · Landscape · Actual size (100%, NOT fit-to-page) · single-sided.
 
 The grid is **30 columns, RTL: day 1 rightmost, day 30 leftmost. One row = one month.**
 Because every row is aligned by day-of-month, the cell **directly below** a re'iyah is
-always the **same Hebrew date = וסת החודש**. And since a month is 29 or 30 days, that
-same cell is also:
+the **same Hebrew date = וסת החודש** whenever that date exists in the next month.
+An unused day-30 cell is crossed out. The length of the starting month determines
+where the matching date falls in the count.
 
 * **chodesh chaser (29 days)** → day 30 of the count; day 31 is the next cell along
 * **chodesh malei (30 days)** → day 31 of the count; day 30 is the cell before it
@@ -47,8 +48,8 @@ readers assume the top half was the day. Contents:
 | element | position | style |
 |---|---|---|
 | weekday | top-left | English 3-letter (SUN/MON…), 4.5pt gray |
-| civil date | top-right | 3.1pt gray mono |
-| Hebrew date (gimatria) | bottom-left | 5.4pt light gray, **not bold** |
+| civil date | top-right | 3.8pt gray mono |
+| Hebrew date (gimatria) | bottom-left | 6.4pt gray, regular weight |
 | parsha | centered, top of day half | maroon, **only Sunday + Shabbos** |
 | Yom Tov name | same slot as parsha | purple |
 
@@ -60,7 +61,7 @@ replaced an earlier design that put extra spacing between weeks (now removed).
 * neutral gray top / white bottom = night / day (regular weekday)
 * tan = **Shabbos**, lavender = **Yom Tov** (no-melacha days only)
 * yellow row = the **דוגמה** example row — this is Elul of the *previous* year, which
-  doubles as a real trackable month; there is no separate sample row.
+  doubles as a real trackable month. Its preprinted marks are separate examples.
 
 Only Shabbos and true Yom Tov get color. Chol hamoed / fasts / Rosh Chodesh are
 deliberately **not** colored — earlier versions were too busy.
@@ -182,4 +183,4 @@ fixed gaps. Their heights are fixed (`rh, kh, nh`) and whatever vertical space i
 left below the two text columns is divided into four equal gaps (`GAP2`): above
 each box and below the last. So the page fills the sheet at any content length,
 and adding a line to the columns just tightens the gaps instead of leaving a
-third of the page blank. Currently that works out to ~27pt each.
+third of the page blank.

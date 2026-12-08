@@ -92,12 +92,14 @@ def main():
     # deterministic so two builds of the same content compare equal.
     lastmod = datetime.date.today().isoformat()
 
+    cur = current_year()
     if len(sys.argv) > 2:
         years = list(range(int(sys.argv[1]), int(sys.argv[2]) + 1))
     else:
-        years = page.offered_years()
+        years = page.offered_years(cur)
 
-    cur = current_year()
+    if not years:
+        sys.exit("The end year must be at least the start year.")
     if cur not in years:
         sys.exit(f"The year the picker defaults to ({cur}) is not in {years[0]}-{years[-1]}.")
 
@@ -146,7 +148,7 @@ def main():
     html = None
     for y in years:
         for lang, meta in page.LANGS.items():
-            rel = page._path_for(y, lang).strip('/')   # '' | 'en' | '5786' | '5786/en'
+            rel = page._path_for(y, lang, cur).strip('/')   # '' | 'en' | '5786' | '5786/en'
             out_dir = os.path.join(DIST, rel) if rel else DIST
             os.makedirs(out_dir, exist_ok=True)
             depth = ('../' * len(rel.split('/'))) if rel else ''
@@ -155,12 +157,24 @@ def main():
                                    previews=f"{depth}preview/{y}",
                                    pdf_url=depth + "luach/Luach_Tahara_{y}.pdf",
                                    poster_url=depth + "luach/Luach_Tahara_{y}_poster.pdf",
-                                   lang=lang, cur=y, root=depth)
+                                   lang=lang, cur=y, root=depth, default_year=cur, years=years)
             with io.open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
                 f.write(rendered)
             print(f"  /{rel}/  {len(rendered)//1024:3d} KB  ({lang}, {y})")
             if y == cur and lang == 'he':
                 html = rendered
+            if y == cur:
+                # Printed or shared links can identify a year even while its
+                # canonical page occupies the homepage for this edition.
+                alias_dir = os.path.join(DIST, str(y), rel)
+                os.makedirs(alias_dir, exist_ok=True)
+                target = os.path.relpath(os.path.join(out_dir, 'index.html'), alias_dir).replace(os.sep, '/')
+                title = 'לוח טהרה' if lang == 'he' else 'Tahara Calendar'
+                with io.open(os.path.join(alias_dir, 'index.html'), 'w', encoding='utf-8') as f:
+                    f.write(f'<!doctype html><html lang="{lang}"><meta charset="utf-8">'
+                            f'<title>{title} {y}</title><link rel="canonical" href="{page.SITE_URL}{meta["path"]}">'
+                            f'<meta http-equiv="refresh" content="0;url={target}">'
+                            f'<a href="{target}">{title} {y}</a></html>')
 
     # Yiddish: drafted, but deliberately NOT wired into LANGS/sitemap/robots/nav
     # (see page.ALL_TEMPLATES) — unreviewed text, reachable only by a direct
@@ -171,18 +185,18 @@ def main():
                               previews=f"../preview/{cur}",
                               pdf_url="../luach/Luach_Tahara_{y}.pdf",
                               poster_url="../luach/Luach_Tahara_{y}_poster.pdf",
-                              lang='yi', cur=cur, root='../')
+                              lang='yi', cur=cur, root='../', default_year=cur, years=years)
     with io.open(os.path.join(yi_dir, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(yi_rendered)
     print(f"\n  /yi-draft/  {len(yi_rendered)//1024} KB  "
           f"(DRAFT — not linked, not indexed, needs a native reviewer)")
 
     with io.open(os.path.join(DIST, 'sitemap.xml'), 'w', encoding='utf-8') as f:
-        f.write(page.sitemap(lastmod, cur))
+        f.write(page.sitemap(lastmod, cur, years))
     with io.open(os.path.join(DIST, 'robots.txt'), 'w', encoding='utf-8') as f:
         f.write(page.robots())
     with io.open(os.path.join(DIST, 'llms.txt'), 'w', encoding='utf-8') as f:
-        f.write(page.llms_txt(cur))
+        f.write(page.llms_txt(cur, years))
 
     # IndexNow proves ownership by serving the key back at <key>.txt.
     with io.open(os.path.join(DIST, f'{page.INDEXNOW_KEY}.txt'), 'w') as f:
@@ -190,7 +204,7 @@ def main():
     # ...and the deploy workflow posts this file as-is once the site is live, so
     # the list of pages it announces is this build's own, not a copy in YAML.
     with io.open(os.path.join(DIST, 'indexnow.json'), 'w', encoding='utf-8') as f:
-        json.dump(page.indexnow_payload(cur), f, indent=1)
+        json.dump(page.indexnow_payload(cur, years), f, indent=1)
 
     # WOFF2 is what browsers actually fetch; the TTFs are the @font-face fallback.
     web_fonts = [f'FrankRuhlLibre-{w}.{ext}' for w in ('Regular', 'Bold')

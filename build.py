@@ -16,7 +16,7 @@ from hebyear import heb_year
 
 YEAR = int(sys.argv[1]) if len(sys.argv) > 1 else 5787
 QUESTIONS_TEL = "+32 491 28 03 50"
-# Where the luach is published; goes into the PDF's document properties only.
+# The address printed on the grid and recorded in the document properties.
 SITE_NAME = os.environ.get('SITE_URL', 'https://hluach.org').split('://')[-1].strip('/')
 
 HERE =os.path.dirname(os.path.abspath(__file__))
@@ -80,7 +80,7 @@ def year_months(y):
     return ms + [1,2,3,4,5,6]
 
 PAGE_W, PAGE_H = landscape(A4)
-MARGIN   = 7
+MARGIN   = 15  # Just over 5 mm of unprinted paper around the sheet at actual size.
 HEADER_H = 16
 INNER_W  = PAGE_W - 2*MARGIN
 LABEL_W  = 52
@@ -88,7 +88,7 @@ GRID_X   = MARGIN
 DAY_W    = (INNER_W - LABEL_W) / 30.0
 
 GRID_TOP = PAGE_H - MARGIN - HEADER_H - 2
-GRID_BOT = MARGIN
+GRID_BOT = MARGIN + 13
 
 ROW_ORDER = [(YEAR-1, 6)] + [(YEAR, m) for m in year_months(YEAR)]
 SAMPLE_ROW_INDEX = 0
@@ -100,15 +100,14 @@ SHAB_NIGHT = HexColor('#F2E8D6'); SHAB_DAY = HexColor('#FBF6EE')
 YT_NIGHT   = HexColor('#EAE2F1'); YT_DAY   = HexColor('#F7F3FB')
 SAMP_NIGHT = HexColor('#FFF0B5'); SAMP_DAY = HexColor('#FFF9DA')
 
-CELL_BORDER = HexColor('#AEB6BE'); DIVIDER = HexColor('#C2C7CD')
+CELL_BORDER = HexColor('#9AA3A6'); DIVIDER = HexColor('#A5ACB0')
 PHANTOM     = HexColor('#F0F0F0')
-GIM_DATE    = HexColor('#7C848D'); WEEKDAY_COL = HexColor('#4A535C')
-PARSHA_COL  = HexColor('#7A3B3B'); CIVIL_DIM   = HexColor('#969FA8')
-YT_TEXT     = HexColor('#6B4FA0'); SAMPLE_TXT  = HexColor('#000000')
-HEADER_BG   = HexColor('#5A6B7C'); HEADER_TX   = HexColor('#FFFFFF')
+GIM_DATE    = HexColor('#59646B'); WEEKDAY_COL = HexColor('#414B50')
+PARSHA_COL  = HexColor('#7A3B3B'); CIVIL_DIM   = HexColor('#59646B')
+YT_TEXT     = HexColor('#6B4FA0'); SAMPLE_MARK = HexColor('#774623')
+HEADER_BG   = HexColor('#29363D'); HEADER_TX   = HexColor('#FFFFFF')
 LABEL_BG    = HexColor('#F4F6F8'); LABEL_BORD  = HexColor('#5A6B7C')
-MONTH_HE    = HexColor('#1A237E'); MONTH_EN    = HexColor('#555555')
-YEAR_TX     = HexColor('#777777')
+MONTH_HE    = HexColor('#26353C'); MONTH_EN    = HexColor('#414B50')
 
 WD = {6:'SUN',0:'MON',1:'TUE',2:'WED',3:'THU',4:'FRI',5:'SAT'}
 YOM_TOV = {(7,1),(7,2),(7,10),(7,15),(7,16),(7,22),(7,23),
@@ -136,7 +135,9 @@ def round_path(c, x, y, w, h, r):
 OUT_DIR = os.environ.get('OUT_DIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out'))
 out = os.path.join(OUT_DIR, f'Tahara_Calendar_{YEAR}.pdf')
 os.makedirs(OUT_DIR, exist_ok=True)
-c = canvas.Canvas(out, pagesize=landscape(A4))
+c = canvas.Canvas(out, pagesize=landscape(A4), pdfVersion=(1, 7))
+c.setViewerPreference('PrintScaling', 'None')
+c.setViewerPreference('Duplex', 'Simplex')
 
 # Document properties.  Left unset, reportlab stamps the file "untitled" by
 # "anonymous" — and that is what a browser tab, a print queue and a search
@@ -192,6 +193,7 @@ for ri, (hy, hm) in enumerate(ROW_ORDER):
             c.setFillColor(PHANTOM); c.rect(cell_x, cell_y, cell_w, cell_h, fill=1, stroke=0)
             c.restoreState()
             c.setStrokeColor(CELL_BORDER); c.setLineWidth(0.4)
+            c.line(cell_x + 2, cell_y + 2, cell_x + cell_w - 2, cell_y + cell_h - 2)
             c.roundRect(cell_x, cell_y, cell_w, cell_h, RAD, fill=0, stroke=1)
             continue
 
@@ -206,9 +208,6 @@ for ri, (hy, hm) in enumerate(ROW_ORDER):
         elif is_shab:   nfill, dfill = SHAB_NIGHT, SHAB_DAY
         else:           nfill, dfill = NIGHT_TINT, REG_DAY
 
-        gcol = SAMPLE_TXT if is_sample else GIM_DATE
-        ccol = SAMPLE_TXT if is_sample else CIVIL_DIM
-
         c.saveState()
         c.clipPath(round_path(c, cell_x, cell_y, cell_w, cell_h, RAD), stroke=0, fill=0)
         c.setFillColor(nfill); c.rect(cell_x, mid, cell_w, cell_h/2, fill=1, stroke=0)
@@ -220,12 +219,12 @@ for ri, (hy, hm) in enumerate(ROW_ORDER):
         c.roundRect(cell_x, cell_y, cell_w, cell_h, RAD, fill=0, stroke=1)
 
         c.setFillColor(WEEKDAY_COL); c.setFont('Deja', 4.5)
-        c.drawString(cell_x + 1.5, cell_y + cell_h - 7.5, WD[gd.weekday()])
-        c.setFillColor(ccol); c.setFont('DejaC', 3.1)
-        c.drawRightString(cell_x + cell_w - 1.5, cell_y + cell_h - 7.5,
+        c.drawString(cell_x + 1, cell_y + cell_h - 5.8, WD[gd.weekday()])
+        c.setFillColor(CIVIL_DIM); c.setFont('DejaC', 3.8)
+        c.drawRightString(cell_x + cell_w - 1, cell_y + cell_h - 5.8,
                           f"{gd.day:02d}/{gd.month:02d}")
-        c.setFillColor(gcol); c.setFont(HEB_F, hsz(5.4))
-        c.drawString(cell_x + 2, cell_y + 2.5, gim(day))
+        c.setFillColor(GIM_DATE); c.setFont(HEB_F, hsz(6.4))
+        c.drawString(cell_x + 1.5, cell_y + 2, gim(day))
 
         if gd.weekday() in (5, 6) and not is_yt:
             try:
@@ -247,30 +246,40 @@ for ri, (hy, hm) in enumerate(ROW_ORDER):
         if is_sample:
             nm = SAMPLE_ANN.get((day, 'night'))
             if nm:
-                c.setFillColor(SAMPLE_TXT); c.setFont(HEB_BF, hsz(6))
+                c.setFillColor(SAMPLE_MARK); c.setFont(HEB_BF, hsz(6))
                 c.drawCentredString(cell_x + cell_w/2, mid + 1.5, heb(nm))
             dm = SAMPLE_ANN.get((day, 'day'))
             if dm:
-                c.setFillColor(SAMPLE_TXT); c.setFont(HEB_BF, hsz(6))
-                c.drawCentredString(cell_x + cell_w/2, cell_y + 6.5, heb(dm))
+                c.setFillColor(SAMPLE_MARK); c.setFont(HEB_BF, hsz(6))
+                c.drawRightString(cell_x + cell_w - 1.5, cell_y + 2, heb(dm))
 
     lx = GRID_X + 30*DAY_W
     c.setFillColor(SAMP_DAY if is_sample else LABEL_BG)
     c.rect(lx, row_bot, LABEL_W, ROW_H, fill=1, stroke=0)
     c.setStrokeColor(LABEL_BORD); c.setLineWidth(0.6)
     c.rect(lx, row_bot, LABEL_W, ROW_H, fill=0, stroke=1)
-    midL = row_bot + ROW_H/2
     hname = dates.HebrewDate(hy, hm, 1).month_name(hebrew=True)
     ename = dates.HebrewDate(hy, hm, 1).month_name()
     c.setFillColor(MONTH_HE); c.setFont(HEB_BF, hsz(11))
-    c.drawString(lx + 4, midL + 1.5, heb(hname))
+    c.drawRightString(lx + LABEL_W - 4, row_top - 12.5, heb(hname))
     c.setFillColor(MONTH_EN); c.setFont('Deja', 7)
-    c.drawString(lx + 4, midL - 9, ename)
-    c.setFillColor(YEAR_TX); c.setFont('Deja', 6)
-    c.drawRightString(lx + LABEL_W - 3, row_bot + 2.5, str(hy))
+    c.drawRightString(lx + LABEL_W - 4, row_top - 22, f'{ename} {hy}' if is_sample else ename)
+    # Month length is the datum needed to follow the next row in the same column.
+    c.setFont('Deja', 6)
+    c.drawString(lx + 4, row_bot + 4, f'{mlen} days')
+    c.setFont(HEB_F, hsz(6.5))
+    c.drawRightString(lx + LABEL_W - 4, row_bot + 4, heb('חסר' if mlen == 29 else 'מלא'))
     if is_sample:
         c.setFillColor(HexColor('#A04000')); c.setFont(HEB_BF, hsz(6.5))
-        c.drawRightString(lx + LABEL_W - 3, row_bot + ROW_H - 9, heb('דוגמה'))
+        c.drawString(lx + 3, row_top - 10, heb('דוגמה'))
+
+# A key stays with the grid when it is posted separately from the instructions.
+c.setFillColor(MONTH_HE); c.setFont('Deja-B', 6.6)
+c.drawString(MARGIN, MARGIN + 2, "Night above  /  Day below     ·     Yellow Elul row: sample marks")
+c.setFont(HEB_BF, hsz(7.5))
+c.drawRightString(PAGE_W - MARGIN, MARGIN + 2, heb('למעלה — עונת לילה   /   למטה — עונת יום     ·     בשורת אלול הצהובה — סימנים לדוגמה'))
+c.setFont('Deja', 6.4)
+c.drawCentredString(PAGE_W / 2, MARGIN + 2, SITE_NAME)
 
 # ================= PAGE 2 =================
 c.showPage()
@@ -283,8 +292,8 @@ c.drawRightString(MARGIN + INNER_W - 12, yt0 + 6.5, heb('הוראות שימוש
 c.setFont('Deja-B', 12)
 c.drawString(MARGIN + 12, yt0 + 6.5, "INSTRUCTIONS FOR USE")
 
-SUB   = HexColor('#1A237E'); BODY = HexColor('#2F3942')
-ANN   = HexColor('#0D47A1'); GROUP = HexColor('#37474F')
+SUB   = MONTH_HE; BODY = HexColor('#2F3942')
+ANN   = SAMPLE_MARK; GROUP = HexColor('#37474F')
 GAP   = 18
 COLW  = (INNER_W - GAP) / 2
 HE_R  = MARGIN + INNER_W - 10
@@ -301,12 +310,17 @@ c.restoreState()
 c.setStrokeColor(DIVIDER); c.setLineWidth(0.6); c.line(bx, by+bh/2, bx+bw, by+bh/2)
 c.setStrokeColor(HexColor('#5A6B7C')); c.setLineWidth(0.9)
 c.roundRect(bx, by, bw, bh, 4, fill=0, stroke=1)
-c.setFillColor(WEEKDAY_COL); c.setFont('Deja', 6); c.drawString(bx+4, by+bh-10, "TUE")
-c.setFillColor(CIVIL_DIM); c.setFont('DejaC', 5); c.drawRightString(bx+bw-4, by+bh-10, "18/08")
-c.setFillColor(GIM_DATE); c.setFont(HEB_F, hsz(7)); c.drawString(bx+4, by+5, gim(18))
+# Enlarge one actual entry from the yellow Elul row.
+example_date = dates.HebrewDate(YEAR - 1, 6, 8)
+example_civil = example_date.to_pydate()
+c.setFillColor(WEEKDAY_COL); c.setFont('Deja', 6)
+c.drawString(bx+4, by+bh-10, WD[example_civil.weekday()])
+c.setFillColor(CIVIL_DIM); c.setFont('DejaC', 5)
+c.drawRightString(bx+bw-4, by+bh-10, example_civil.strftime('%d/%m'))
+c.setFillColor(GIM_DATE); c.setFont(HEB_F, hsz(7))
+c.drawString(bx+4, by+5, gim(example_date.day))
 c.setFillColor(ANN); c.setFont(HEB_BF, hsz(8))
-c.drawCentredString(bx+bw*0.5, by+bh*0.62, heb('ר'))
-c.drawCentredString(bx+bw*0.5, by+bh*0.18, heb('ה'))
+c.drawCentredString(bx+bw*0.5, by+bh*0.62, heb(SAMPLE_ANN[example_date.day, 'night']))
 c.setFillColor(BODY); c.setFont(HEB_BF, hsz(7.5))
 c.drawString(bx+bw+8, by+bh*0.68, heb('עונת לילה'))
 c.drawString(bx+bw+8, by+bh*0.20, heb('עונת יום'))
@@ -340,20 +354,21 @@ def en_line(t, y, sz=8.5, ind=0, col=None):
     c.setFillColor(col or BODY); c.setFont('Deja', sz); c.drawString(EN_L+ind, y, t); return y - 11
 def en_group(t, y):
     c.setFillColor(GROUP); c.setFont('Deja-B', 9); c.drawString(EN_L, y, t); return y - 12
-def en_mark(sym, name, desc, y):
-    c.setFillColor(ANN); c.setFont('Deja-B', 9.5); c.drawString(EN_L, y, sym)
-    c.setFillColor(SUB); c.setFont('Deja-B', 8.5); c.drawString(EN_L+15, y, name)
+def en_mark(hebrew_mark, sym, name, desc, y):
+    c.setFillColor(ANN); c.setFont(HEB_BF, hsz(10)); c.drawString(EN_L, y, heb(hebrew_mark))
+    c.setFillColor(SUB); c.setFont('Deja-B', 8.5); c.drawString(EN_L+15, y, f"{sym}  {name}")
     y -= 10
     c.setFillColor(BODY); c.setFont('Deja', 8.5); c.drawString(EN_L+15, y, desc)
     return y - 11.5
 
 y = col_top
 y = he_sub('מבנה הלוח', y)
-for t in ['כל משבצת היא יום אחד, המתחיל משקיעת החמה.',
-          'החלק העליון — עונת לילה; החלק התחתון — עונת יום.',
+for t in ['היום העברי מתחיל בשקיעת החמה, בערב שלפני התאריך הלועזי שבמשבצת.',
+          'בעונת לילה כותבים בחלק העליון המוצל, ובעונת יום בחלק התחתון.',
           "יום השבוע באותיות לועזיות למעלה משמאל; הפרשה ביום א' ובשבת קודש.",
           'התאריך העברי קטן למטה משמאל; התאריך הלועזי למעלה מימין.',
-          'את הסימן תכתוב בתוך החלק של העונה שבה אירע הדבר.']:
+          'שבת קודש מסומנת בצבע חול ויום טוב בסגול בהיר.',
+          'הסימנים שבשורת אלול הצהובה הם דוגמאות נפרדות לצורת הרישום.']:
     y = he_line(t, y)
 y -= 4
 y = he_sub('סימונים', y)
@@ -365,7 +380,7 @@ y -= 2
 y = he_group('וסתות — ימי החשש (לסמנם מראש מן הראיה האחרונה)', y)
 y = he_mark("ב'", 'יום הל\' ויום הל"א',
             'מיום הראיה: יום הל\' ויום הל"א — שניהם ימי חשש, לסמן שניהם.', y)
-y = he_mark("ח'", 'וסת החודש', "אותו יום בחודש שראתה בחודש הקודם — אות ח'.", y)
+y = he_mark("ח'", 'וסת החודש', "אותו תאריך בחודש הבא, אם ישנו — אות ח'.", y)
 y = he_mark("פ'", 'וסת ההפלגה', 'מספר ימי ההפלגה — אות פ\' עם המספר (כגון "פ 28").', y)
 y = he_line("החשבון מתחיל מיום הראיה עצמו, והוא יום א' למנין.", y, 8.2)
 y = he_line('בכל וסת — תפרוש באותה עונה של הראיה; גדרי הפרישה — אצל מורה הוראה.', y, 8.2)
@@ -373,24 +388,25 @@ he_end = y
 
 y = col_top
 y = en_sub("Calendar Structure", y)
-for t in ["Each cell is one Hebrew day, beginning at sunset (shkiah).",
-          "Upper half — Night onah;  lower half — Day onah.",
+for t in ["The Hebrew day begins at sunset (shkiah) on the evening before the civil date shown.",
+          "Write in the shaded upper half for night or the lower half for day.",
           "Weekday in English, top-left;  parsha on Sunday and Shabbos.",
           "Hebrew date small, bottom-left;  civil date, top-right.",
-          "Write the marking inside the half of the onah it occurred in."]:
+          "Tan marks Shabbos. Pale purple marks Yom Tov.",
+          "The printed marks in the yellow Elul row are separate examples."]:
     y = en_line(t, y)
 y -= 4
 y = en_sub("Markings", y)
 y = en_group("Recording — what you write as it happens", y)
-y = en_mark("R", "Re'iyah", "When she sees re'iyah — mark it in the night or day half.", y)
-y = en_mark("H", "Hefsek Taharah", "On the day of the hefsek — mark it.  (Clean days need no mark.)", y)
-y = en_mark("T", "Tevilah", "On the night of tevilah — mark it in the night half.", y)
+y = en_mark("ר", "R", "Re'iyah", "When she sees re'iyah — mark it in the night or day half.", y)
+y = en_mark("ה", "H", "Hefsek Taharah", "On the day of the hefsek — mark it.  (Clean days need no mark.)", y)
+y = en_mark("ט", "T", "Tevilah", "On the night of tevilah — mark it in the night half.", y)
 y -= 2
 y = en_group("Vesos — days to watch (marked ahead from the last re'iyah)", y)
-y = en_mark("B", "Day 30 and day 31",
+y = en_mark("ב", "B", "Day 30 and day 31",
             "Counting from the re'iyah itself: mark both days.", y)
-y = en_mark("C", "Veset HaChodesh", "The same Hebrew date as the previous re'iyah.", y)
-y = en_mark("P", "Haflagah", 'The interval in days — mark it with the number (e.g. "28").', y)
+y = en_mark("ח", "C", "Veset HaChodesh", "The same Hebrew date as the previous re'iyah, when it exists.", y)
+y = en_mark("פ", "P", "Haflagah", 'The interval in days — mark it with the number (e.g. "28").', y)
 y = en_line("The count starts from the day of the re'iyah itself, which is day 1.", y, 8.2)
 y = en_line("On each veset be poresh the matching onah; ask a Rav for its scope.", y, 8.2)
 en_end = y
@@ -399,7 +415,7 @@ en_end = y
 # end wherever they end.  Split whatever vertical space is left over the four gaps
 # (above each box and below the last) so page 2 fills the sheet, instead of the
 # boxes bunching at the top with a third of the page blank underneath.
-rh, kh, nh = 48, 42, 26
+rh, kh, nh = 61, 61, 30
 _top   = min(he_end, en_end)
 _slack = (_top - MARGIN) - (rh + kh + nh)
 GAP2   = max(10, _slack / 4.0)   # floor keeps the boxes apart if the columns grow
@@ -413,13 +429,15 @@ c.drawRightString(HE_R, ry + rh - 12, heb('כלל הלוח — למצוא את �
 c.setFont('Deja-B', 9.5)
 c.drawString(EN_L, ry + rh - 12, "The rule of this luach — finding the veset days at a glance")
 c.setFillColor(BODY); c.setFont(HEB_F, hsz(8.2))
-c.drawRightString(HE_R, ry + rh - 24, heb('המשבצת שמתחת לראיה — אותו מקום בשורה הבאה — היא תמיד אותו יום בחודש, והיא וסת החודש.'))
-c.drawRightString(HE_R, ry + rh - 34, heb('בחודש חסר היא יום הל\' מן הראיה, ויום הל"א הוא המשבצת שמשמאלה;'))
-c.drawRightString(HE_R, ry + rh - 44, heb('ובחודש מלא היא יום הל"א, ויום הל\' הוא המשבצת שמימינה. ויש לסמן שניהם.'))
+c.drawRightString(HE_R, ry + rh - 24, heb('אותו תאריך בחודש הבא, אם ישנו, נמצא באותו טור בשורה שמתחת לראיה.'))
+c.drawRightString(HE_R, ry + rh - 34, heb('אם חודש הראיה חסר, תאריך זה הוא יום הל׳ ויום הל״א למחרתו. אם הוא מלא, הרי זה יום הל״א ויום הל׳ לפניו.'))
+c.drawRightString(HE_R, ry + rh - 44, heb('יש לסמן את שניהם. מונים מימין לשמאל, ובסוף שורה ממשיכים לשורה הבאה ומדלגים על משבצת מחוקה.'))
+c.drawRightString(HE_R, ry + rh - 54, heb('אם אין אותו תאריך בחודש הבא, נכון לשאול אצל מורה הוראה כיצד לנהוג.'))
 c.setFont('Deja', 8.2)
-c.drawString(EN_L, ry + rh - 24, "The cell directly below a re'iyah — same place, next row — is always the same")
-c.drawString(EN_L, ry + rh - 34, "Hebrew date, i.e. the Veset HaChodesh. In a 29-day month it is day 30 and day 31")
-c.drawString(EN_L, ry + rh - 44, "is the cell left of it; in a 30-day month it is day 31, day 30 right of it. Mark both.")
+c.drawString(EN_L, ry + rh - 24, "When the Hebrew date exists next month, find it directly below the re'iyah.")
+c.drawString(EN_L, ry + rh - 34, "After a 29-day month it is day 30 (31 follows). After a 30-day month it is day 31 (30 precedes).")
+c.drawString(EN_L, ry + rh - 44, "Mark both. Count right to left, skip crossed-out spaces and continue on the next row.")
+c.drawString(EN_L, ry + rh - 54, "If that date is absent next month, ask a Rav how to proceed.")
 ky = ry - GAP2 - kh
 c.setStrokeColor(HexColor('#5A6B7C')); c.setLineWidth(0.8)
 c.rect(MARGIN, ky, INNER_W, kh, fill=0, stroke=1)
@@ -432,12 +450,12 @@ fields_en = ["Last re'iyah — date & onah:", "Last haflagah — no. of days:", 
 fw = (INNER_W - 24) / 3
 for i in range(3):
     fx = MARGIN + 12 + i*fw
-    c.setFillColor(BODY); c.setFont('Deja', 7)
-    c.drawString(fx, ky + 17, fields_en[i])
-    c.setFont(HEB_F, hsz(7))
-    c.drawRightString(fx + fw - 14, ky + 17, heb(fields_he[i]))
+    c.setFillColor(BODY); c.setFont('Deja', 8)
+    c.drawString(fx, ky + 35, fields_en[i])
+    c.setFont(HEB_F, hsz(8))
+    c.drawRightString(fx + fw - 14, ky + 35, heb(fields_he[i]))
     c.setStrokeColor(HexColor('#9AA3AC')); c.setLineWidth(0.6)
-    c.line(fx, ky + 8, fx + fw - 14, ky + 8)
+    c.line(fx, ky + 10, fx + fw - 14, ky + 10)
 ny = ky - GAP2 - nh
 c.setFillColor(HexColor('#EFF3F7')); c.rect(MARGIN, ny, INNER_W, nh, fill=1, stroke=0)
 c.setStrokeColor(HexColor('#5A6B7C')); c.setLineWidth(1.0)

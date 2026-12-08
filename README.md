@@ -12,11 +12,12 @@ Hashana; that row also carries the worked example (דוגמה).
 
 ## Why the layout matters
 
-Every row is aligned by day-of-month, so the cell **directly below** a re'iyah is always
-the same Hebrew date — the **וסת החודש**. And because a month is 29 or 30 days, that same
+Every row is aligned by day-of-month. When the same date exists in the next month,
+its cell is **directly below** the re'iyah. The unused day-30 cell in a 29-day month
+is crossed out. Because a month is 29 or 30 days, the matching date's
 cell is also the **30th day** of the count in a 29-day month, or the **31st** in a
-30-day month — with the other of the two in the cell beside it. That makes the vesos
-findable at a glance instead of by counting.
+30-day month. The other is the next or previous dated cell, continuing across
+a row boundary when needed.
 
 ## Install & run
 
@@ -41,7 +42,7 @@ uvicorn app:app --reload        # http://127.0.0.1:8000
 
 A public one-page site: what the luach is, why the column alignment makes the
 vesos findable, the markings, what is deliberately left to a Rav, and a year
-picker that generates and caches the PDFs on demand. Hebrew first, English
+picker that opens the selected year's grid, instructions, PDFs and sharing link together. Hebrew first, English
 alongside; no photographs.
 
 | route | |
@@ -203,8 +204,8 @@ page 1   page 2
 page 3   page 4
 ```
 
-Each sheet repeats ~1.5–2 cm of its neighbour at the seam. Overlap so the duplicated
-content lines up, then tape.
+Each sheet has a number and a small map showing its position. Overlap the
+repeated cells at each seam, line up the markings and tape the sheets together.
 
 ## Files
 

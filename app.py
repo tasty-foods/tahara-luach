@@ -28,7 +28,7 @@ import qr
 from hebyear import heb_year
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.environ.get('CACHE_DIR', os.path.join(HERE, 'cache'))
+CACHE = os.path.join(os.environ.get('CACHE_DIR', os.path.join(HERE, 'cache')), 'print-v2')
 os.makedirs(CACHE, exist_ok=True)
 
 # Generous but bounded: pyluach is reliable well past either end, and this stops
@@ -79,14 +79,16 @@ def poster_pdf(year):
     return path
 
 
-@app.get("/luach/{year}.pdf")
+@app.get("/luach/Luach_Tahara_{year:int}.pdf")
+@app.get("/luach/{year:int}.pdf")
 def get_calendar(year: int):
     _check_year(year)
     return FileResponse(calendar_pdf(year), media_type="application/pdf",
                         filename=f"Luach_Tahara_{heb_year(year)}_{year}.pdf")
 
 
-@app.get("/luach/{year}/poster.pdf")
+@app.get("/luach/Luach_Tahara_{year:int}_poster.pdf")
+@app.get("/luach/{year:int}/poster.pdf")
 def get_poster(year: int):
     _check_year(year)
     return FileResponse(poster_pdf(year), media_type="application/pdf",
@@ -167,7 +169,8 @@ def _year_page(year, lang):
     if year not in page.offered_years():
         raise HTTPException(404, "No page for that year.")
     if year == page.current_year():
-        return RedirectResponse(page.LANGS[lang]['path'], status_code=308)
+        # After rollover this path will serve the named year in its own right.
+        return RedirectResponse(page.LANGS[lang]['path'], status_code=307)
     return HTMLResponse(_render(lang, year))
 
 

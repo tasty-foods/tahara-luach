@@ -9,7 +9,8 @@ import json
 import os
 import re
 from html import escape, unescape
-from urllib.parse import quote
+from urllib.parse import quote, urljoin
+from pyluach.dates import HebrewDate
 
 from hebyear import heb_year, current_year  # noqa: F401  (re-exported for app.py)
 
@@ -58,7 +59,7 @@ LANGS = {
 ALL_TEMPLATES = {**LANGS, 'yi': {'tpl': 'yi.html', 'path': '/yi-draft/'}}
 
 
-def _path_for(year, lang):
+def _path_for(year, lang, default_year=None):
     """URL path for one (year, language) page.
 
     The current year's pages live at the clean root paths ('/', '/en/'); every
@@ -69,7 +70,7 @@ def _path_for(year, lang):
     ages out of offered_years().
     """
     suffix = LANGS[lang]['path']
-    if year == current_year():
+    if year == (default_year or current_year()):
         return suffix
     return f"/{year}" + suffix
 
@@ -98,8 +99,7 @@ _PH = {
            '<p class="ph-en">Haskamos to be added.</p>'
            '</div>'),
     'en': ('<div class="hask">'
-           '<p class="ph">No haskamos yet — to be added, אי״ה.</p>'
-           '<p class="ph-en">Rabbinic approval pending</p>'
+           '<p class="ph">No haskamos have been published.</p>'
            '</div>'),
 }
 
@@ -143,8 +143,11 @@ def _faq_from(html):
     treats structured data that disagrees with the page as a reason to drop the
     rich result entirely.
     """
+    section = re.search(r'<section\b[^>]*\bid="faq"[^>]*>(.*?)</section>', html, re.S)
+    if not section:
+        return []
     out = []
-    for m in re.finditer(r'<details\b[^>]*>(.*?)</details>', html, re.S):
+    for m in re.finditer(r'<details\b[^>]*>(.*?)</details>', section.group(1), re.S):
         body = m.group(1)
         q = re.search(r'<summary\b[^>]*>(.*?)</summary>', body, re.S)
         if not q:
@@ -160,7 +163,7 @@ def _faq_from(html):
     return out
 
 
-def _jsonld(lang, cur, canon, body_html):
+def _jsonld(lang, cur, canon, body_html, pdf_href, poster_href):
     site = SITE_URL
     hy = heb_year(cur)
     is_he = lang == 'he'
@@ -205,7 +208,7 @@ def _jsonld(lang, cur, canon, body_html):
             # The luach itself: a free, downloadable PDF.  isAccessibleForFree
             # plus a zero-price Offer is what makes "free" legible to Google.
             "@type": "CreativeWork",
-            "@id": f"{site}/#luach",
+            "@id": f"{site}/#{cur}-luach",
             "name": (f'לוח טהרה {hy}' if is_he
                      else f'Tahara Calendar {hy} / {cur} — printable PDF'),
             "description": desc,
@@ -228,11 +231,11 @@ def _jsonld(lang, cur, canon, body_html):
             "associatedMedia": [
                 {
                     "@type": "MediaObject",
-                    "contentUrl": f"{site}/luach/Luach_Tahara_{y}.pdf",
+                    "contentUrl": urljoin(canon, href),
                     "encodingFormat": "application/pdf",
-                    "name": f"Luach Tahara {heb_year(y)} / {y}",
+                    "name": f"Luach Tahara {hy} / {cur} — {label}",
                 }
-                for y in offered_years(cur)
+                for href, label in ((pdf_href, 'A4'), (poster_href, '4 × A4'))
             ],
         },
     ]
@@ -273,47 +276,76 @@ def _whatsapp_url(lang, cur, canon):
     return 'https://wa.me/?text=' + quote(msg)
 
 
-def render(*, fonts, previews, pdf_url, poster_url, lang='he', cur=None, root=''):
+def render(*, fonts, previews, pdf_url, poster_url, lang='he', cur=None, root='',
+           years=None, default_year=None):
     """Fill one (year, language) page.
 
     fonts       url prefix for the font files, no trailing slash
     previews    url prefix for THIS page's year's preview images, no trailing slash
     pdf_url     url pattern for the calendar, with a {y} placeholder
     poster_url  same, for the poster
-    root        relative (or absolute '/') prefix back to the site root, no
-                trailing slash — e.g. '', '..', '../..' — used for the one
-                asset (qr.png) that always lives at the root regardless of
-                how deep this page sits
+    root        prefix back to the site root for navigation and the QR image.
+                The web service uses '/'. Static files use '', '../', etc.
+    years       editions available in this export, shared by every page
+    default_year  edition served at the root
     """
-    cur = cur or current_year()
+    default_year = default_year or current_year()
+    cur = cur or default_year
+    years = offered_years(default_year) if years is None else years
+    prefix = root.rstrip('/') + '/' if root else ''
+
+    # Static exports may sit in a subdirectory or be opened from disk.
+    # Keep navigation inside the same export as its calendar and previews.
+    def page_href(year, language):
+        path = _path_for(year, language, default_year)
+        if root == '/':
+            return path
+        return prefix + path.lstrip('/') + 'index.html'
+
     if lang in LANGS:
-        canon = SITE_URL + _path_for(cur, lang)
+        canon = SITE_URL + _path_for(cur, lang, default_year)
         alt_lang = 'en' if lang == 'he' else 'he'
-        alt_url = SITE_URL + _path_for(cur, alt_lang)
+        alt_url = page_href(cur, alt_lang)
+        share_url = f"{SITE_URL}/{cur}{LANGS[lang]['path']}"
     else:
         # the Yiddish draft: a fixed path, no year variants, no sibling link
         canon = SITE_URL + ALL_TEMPLATES[lang]['path']
         alt_url = ''
-    hreflang_he = SITE_URL + _path_for(cur, 'he')
-    hreflang_en = SITE_URL + _path_for(cur, 'en')
+        share_url = canon
+    hreflang_he = SITE_URL + _path_for(cur, 'he', default_year)
+    hreflang_en = SITE_URL + _path_for(cur, 'en', default_year)
     og_image = f"{SITE_URL}/preview/{cur}/og.jpg"
 
     opts = "\n".join(
         f'<option value="{y}"{" selected" if y == cur else ""}>'
-        f'{heb_year(y)} &nbsp;·&nbsp; {y}</option>'
-        for y in offered_years(cur))
+        f'{escape(heb_year(y))} &nbsp;·&nbsp; {y}</option>'
+        for y in years)
+
+    current_attr = ' aria-current="page"'
+    year_links = '\n'.join(
+        f'<a href="{page_href(y, lang)}"'
+        f'{current_attr if y == cur else ""}>'
+        f'<bdi>{escape(heb_year(y))}</bdi> · <bdi>{y}</bdi></a>'
+        for y in years
+    ) if lang in LANGS else ''
+    civil_span = f'{HebrewDate(cur, 7, 1).to_greg().year}–{HebrewDate(cur, 6, 29).to_greg().year}'
+    pdf_href = pdf_url.replace("{y}", str(cur))
+    poster_href = poster_url.replace("{y}", str(cur))
 
     # Read per call, so template edits show up without restarting the server.
     with io.open(os.path.join(TPL, ALL_TEMPLATES[lang]['tpl']), encoding='utf-8') as f:
         page = f.read()
-    with io.open(os.path.join(TPL, '_style.html'), encoding='utf-8') as f:
+    stylesheet = '_print_site.html' if lang in LANGS else '_style.html'
+    with io.open(os.path.join(TPL, stylesheet), encoding='utf-8') as f:
         style = f.read()
 
     page = (page
             .replace("{{STYLE}}", style)
             .replace("{{OPTIONS}}", opts)
+            .replace("{{YEAR_LINKS}}", year_links)
+            .replace("{{CIVIL_SPAN}}", civil_span)
             .replace("{{YEAR}}", str(cur))
-            .replace("{{HEBYEAR}}", heb_year(cur))
+            .replace("{{HEBYEAR}}", escape(heb_year(cur)))
             .replace("{{HASKAMOS}}", haskamos_html(lang if lang in LANGS else 'he'))
             .replace("{{FONTS}}", fonts)
             .replace("{{PREVIEWS}}", previews)
@@ -323,11 +355,10 @@ def render(*, fonts, previews, pdf_url, poster_url, lang='he', cur=None, root=''
             .replace("{{HREFLANG_HE}}", hreflang_he)
             .replace("{{HREFLANG_EN}}", hreflang_en)
             .replace("{{OG_IMAGE}}", og_image)
-            .replace("{{WHATSAPP}}", _whatsapp_url(lang, cur, canon))
-            .replace("{{QR}}", (root + "qr.png") if (not root or root.endswith("/"))
-                                else (root + "/qr.png"))
-            .replace("{{PDF_HREF}}", pdf_url.replace("{y}", str(cur)))
-            .replace("{{POSTER_HREF}}", poster_url.replace("{y}", str(cur)))
+            .replace("{{WHATSAPP}}", _whatsapp_url(lang, cur, share_url))
+            .replace("{{QR}}", prefix + "qr.png")
+            .replace("{{PDF_HREF}}", pdf_href)
+            .replace("{{POSTER_HREF}}", poster_href)
             .replace("{{PDF_URL}}", pdf_url)
             .replace("{{POSTER_URL}}", poster_url)
             .replace("{{TEL_HREF}}", QUESTIONS_TEL.replace(" ", ""))
@@ -342,11 +373,11 @@ def render(*, fonts, previews, pdf_url, poster_url, lang='he', cur=None, root=''
     # JSON-LD last (FAQ entries are read back out of the finished markup), and
     # only for real, indexable languages — the Yiddish draft should not assert
     # structured data about text nobody has reviewed yet.
-    jsonld = _jsonld(lang, cur, canon, page) if lang in LANGS else ''
+    jsonld = _jsonld(lang, cur, canon, page, pdf_href, poster_href) if lang in LANGS else ''
     return page.replace("{{JSONLD}}", jsonld)
 
 
-def sitemap(lastmod, cur=None):
+def sitemap(lastmod, cur=None, years=None):
     """sitemap.xml covering every offered year, both languages, and every PDF.
 
     The Yiddish draft is never in here — ALL_TEMPLATES exists precisely so a
@@ -357,11 +388,12 @@ def sitemap(lastmod, cur=None):
     (the build stamps it), and so this stays deterministic.
     """
     cur = cur or current_year()
+    years = offered_years(cur) if years is None else years
     urls = []
 
-    for y in offered_years(cur):
+    for y in years:
         is_current = (y == cur)
-        locs = {lang: SITE_URL + _path_for(y, lang) for lang in LANGS}
+        locs = {lang: SITE_URL + _path_for(y, lang, cur) for lang in LANGS}
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>'
                        for l, u in locs.items())
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{locs["he"]}"/>'
@@ -371,7 +403,7 @@ def sitemap(lastmod, cur=None):
                         f'<changefreq>monthly</changefreq>'
                         f'<priority>{pri}</priority>{alts}</url>')
 
-    for y in offered_years(cur):
+    for y in years:
         for name, pri in ((f'Luach_Tahara_{y}.pdf', '0.7'),
                           (f'Luach_Tahara_{y}_poster.pdf', '0.5')):
             urls.append(f'<url><loc>{SITE_URL}/luach/{name}</loc>'
@@ -412,7 +444,7 @@ def robots():
             f"Sitemap: {SITE_URL}/sitemap.xml\n")
 
 
-def indexnow_payload(cur=None):
+def indexnow_payload(cur=None, years=None):
     """The IndexNow submission: every page the sitemap lists, both languages.
 
     Built from the same year list and paths as sitemap(), so the two cannot
@@ -420,17 +452,18 @@ def indexnow_payload(cur=None):
     when the luach itself does, and the pages link to them anyway.
     """
     cur = cur or current_year()
+    years = offered_years(cur) if years is None else years
     host = SITE_URL.split('://')[-1].split('/')[0]
     return {
         "host": host,
         "key": INDEXNOW_KEY,
         "keyLocation": f"{SITE_URL}/{INDEXNOW_KEY}.txt",
-        "urlList": [SITE_URL + _path_for(y, lang)
-                    for y in offered_years(cur) for lang in LANGS],
+        "urlList": [SITE_URL + _path_for(y, lang, cur)
+                    for y in years for lang in LANGS],
     }
 
 
-def llms_txt(cur=None):
+def llms_txt(cur=None, years=None):
     """llms.txt — a plain-Markdown summary for AI agents and answer engines.
 
     Not a formal standard, but an increasingly-recognized convention
@@ -440,7 +473,7 @@ def llms_txt(cur=None):
     """
     cur = cur or current_year()
     site = SITE_URL
-    years = offered_years(cur)
+    years = offered_years(cur) if years is None else years
 
     lines = [
         "# Tahara Calendar (Luach Tahara)",
@@ -448,9 +481,9 @@ def llms_txt(cur=None):
         "> A free printable taharas hamishpacha calendar. A full Hebrew year on one "
         "A4 sheet for recording re'iyah, hefsek taharah and tevilah, and marking the "
         "vesos (day 30 and day 31 of the count, veset hachodesh, haflagah). Rows are "
-        "aligned by day-of-month, so the cell directly below a re'iyah is always the "
-        "same Hebrew date — the veset hachodesh — and also day 30 or day 31 of the "
-        "count. Free, no signup, distributed לזכות הרבים. In loshon hakodesh and "
+        "aligned by day-of-month, so matching Hebrew dates share a column. The 30th "
+        "column is blank in a 29-day month. Free, no signup, distributed לזכות הרבים. "
+        "In loshon hakodesh and "
         "English.",
         "",
         "## Pages",

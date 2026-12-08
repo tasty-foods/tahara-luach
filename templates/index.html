@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>לוח טהרה {{HEBYEAR}} להורדה והדפסה — Tahara Calendar PDF</title>
-<meta name="description" content="לוח טהרה להדפסה לשנת {{HEBYEAR}}. שנה שלמה על גליון אחד — לרישום ראיה, הפסק טהרה וטבילה, וימי הוסת נמצאים מאליהם. חנם, בלי הרשמה, לזכות הרבים. Free printable taharas hamishpacha calendar.">
+<meta name="description" content="לוח טהרה להדפסה לשנת {{HEBYEAR}}. שנה שלמה על גליון אחד — לרישום ראיה, הפסק טהרה וטבילה, ולסימון ימי הוסת. חנם, בלי הרשמה, לזכות הרבים. Free printable taharas hamishpacha calendar.">
 {{GSC}}
 {{BING}}
 <link rel="canonical" href="{{CANON}}">
@@ -31,144 +31,98 @@
 
 <link rel="preload" as="image" href="{{PREVIEWS}}/page1-1200.webp"
       imagesrcset="{{PREVIEWS}}/page1-760.webp 760w, {{PREVIEWS}}/page1-1200.webp 1200w, {{PREVIEWS}}/page1-1800.webp 1800w"
-      imagesizes="(max-width:1000px) 100vw, 960px" fetchpriority="high">
+      imagesizes="(max-width:736px) 92vw, (max-width:1270px) 48vw, 620px" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="{{FONTS}}/FrankRuhlLibre-Bold.woff2" crossorigin>
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230F1319'/%3E%3Crect x='6' y='7' width='20' height='9' rx='1.5' fill='%23B08D4F'/%3E%3Crect x='6' y='16' width='20' height='9' rx='1.5' fill='%23F5F1E8'/%3E%3C/svg%3E">
 
 {{JSONLD}}
-
-<script>document.documentElement.className += ' js';</script>
-
 {{STYLE}}
 </head>
-
-<body>
-<nav id="nav"><div class="w">
-  <div class="brand">לוח טהרה</div>
-  <div class="lk">
-    <a href="#idea">הרעיון</a>
-    <a href="#pages">מה בפנים</a>
-    <a href="#marks">הסימונים</a>
-    <a href="#faq">שאלות</a>
-    <a class="lang" href="{{ALT_URL}}" hreflang="en" lang="en" dir="ltr">English</a>
-    <a class="cta" href="#get">הורד חנם</a>
+<body id="top">
+<a href="#get" class="skip">דילוג אל הלוח</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="book" aria-hidden="true"></span>לוח טהרה</a>
+    <nav aria-label="ניווט ראשי">
+      <div class="nav-sections">
+        <a href="#idea">סדר הרישום</a>
+        <a href="#marks">הסימנים</a>
+        <a href="#print">הדפסה</a>
+        <a href="#faq">שאלות</a>
+      </div>
+      <a class="lang" href="{{ALT_URL}}" hreflang="en" lang="en" dir="ltr">English</a>
+    </nav>
   </div>
-</div></nav>
-
-<!-- ═══════════ hero ═══════════ -->
-<header class="hero">
-  <div class="w-nar">
-    <p class="yr">שנת {{HEBYEAR}} &nbsp;·&nbsp; <bdi>{{YEAR}}</bdi></p>
-    <h1>לוח טהרה</h1>
-    <p class="pr">שנה שלמה על גליון אחד —<br><b>וימי הוסת נמצאים מאליהם.</b></p>
-    <p class="pr-en">A full year on a single sheet — and the vesos find themselves.</p>
-
-    <div class="acts">
-      <a class="btn" href="#get">הורד את הלוח</a>
-      <a class="btn ghost" href="#idea">ראה מה בפנים</a>
-    </div>
-
-    <div class="facts">
-      <span><b>חנם</b> לגמרי</span>
-      <span><b>בלי</b> הרשמה</span>
-      <span><b>כל שנה</b> — גם מעוברת</span>
-    </div>
-  </div>
-
-  <figure class="sheet">
-    <picture>
-      <source type="image/webp"
-              srcset="{{PREVIEWS}}/page1-760.webp 760w, {{PREVIEWS}}/page1-1200.webp 1200w, {{PREVIEWS}}/page1-1800.webp 1800w"
-              sizes="(max-width:1000px) 100vw, 960px">
-      <img src="{{PREVIEWS}}/page1.jpg" width="2021" height="1429"
-           fetchpriority="high" decoding="async"
-           alt="לוח טהרה {{HEBYEAR}} — עמוד הלוח, שורה לכל חודש ושלושים משבצות לכל שורה">
-    </picture>
-    <figcaption>עמוד הלוח · שנת {{HEBYEAR}}</figcaption>
-  </figure>
 </header>
-
-<!-- ═══════════ specimen ═══════════ -->
-<section class="spec bone">
-  <div class="w">
-    <div class="rv">
-      <p class="lbl">A closer look</p>
-      <h2>וכך זה נראה מקרוב</h2>
-      <p class="lede" style="max-width:660px; margin-bottom:34px">
-        כל משבצת נושאת את יום השבוע, את שני התאריכים ואת הפרשה — ועדיין נשאר בה
-        מקום פנוי לכתוב בו ביד, בחלק הלילה או בחלק היום.
-      </p>
+<main>
+<section class="hero" id="get" aria-labelledby="title">
+  <div class="wrap hero-layout">
+    <div>
+      <h1 id="title">לוח טהרה</h1>
+      <p class="intro">שנה שלמה על גליון אחד, לרישום בכתב יד ולסימון ימי הוסת. הלוח ניתן חנם, עם הוראות בלשון הקודש ובאנגלית.</p>
+      <details class="year-picker">
+        <summary aria-label="בחירת שנה · {{HEBYEAR}} · {{CIVIL_SPAN}}">
+          <strong>שנת <bdi>{{HEBYEAR}}</bdi></strong>
+          <span class="civil">· <bdi>{{CIVIL_SPAN}}</bdi></span>
+        </summary>
+        <nav class="years" aria-label="בחירת שנה">{{YEAR_LINKS}}</nav>
+      </details>
+      <div class="actions">
+        <a class="action primary" id="pdf" href="{{PDF_HREF}}" download><strong>הורדת הלוח</strong><small>2 עמודים · <bdi>PDF</bdi></small></a>
+        <a class="action secondary" id="poster" href="{{POSTER_HREF}}" download><strong>הורדת כרזה</strong><small>4 גליונות · <bdi>PDF</bdi></small></a>
+      </div>
+      <a class="print-jump" href="#print">הוראות הדפסה</a>
     </div>
-
-    <div class="frame rv">
-      <picture>
-        <source type="image/webp"
-                srcset="{{PREVIEWS}}/detail-900.webp 900w, {{PREVIEWS}}/detail-1600.webp 1600w"
-                sizes="(max-width:1200px) 100vw, 1116px">
-        <img src="{{PREVIEWS}}/detail.jpg" width="1995" height="303"
-             loading="lazy" decoding="async"
-             alt="מבט מקרוב על שורת הדוגמה — משבצות ובהן ר׳ ראיה, ה׳ הפסק טהרה, ב׳ ימי הל׳ והל״א ופ 28 הפלגה">
-      </picture>
-    </div>
-
-    <div class="legend rv">
-      <span><b>ר׳</b> ראיה</span>
-      <span><b>ה׳</b> הפסק טהרה</span>
-      <span><b>ב׳</b> יום הל׳ והל״א</span>
-      <span><b>ח׳</b> וסת החודש</span>
-      <span><b>פ 28</b> הפלגה</span>
-      <span style="opacity:.72">— זו שורת הדוגמה, והיא חודש אלול ממש</span>
-    </div>
+    <fieldset class="viewer" id="pages">
+      <legend class="sr">מראה הלוח</legend>
+      <input class="sr" id="grid-view" type="radio" name="preview" checked>
+      <input class="sr" id="guide-view" type="radio" name="preview">
+      <div class="viewer-bar">
+        <span class="viewer-name" aria-hidden="true">מראה הלוח</span>
+        <div class="view-controls">
+          <label for="grid-view">הלוח</label>
+          <label for="guide-view">ההוראות</label>
+        </div>
+      </div>
+      <figure class="proof grid-proof">
+        <a href="{{PREVIEWS}}/page1.jpg" aria-label="פתיחת התמונה בגודל מלא · הלוח">
+          <picture>
+            <source type="image/webp" srcset="{{PREVIEWS}}/page1-760.webp 760w, {{PREVIEWS}}/page1-1200.webp 1200w, {{PREVIEWS}}/page1-1800.webp 1800w" sizes="(max-width:736px) 92vw, (max-width:1270px) 48vw, 620px">
+            <img src="{{PREVIEWS}}/page1.jpg" width="2021" height="1429" fetchpriority="high" decoding="async" alt="לוח טהרה לשנת {{HEBYEAR}}, שורה לכל חודש">
+          </picture>
+        </a>
+        <figcaption><a class="zoom-link" href="{{PREVIEWS}}/page1.jpg">פתיחת התמונה בגודל מלא</a></figcaption>
+      </figure>
+      <figure class="proof guide-proof">
+        <a href="{{PREVIEWS}}/page2.jpg" aria-label="פתיחת התמונה בגודל מלא · ההוראות">
+          <picture>
+            <source type="image/webp" srcset="{{PREVIEWS}}/page2-760.webp 760w, {{PREVIEWS}}/page2-1200.webp 1200w" sizes="(max-width:736px) 92vw, (max-width:1270px) 48vw, 620px">
+            <img src="{{PREVIEWS}}/page2.jpg" width="2021" height="1429" loading="lazy" decoding="async" alt="עמוד ההוראות בלשון הקודש ובאנגלית לשנת {{HEBYEAR}}">
+          </picture>
+        </a>
+        <figcaption><a class="zoom-link" href="{{PREVIEWS}}/page2.jpg">פתיחת התמונה בגודל מלא</a></figcaption>
+      </figure>
+    </fieldset>
   </div>
 </section>
-
-<!-- ═══════════ the idea ═══════════ -->
-<section class="dark" id="idea">
-  <div class="w">
-    <div class="num rv"><i>א</i><hr></div>
-    <div class="rv">
-      <p class="lbl">The idea</p>
-      <h2>למצוא את ימי הוסת בנקל</h2>
-    </div>
-
-    <div class="split" style="margin-top:34px">
-      <div class="rv">
-        <p class="lede">
-          כל שורה בלוח היא חודש אחד, וכל השורות מסודרות לפי ימי החודש —
-          יום א׳ בקצה הימני, ויום ל׳ בקצה השמאלי.
-        </p>
-        <p style="color:var(--on-dark)">
-          לכן המשבצת שמתחת לראיה — אותו מקום ממש בשורה שלמטה — היא תמיד
-          אותו יום בחודש, והיא <b style="color:var(--gold-lt)">וסת החודש</b>.
-        </p>
-        <p style="color:var(--on-dark)">
-          ולפי שהחודש כ״ט או ל׳ יום, אותה משבצת עצמה היא גם
-          <b style="color:var(--gold-lt)">יום הל׳</b> בחודש חסר,
-          או <b style="color:var(--gold-lt)">יום הל״א</b> בחודש מלא — והיום השני
-          לצדה, וסומנים את שניהם.
-        </p>
-        <p class="punch">אין צריך לספור.<br>די להסתכל למטה.</p>
-        <p class="en" style="margin-top:28px">
-          Every row is one month, aligned by day of month. So the cell directly
-          below a re'iyah is always the same Hebrew date — the veset hachodesh —
-          and because a month is 29 or 30 days, that same cell is also day 30 or
-          day 31 of the count, with the other of the two beside it. Both are marked.
-        </p>
-      </div>
-
-      <figure class="plate rv" data-export="veset-alignment">
-        <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img"
+<section class="band" id="idea" aria-labelledby="guide-title">
+  <div class="wrap columns">
+    <div>
+      <h2 id="guide-title">סדר הרישום בלוח</h2>
+      <p class="section-intro">כל שורה היא חודש, ותחילת החודש מימין. בכל משבצת נדפסו התאריך העברי, התאריך הלועזי ויום השבוע.</p>
+      <figure class="specimen" data-export="veset-alignment">
+        <svg viewBox="100 15 460 280" xmlns="http://www.w3.org/2000/svg" role="img"
              aria-label="שתי שורות של הלוח, והמשבצת שמתחת לראיה מסומנת">
           <style>
             /* sizes run large because the whole svg scales down on a phone */
             .cw{fill:#fff;stroke:#B9AF9B;stroke-width:1.1}
             .cn{fill:#EAE4D6}
             .dv{stroke:#CFC6B2;stroke-width:.9}
-            .gm{font:600 14px 'FR',serif;fill:#8A8272}
-            .mk{font:700 21px 'FR',serif;fill:#0F1319}
-            .lb{font:700 16px 'FR',serif;fill:#0F1319}
-            .an{font:600 14.5px 'FR',serif;fill:#8A6A2E}
+            .gm{font:600 14px Frank,serif;fill:#8A8272}
+            .mk{font:700 21px Frank,serif;fill:#0F1319}
+            .lb{font:700 16px Frank,serif;fill:#0F1319}
+            .an{font:600 14.5px Frank,serif;fill:#8A6A2E}
           </style>
 
           <text class="lb" x="548" y="60" text-anchor="end">אלול</text>
@@ -228,339 +182,81 @@
           <line x1="353" y1="236" x2="353" y2="250" stroke="#B08D4F" stroke-width="1"/>
           <text class="an" x="353" y="266" text-anchor="middle">וסת החודש</text>
           <text class="an" x="353" y="285" text-anchor="middle"
-                fill="#7B3030">— וגם יום הל׳ / הל״א —</text>
+                fill="#7B3030">יום הל׳ למנין</text>
         </svg>
-        <figcaption>ראיה ביום ח׳ באלול. המשבצת שמתחתיה בדיוק היא ח׳ בתשרי.</figcaption>
+        <figcaption>ח׳ באלול וח׳ בתשרי, זה תחת זה באותו טור.</figcaption>
       </figure>
     </div>
-  </div>
-</section>
-
-<!-- ═══════════ what it holds ═══════════ -->
-<section class="bone">
-  <div class="w">
-    <div class="num rv"><i>ב</i><hr></div>
-    <div class="rv">
-      <p class="lbl">What it holds</p>
-      <h2>מה שיש בו</h2>
-    </div>
-
-    <div class="rows" style="margin-top:38px">
-      <div class="row rv"><div class="ix">01</div>
-        <h3>שנה שלמה, גליון אחד</h3>
-        <p>כל חדשי השנה זה תחת זה, בלי לדפדף ובלי לחפש.</p></div>
-      <div class="row rv"><div class="ix">02</div>
-        <h3>עונת לילה ועונת יום</h3>
-        <p>כל משבצת חלוקה לשתים, שתכתוב בעונה שבה אירע הדבר.</p></div>
-      <div class="row rv"><div class="ix">03</div>
-        <h3>הוסתות מאליהם</h3>
-        <p>המשבצת שמתחת לראיה היא וסת החודש, וגם יום הל׳ או הל״א.</p></div>
-      <div class="row rv"><div class="ix">04</div>
-        <h3>שורת דוגמה מלאה</h3>
-        <p>ואינה שורה מיותרת — היא חודש אלול ממש, לרישום כרגיל.</p></div>
-      <div class="row rv"><div class="ix">05</div>
-        <h3>שנה מעוברת מאליה</h3>
-        <p>י״ג חדשים כשצריך, בלי לבקש ובלי לבדוק.</p></div>
-      <div class="row rv"><div class="ix">06</div>
-        <h3>פרשה וימים טובים</h3>
-        <p>הפרשה ביום א׳ ובשבת, וימים טובים בצבעם — לדעת היכן אתה עומד.</p></div>
+    <div class="instructions">
+        <div><h3>עונת לילה ועונת יום</h3><p>החלק העליון הכהה הוא עונת לילה, שתחילתה בערב שלפני התאריך הלועזי הנדפס. החלק התחתון הוא עונת יום. רושמים בחלק המתאים לעונה שבה אירע הדבר.</p></div>
+        <div><h3>אותו תאריך, באותו טור</h3><p>כאשר אותו תאריך קיים גם בחודש הבא, מקומו במשבצת שמתחתיו. כשמונים את יום הראיה כיום א׳, משבצת זו היא יום הל׳ למנין לאחר חודש חסר, או יום הל״א לאחר חודש מלא.</p></div>
+        <div><h3>שורת הדוגמה</h3><p>השורה הראשונה היא חודש אלול של השנה שעברה. כל סימן בשורה זו הוא דוגמה בפני עצמה. ביאור הסימנים נדפס בעמוד השני.</p></div>
     </div>
   </div>
 </section>
-
-<!-- ═══════════ the two pages ═══════════ -->
-<section class="spec bone" id="pages">
-  <div class="w">
-    <div class="num rv"><i>ג</i><hr></div>
-    <div class="rv">
-      <p class="lbl">Two pages</p>
-      <h2>שני עמודים</h2>
-      <p class="lede" style="max-width:640px; margin-bottom:38px">
-        עמוד הלוח לרישום ביד, ועמוד הוראות שמבאר כל סימן — בלשון הקודש ובאנגלית.
-      </p>
-    </div>
-
-    <div class="pair">
-      <a class="rv" href="{{PDF_HREF}}">
-        <picture>
-          <source type="image/webp"
-                  srcset="{{PREVIEWS}}/page1-760.webp 760w, {{PREVIEWS}}/page1-1200.webp 1200w"
-                  sizes="(max-width:800px) 100vw, 540px">
-          <img src="{{PREVIEWS}}/page1.jpg" width="2021" height="1429"
-               loading="lazy" decoding="async"
-               alt="עמוד ראשון של לוח טהרה — הלוח לרישום ביד">
-        </picture>
-        <div class="cap">עמוד א׳ — הלוח<em>זה העמוד שמסמנים בו ביד</em></div>
-      </a>
-      <a class="rv" href="{{PDF_HREF}}">
-        <picture>
-          <source type="image/webp"
-                  srcset="{{PREVIEWS}}/page2-760.webp 760w, {{PREVIEWS}}/page2-1200.webp 1200w"
-                  sizes="(max-width:800px) 100vw, 540px">
-          <img src="{{PREVIEWS}}/page2.jpg" width="2021" height="1429"
-               loading="lazy" decoding="async"
-               alt="עמוד שני של לוח טהרה — ההוראות בלשון הקודש ובאנגלית">
-        </picture>
-        <div class="cap">עמוד ב׳ — ההוראות<em>בלשון הקודש מימין, באנגלית משמאל</em></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ how ═══════════ -->
-<section class="dark">
-  <div class="w">
-    <div class="num rv"><i>ד</i><hr></div>
-    <div class="rv">
-      <p class="lbl">How it works</p>
-      <h2>שלושה דברים בלבד</h2>
-    </div>
-
-    <div class="rows" style="margin-top:38px">
-      <div class="row rv"><div class="ix">01</div>
-        <h3>הדפס</h3>
-        <p><bdi>A4</bdi> לרוחב, בגודל מלא. תלה אותו, או שים אותו בסידור.</p></div>
-      <div class="row rv"><div class="ix">02</div>
-        <h3>סמן</h3>
-        <p>אות ר׳ בשעת הראיה — בחלק הלילה או בחלק היום, כפי שעת הראיה.</p></div>
-      <div class="row rv"><div class="ix">03</div>
-        <h3>הסתכל למטה</h3>
-        <p>המשבצת שמתחת היא וסת החודש, והיא גם יום הל׳ או הל״א.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ markings ═══════════ -->
-<section class="bone" id="marks">
-  <div class="w">
-    <div class="num rv"><i>ה</i><hr></div>
-    <div class="rv">
-      <p class="lbl">The markings</p>
-      <h2>הסימונים</h2>
-    </div>
-
-    <div class="marks rv">
+<section class="marks band" id="marks" aria-labelledby="marks-title">
+  <div class="wrap">
+    <h2 id="marks-title">פירוש הסימנים</h2>
+    <p class="section-intro">בעמוד ההוראות מופיעים הסימנים בלשון הקודש ולצדם האותיות המקבילות באנגלית.</p>
+    <div class="mark-groups">
       <div>
-        <div class="grp">Recording</div>
-        <div class="mk"><div class="sy">ר׳</div><div>
-          <b>ראיה</b><span>כשרואה ראיה — בחלק הלילה או היום, כפי שעת הראיה.</span></div></div>
-        <div class="mk"><div class="sy">ה׳</div><div>
-          <b>הפסק טהרה</b><span>ביום שעשתה הפסק טהרה. (בשבעה נקיים אין צורך.)</span></div></div>
-        <div class="mk"><div class="sy">ט׳</div><div>
-          <b>טבילה</b><span>בליל הטבילה — בחלק הלילה.</span></div></div>
+        <h3>רישום בשעת מעשה</h3>
+        <dl>
+          <div><dt><bdi lang="he">ר׳</bdi> · <bdi lang="en">R</bdi></dt><dd>ראיה</dd></div>
+          <div><dt><bdi lang="he">ה׳</bdi> · <bdi lang="en">H</bdi></dt><dd>הפסק טהרה</dd></div>
+          <div><dt><bdi lang="he">ט׳</bdi> · <bdi lang="en">T</bdi></dt><dd>טבילה</dd></div>
+        </dl>
       </div>
       <div>
-        <div class="grp">Vesos — marked ahead</div>
-        <div class="mk"><div class="sy">ב׳</div><div>
-          <b>יום הל׳ ויום הל״א</b><span>מיום הראיה — שניהם ימי חשש, לסמן שניהם.</span></div></div>
-        <div class="mk"><div class="sy">ח׳</div><div>
-          <b>וסת החודש</b><span>אותו יום בחודש שראתה בחודש הקודם.</span></div></div>
-        <div class="mk"><div class="sy">פ׳</div><div>
-          <b>וסת ההפלגה</b><span>מספר ימי ההפלגה, עם המספר (כגון פ 28).</span></div></div>
-      </div>
-    </div>
-
-    <p class="rv" style="margin-top:30px; font-size:16.5px; color:var(--on-bone-dim)">
-      החשבון מתחיל מיום הראיה עצמו, והוא יום א׳ למנין.
-      הכל מבואר בעמוד השני של הלוח.
-    </p>
-  </div>
-</section>
-
-<!-- ═══════════ scope ═══════════ -->
-<section class="dark">
-  <div class="w">
-    <div class="num rv"><i>ו</i><hr></div>
-    <div class="rv">
-      <p class="lbl">And what it leaves to a Rav</p>
-      <h2>ומה שאינו בו</h2>
-    </div>
-
-    <div class="scope rv" style="margin-top:34px">
-      <div>
-        <h3 style="color:var(--gold-lt)">בלוח</h3>
-        <ul>
-          <li>מקום לרישום ראיה, הפסק טהרה וטבילה</li>
-          <li>סימון ימי הוסת: יום הל׳ ויום הל״א, וסת החודש, וסת ההפלגה</li>
-          <li>תאריך עברי ולועזי, יום השבוע, פרשת השבוע וימים טובים</li>
-          <li>מקום למלא בכתב יד את הרישום מן השנה שעברה</li>
-        </ul>
-      </div>
-      <div>
-        <h3 style="color:var(--gold-lt)">אצל מורה הוראה</h3>
-        <ul>
-          <li>גדרי הפרישה — כל היום או עונה אחת</li>
-          <li>דיני וסת קבוע</li>
-          <li>וסת הדילוג</li>
-          <li>מנין ימי המינימום</li>
-        </ul>
-        <p style="margin-top:18px; font-size:16px; color:var(--on-dark-dim)">
-          דברים אלו לא נדפסו בלוח בכוונה, לפי שאין ראוי לפסוק בהם בדפוס.
-        </p>
+        <h3>סימון ימי הוסת מראש</h3>
+        <dl>
+          <div><dt><bdi lang="he">ב׳</bdi> · <bdi lang="en">B</bdi></dt><dd>יום הל׳ ויום הל״א, כשיום הראיה הוא יום א׳ למנין</dd></div>
+          <div><dt><bdi lang="he">ח׳</bdi> · <bdi lang="en">C</bdi></dt><dd>וסת החודש, באותו תאריך בחודש</dd></div>
+          <div><dt><bdi lang="he">פ׳</bdi> · <bdi lang="en">P</bdi></dt><dd>וסת ההפלגה, בצירוף מספר ימי ההפלגה</dd></div>
+        </dl>
       </div>
     </div>
   </div>
 </section>
-
-<!-- ═══════════ faq ═══════════ -->
-<section class="bone" id="faq">
-  <div class="w-nar">
-    <div class="num rv"><i>ז</i><hr></div>
-    <div class="rv">
-      <p class="lbl">Questions</p>
-      <h2>שאלות</h2>
+<section class="band" id="print" aria-labelledby="print-title">
+  <div class="wrap columns">
+    <div>
+      <h2 id="print-title">הוראות הדפסה</h2>
+      <p class="section-intro">פותחים את הקובץ ובוחרים נייר <bdi>A4</bdi> לרוחב, צד אחד בלבד, בגודל מלא (<bdi>100%</bdi>).</p>
+      <a class="back" href="#get">לבחירת שנה ולהורדת הלוח</a>
     </div>
-
-    <div class="rv" style="margin-top:26px">
-      <details open>
-        <summary>איזו שנה אני צריכה?</summary>
-        <p>השנה הנוכחית. והלוח מתחיל מחודש אלול של השנה הקודמת, כדי שאפשר להתחיל
-           בו עוד קודם ראש השנה — ואותה שורת אלול היא גם שורת הדוגמה.</p>
-      </details>
-      <details>
-        <summary>ומה עם שנה מעוברת?</summary>
-        <p>מאליה. הלוח בודק את השנה ומדפיס י״ג חדשים כשצריך, עם אדר א׳ ואדר ב׳.
-           אין מה לבחור ואין מה לבדוק.</p>
-      </details>
-      <details>
-        <summary>אפשר להתחיל באמצע השנה?</summary>
-        <p>בודאי. יש בעמוד השני מקום למלא בכתב יד את הרישום מן השנה שעברה —
-           הראיה האחרונה, ההפלגה האחרונה, ווסת קבוע אם יש — וממשיכים משם.</p>
-      </details>
-      <details>
-        <summary>צריך לדעת תאריכים עבריים?</summary>
-        <p>לא. בכל משבצת נדפסים שני התאריכים, העברי והלועזי, וגם יום השבוע.</p>
-      </details>
-      <details>
-        <summary>מה ההבדל בין הלוח לכרזה?</summary>
-        <p>אותו לוח ממש. הכרזה מוגדלת על ארבעה גליונות <bdi>A4</bdi>, להדביקם יחד
-           לגודל <bdi>A2</bdi> ולתלות על הקיר.</p>
-      </details>
-      <details>
-        <summary>זה עולה משהו?</summary>
-        <p>לא. חנם לגמרי, בלי הרשמה ובלי שום פרט אישי. מופץ לזכות הרבים,
-           ומותר להדפיס ולהעתיק ולחלק לכל מי שירצה.</p>
-      </details>
+    <div class="instructions">
+        <div><h3>הלוח הרגיל</h3><p>מדפיסים את שני העמודים. על הגליון הראשון רושמים, ואת גליון ההוראות שומרים לצדו.</p></div>
+        <div><h3>לוח מוגדל לכתיבה</h3><p>מדפיסים ארבעה גליונות ומסדרים אותם בשתי שורות. מכוונים את המשבצות החוזרות בשולי הגליונות ומדביקים. ההוראות נדפסו בעמוד השני של הלוח הרגיל.</p></div>
     </div>
   </div>
 </section>
-
-<!-- ═══════════ haskamos ═══════════ -->
-<section class="dark">
-  <div class="w-nar">
-    <div class="rv" style="text-align:center">
-      <p class="lbl" style="text-align:center">Haskamos</p>
-      <h2 style="margin-bottom:30px">הסכמות</h2>
-    </div>
-    <div class="rv">{{HASKAMOS}}</div>
-  </div>
-</section>
-
-<!-- ═══════════ download ═══════════ -->
-<section class="dark" id="get" style="padding-top:clamp(56px,7vw,86px)">
-  <div class="w">
-    <div class="rv" style="text-align:center; margin-bottom:44px">
-      <p class="lbl" style="text-align:center">Download</p>
-      <h2>קח אותו</h2>
-      <p class="lede" style="max-width:520px; margin-inline:auto">
-        חנם, בלי הרשמה. מותר להדפיס, להעתיק ולחלק.
-      </p>
-    </div>
-
-    <div class="getgrid rv">
-      <div class="picker">
-        <label for="y">בחר שנה</label>
-        <select id="y" onchange="upd()">{{OPTIONS}}</select>
-        <div class="stack">
-          <a class="btn full"       id="pdf"    href="{{PDF_HREF}}">הורד את הלוח</a>
-          <a class="btn ghost full" id="poster" href="{{POSTER_HREF}}">כרזה גדולה &nbsp;<bdi>4×A4</bdi></a>
-        </div>
-        <p class="fine">A4 · 2 pages · PDF</p>
-      </div>
-
-      <div class="howto">
-        <h3 style="color:var(--gold-lt)">להדפסה</h3>
-        <p style="color:var(--on-dark)">
-          <bdi>A4</bdi> &nbsp;·&nbsp; לרוחב &nbsp;·&nbsp;
-          בגודל מלא <span class="k"><bdi>100%</bdi></span> — לא ״התאם לעמוד״
-          &nbsp;·&nbsp; צד אחד.
-        </p>
-        <p class="en" style="margin-bottom:22px">
-          A4 · Landscape · Actual size (100%, <i>not</i> fit-to-page) · single-sided.
-        </p>
-        <p style="font-size:16.5px; color:var(--on-dark-dim); margin:0">
-          בכרזה — כל גליון חוזר על כשני סנטימטרים מן הגליון שלידו בשולים.
-          יש להניחם זה על זה עד שהכתב מכוון, ואז להדביק.
-        </p>
-      </div>
-    </div>
-
-    <div class="share rv">
-      <div class="txt">
-        <b>מכירה מישהי שזה יעזור לה?</b>
-        <span>שתפי בלחיצה אחת — הכי קל דרך קבוצת וואטסאפ.</span>
-        <a class="btn whatsapp" href="{{WHATSAPP}}" target="_blank" rel="noopener">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.09-1.33A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18.13a8.1 8.1 0 01-4.15-1.14l-.3-.18-3.05.8.82-2.97-.2-.31A8.13 8.13 0 013.87 12 8.13 8.13 0 1112 20.13z"/>
-            <path d="M16.57 14.15c-.24-.12-1.44-.71-1.67-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.78.95-.14.16-.29.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.11-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.31-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.15.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/>
-          </svg>
-          שתף בוואטסאפ
-        </a>
-      </div>
-      <div class="qr">
-        <img src="{{QR}}" width="104" height="104" loading="lazy" alt="קוד QR לפתיחת הלוח">
-        <span>סרקי לפתיחה מהירה</span>
-      </div>
+<section class="band" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <div><h2 id="faq-title">שאלות מצויות</h2></div>
+    <div>
+      <details><summary>באיזו שנה לבחור?</summary><p>בוחרים את השנה שרוצים לרשום בה. הלוח מתחיל באלול של השנה שעברה כדי שאפשר יהיה להתחיל בו עוד קודם ראש השנה. בשנה מעוברת נדפסים אדר א׳ ואדר ב׳.</p></details>
+      <details><summary>איך מעבירים את הרישום מהלוח הקודם?</summary><p>בעמוד השני יש מקום לרשום את הראיה האחרונה, את ההפלגה האחרונה וכן וסת קבוע, אם יש.</p></details>
+      <details><summary>היכן רושמים את הסימונים?</summary><p>רושמים ביד על הלוח המודפס. אין צורך בחשבון או בהזנת פרטים באתר. מותר להדפיס את הלוח הריק, להעתיקו ולחלקו לזכות הרבים.</p></details>
+      <details><summary>באילו שאלות פונים לרב?</summary><p>בענין גדרי הפרישה, דיני וסת קבוע, וסת הדילוג, מנין הימים ובכל דבר שיש בו ספק, נכון לשאול אצל רב מורה הוראה.</p></details>
     </div>
   </div>
 </section>
-
-<footer>
-  <div class="w">
-    <div class="ded">מופץ לזכות הרבים &nbsp;·&nbsp; לעילוי נשמת הרה״צ ר׳ דוד בן הרה״ג ר׳ שמעון זצ״ל</div>
-    <div>בכל ספק או דבר שאינו ברור — נכון לשאול אצל רב מורה הוראה.</div>
-    <div style="margin-top:10px">
-      לשאלות: <a class="tel" href="tel:{{TEL_HREF}}">{{TEL}}</a>
+<section class="share" aria-labelledby="share-title">
+  <div class="wrap">
+    <div><h2 id="share-title">הפצת הלוח לזכות הרבים</h2><p>אפשר לשלוח קישור ללוח של שנה זו, או לסרוק את הקוד כדי להגיע לאתר.</p></div>
+    <div class="share-actions">
+      <a href="{{WHATSAPP}}" target="_blank" rel="noopener">שיתוף בוואטסאפ</a>
+      <img src="{{QR}}" width="104" height="104" loading="lazy" alt="קוד סריקה לאתר לוח טהרה">
     </div>
-    <div style="margin-top:18px">
-      <a href="{{ALT_URL}}" hreflang="en" lang="en" dir="ltr" class="tel">Read this page in English</a>
-    </div>
-    <div class="fine">Free to print, copy and distribute. For anything unclear or in doubt, ask a Rav.</div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div><p lang="he" dir="rtl">מופץ לזכות הרבים · לעילוי נשמת הרה״צ ר׳ דוד בן הרה״ג ר׳ שמעון זצ״ל</p>{{HASKAMOS}}</div>
+    <span>לשאלות · <a href="tel:{{TEL_HREF}}" dir="ltr">{{TEL}}</a></span>
   </div>
 </footer>
-
-<script>
-  // Templated: the live service serves PDFs from a route, the static export
-  // ships them as plain files next to this page.
-  var PDF_URL = '{{PDF_URL}}', POSTER_URL = '{{POSTER_URL}}';
-  function upd(){
-    var y = document.getElementById('y').value;
-    document.getElementById('pdf').href    = PDF_URL.replace('{y}', y);
-    document.getElementById('poster').href = POSTER_URL.replace('{y}', y);
-  }
-  upd();
-
-  // Solidify the nav once the hero has scrolled past its own height.
-  var nav = document.getElementById('nav');
-  function onScroll(){ nav.classList.toggle('stuck', window.scrollY > 40); }
-  addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-  // Reveal on scroll. Anything not observed stays visible, so the page still
-  // reads with JS off — .rv only hides once we know we can un-hide it.
-  var rv = [].slice.call(document.querySelectorAll('.rv'));
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e, i){
-        if (!e.isIntersecting) return;
-        var el = e.target;
-        setTimeout(function(){ el.classList.add('in'); }, Math.min(i, 5) * 70);
-        io.unobserve(el);
-      });
-    }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
-    rv.forEach(function(el){ io.observe(el); });
-  } else {
-    rv.forEach(function(el){ el.classList.add('in'); });
-  }
-</script>
 </body>
 </html>
