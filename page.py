@@ -357,6 +357,8 @@ def render(*, fonts, previews, pdf_url, poster_url, lang='he', cur=None, root=''
             .replace("{{OG_IMAGE}}", og_image)
             .replace("{{WHATSAPP}}", _whatsapp_url(lang, cur, share_url))
             .replace("{{QR}}", prefix + "qr.png")
+            .replace("{{ART}}", prefix + "static/pomegranate.webp")
+            .replace("{{STATIC}}", prefix + "static")
             .replace("{{PDF_HREF}}", pdf_href)
             .replace("{{POSTER_HREF}}", poster_href)
             .replace("{{PDF_URL}}", pdf_url)

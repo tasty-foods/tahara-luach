@@ -2,9 +2,9 @@
 
 Printable taharas hamishpacha tracking calendar. Two A4 landscape pages:
 
-1. **The grid** — one row per month, 30 columns (day 1 on the right). Each day is split
-   into two halves: the shaded upper half is the **night onah**, the white lower half is
-   the **day onah**. She writes her marks by hand in the half where it happened.
+1. **The grid** — one row per month, 30 columns (day 1 on the right). A diagonal
+   rises from left to right in each dated cell. Write in the shaded area above it
+   for the **night onah**, or below it for the **day onah**.
 2. **Instructions** — bilingual, Hebrew (right) and English (left).
 
 The calendar opens with **Elul of the previous year**, so she can start before Rosh
@@ -89,7 +89,8 @@ Pre-generates every year's PDFs and writes a self-contained copy of the site to
 ```
 dist/index.html                       the page, links pointing at local files
 dist/luach/Luach_Tahara_5787.pdf      + _poster.pdf, one pair per year
-dist/fonts/                           Frank Ruhl Libre
+dist/fonts/                           Frank Ruhl Libre and Alegreya web fonts
+dist/static/                          title-page artwork, video guide and captions
 dist/diagrams/*.svg                   the two diagrams as standalone images
 ```
 
@@ -217,12 +218,13 @@ repeated cells at each seam, line up the markings and tape the sheets together.
 | `page.py` | renders the page; shared by the service and the static export |
 | `preview.py` | renders the page images and the social card from a built PDF |
 | `qr.py` | the QR code pointing at the site, for print |
-| `templates/` | the public pages — `index.html` (Hebrew), `en.html`, shared `_style.html`, and the unlinked Yiddish draft |
+| `templates/` | Hebrew and English pages share `_print_site.html`. The unlinked Yiddish draft uses `_style.html`. |
+| `scripts/build_demo.py` | regenerates the short walkthrough video and its poster with Pillow and FFmpeg |
 | `export_static.py` | builds `dist/` — the site as plain files, no server |
 | `Dockerfile` | container for deploying the live service |
 | `verify.py` | checks the column-alignment invariant the luach is built on |
 | `hebyear.py` | Hebrew year in gimatria, shared by `build.py` and `app.py` |
-| `fonts/` | vendored Frank Ruhl Libre (Hebrew, OFL) + DejaVu (Latin/mono); the `.woff2` files are the web copies of the two Frank Ruhl TTFs |
+| `fonts/` | Frank Ruhl Libre for Hebrew, Alegreya for the English website, and DejaVu for Latin text in the PDFs. Font licenses are included. |
 | `CLAUDE.md` | design + halachic decisions, code gotchas — read this before changing anything |
 
 ## Notes

@@ -39,9 +39,9 @@ DETAIL_BOX = (0.6195, 0.055, 0.983, 0.1245)
 WIDTHS = {'page1': (760, 1200, 1800), 'page2': (760, 1200), 'detail': (900, 1600)}
 
 OG_SIZE = (1200, 630)
-INK = (65, 33, 50)
-BONE = (250, 248, 242)
-GOLD = (230, 201, 142)
+INK = (37, 59, 51)
+PAPER = (242, 239, 228)
+BRASS = (136, 112, 59)
 
 
 def _save_set(img, out_dir, name):
@@ -62,12 +62,12 @@ def _save_set(img, out_dir, name):
 
 
 def _og_card(page1, out_dir, hebyear):
-    """Compose the 1200x630 social card: ink ground, gold rule, the sheet, title.
+    """Compose the year-specific social card with its printed title and grid.
 
     Link previews are worth real traffic, and traffic is how a brand-new page
     gets discovered and linked to in the first place.
     """
-    card = Image.new('RGB', OG_SIZE, INK)
+    card = Image.new('RGB', OG_SIZE, PAPER)
     d = ImageDraw.Draw(card)
 
     # the luach itself, bled off the bottom so it reads as a real object
@@ -94,11 +94,15 @@ def _og_card(page1, out_dir, hebyear):
         w = d.textlength(t, font=font)
         d.text(((OG_SIZE[0] - w) / 2, y), t, font=font, fill=fill)
 
-    centred(f'שנת {hebyear}', f_yr, 46, GOLD)
-    centred('לוח טהרה', f_title, 84, BONE)
-    centred('שנה שלמה על גליון אחד', f_sub, 216, (214, 187, 132))
+    centred(f'שנת {hebyear}', f_yr, 46, INK)
+    centred('לוח טהרה', f_title, 84, INK)
+    centred('שנה שלמה על גליון אחד', f_sub, 216, INK)
 
-    d.rectangle([0, 0, OG_SIZE[0] - 1, OG_SIZE[1] - 1], outline=GOLD, width=3)
+    with Image.open(os.path.join(HERE, 'static', 'pomegranate.webp')) as art:
+        art = art.convert('RGBA')
+        art.thumbnail((190, 150), Image.LANCZOS)
+        card.paste(art, (105, 88), art)
+    d.rectangle([8, 8, OG_SIZE[0] - 9, OG_SIZE[1] - 9], outline=BRASS, width=2)
 
     p = os.path.join(out_dir, 'og.jpg')
     card.save(p, 'JPEG', quality=90, optimize=True, progressive=True)

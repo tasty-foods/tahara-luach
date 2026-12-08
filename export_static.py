@@ -209,10 +209,12 @@ def main():
     # WOFF2 is what browsers actually fetch; the TTFs are the @font-face fallback.
     web_fonts = [f'FrankRuhlLibre-{w}.{ext}' for w in ('Regular', 'Bold')
                  for ext in ('woff2', 'ttf')]
+    web_fonts.extend(['Alegreya-Latin.woff2', 'OFL-Alegreya.txt', 'OFL.txt'])
     for name in web_fonts:
         shutil.copyfile(os.path.join(HERE, 'fonts', name),
                         os.path.join(DIST, 'fonts', name))
 
+    shutil.copytree(os.path.join(HERE, 'static'), os.path.join(DIST, 'static'))
     diagrams = export_diagrams(html, os.path.join(DIST, 'diagrams'))
 
     # GitHub Pages runs Jekyll over an uploaded site unless told not to, which

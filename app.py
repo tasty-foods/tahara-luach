@@ -28,7 +28,7 @@ import qr
 from hebyear import heb_year
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(os.environ.get('CACHE_DIR', os.path.join(HERE, 'cache')), 'print-v2')
+CACHE = os.path.join(os.environ.get('CACHE_DIR', os.path.join(HERE, 'cache')), 'diagonal-print-v3')
 os.makedirs(CACHE, exist_ok=True)
 
 # Generous but bounded: pyluach is reliable well past either end, and this stops
@@ -43,6 +43,7 @@ _lock = threading.RLock()
 
 app = FastAPI(title="Tahara Luach")
 app.mount("/fonts", StaticFiles(directory=os.path.join(HERE, "fonts")), name="fonts")
+app.mount("/static", StaticFiles(directory=os.path.join(HERE, "static")), name="static")
 
 
 def _check_year(year):

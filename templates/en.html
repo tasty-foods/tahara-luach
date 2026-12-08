@@ -28,12 +28,10 @@
 <meta name="twitter:description" content="A full Hebrew year on one sheet for recording by hand, with a bilingual guide and large-print poster.">
 <meta name="twitter:image" content="{{OG_IMAGE}}">
 
-<link rel="preload" as="image" href="{{PREVIEWS}}/page1-1200.webp"
-      imagesrcset="{{PREVIEWS}}/page1-760.webp 760w, {{PREVIEWS}}/page1-1200.webp 1200w, {{PREVIEWS}}/page1-1800.webp 1800w"
-      imagesizes="(max-width:736px) 92vw, (max-width:1270px) 48vw, 620px" fetchpriority="high">
-<link rel="preload" as="font" type="font/woff2" href="{{FONTS}}/FrankRuhlLibre-Bold.woff2" crossorigin>
+<link rel="preload" as="image" href="{{ART}}" type="image/webp">
+<link rel="preload" as="font" type="font/woff2" href="{{FONTS}}/Alegreya-Latin.woff2" crossorigin>
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230F1319'/%3E%3Crect x='6' y='7' width='20' height='9' rx='1.5' fill='%23B08D4F'/%3E%3Crect x='6' y='16' width='20' height='9' rx='1.5' fill='%23F5F1E8'/%3E%3C/svg%3E">
+<link rel="icon" href="{{STATIC}}/favicon.svg" type="image/svg+xml">
 
 {{JSONLD}}
 {{STYLE}}
@@ -44,12 +42,7 @@
   <div class="wrap">
     <a class="brand" href="#top"><span class="book" aria-hidden="true"></span>Tahara Luach</a>
     <nav aria-label="Main navigation">
-      <div class="nav-sections">
-        <a href="#idea">The grid</a>
-        <a href="#marks">Markings</a>
-        <a href="#print">Printing</a>
-        <a href="#faq">Questions</a>
-      </div>
+      <div class="nav-sections"><a href="#idea">Video guide</a></div>
       <a class="lang" href="{{ALT_URL}}" hreflang="he" lang="he" dir="rtl">עברית</a>
     </nav>
   </div>
@@ -57,9 +50,9 @@
 <main>
 <section class="hero" id="get" aria-labelledby="title">
   <div class="wrap hero-layout">
-    <div>
-      <h1 id="title">Tahara Calendar</h1>
-      <p class="intro">A full Hebrew year on one sheet for recording by hand. Free to print, with a Hebrew and English guide.</p>
+    <div class="hero-copy">
+      <h1 id="title">Tahara Luach</h1>
+      <p class="intro">A full Hebrew year of taharas hamishpacha on one sheet. Print it free and mark it by hand.</p>
       <details class="year-picker">
         <summary aria-label="Choose a Hebrew year · {{YEAR}} · {{CIVIL_SPAN}}">
           <strong>Hebrew year <bdi>{{YEAR}}</bdi></strong>
@@ -69,152 +62,183 @@
       </details>
       <div class="actions">
         <a class="action primary" id="pdf" href="{{PDF_HREF}}" download><strong>Download calendar</strong><small>PDF · 2 A4 pages</small></a>
-        <a class="action secondary" id="poster" href="{{POSTER_HREF}}" download><strong>Download poster</strong><small>PDF · 4 A4 sheets</small></a>
+        <a class="action secondary" id="poster" href="{{POSTER_HREF}}" download><strong>Download poster</strong><small>4 A4 sheets</small></a>
       </div>
-      <a class="print-jump" href="#print">Print settings</a>
     </div>
-    <fieldset class="viewer" id="pages">
-      <legend class="sr">Print preview</legend>
-      <input class="sr" id="grid-view" type="radio" name="preview" checked>
-      <input class="sr" id="guide-view" type="radio" name="preview">
-      <div class="viewer-bar">
-        <span class="viewer-name" aria-hidden="true">Print preview</span>
-        <div class="view-controls">
-          <label for="grid-view">Calendar</label>
-          <label for="guide-view">Instructions</label>
-        </div>
+    <div class="leaf-stage" aria-hidden="true">
+      <div class="title-leaf" lang="he" dir="rtl">
+        <span class="leaf-title">לוח טהרה</span>
+        <img class="leaf-art" src="{{ART}}" alt="" width="600" height="452" decoding="async" fetchpriority="high">
+        <span class="leaf-year">שנת <bdi>{{HEBYEAR}}</bdi></span>
       </div>
-      <figure class="proof grid-proof">
-        <a href="{{PREVIEWS}}/page1.jpg" aria-label="Open full-size image · Calendar">
-          <picture>
-            <source type="image/webp" srcset="{{PREVIEWS}}/page1-760.webp 760w, {{PREVIEWS}}/page1-1200.webp 1200w, {{PREVIEWS}}/page1-1800.webp 1800w" sizes="(max-width:736px) 92vw, (max-width:1270px) 48vw, 620px">
-            <img src="{{PREVIEWS}}/page1.jpg" width="2021" height="1429" fetchpriority="high" decoding="async" alt="Calendar grid for {{YEAR}}, one row for each Hebrew month">
-          </picture>
-        </a>
-        <figcaption><a class="zoom-link" href="{{PREVIEWS}}/page1.jpg">Open full-size image</a></figcaption>
-      </figure>
-      <figure class="proof guide-proof">
-        <a href="{{PREVIEWS}}/page2.jpg" aria-label="Open full-size image · Instructions">
-          <picture>
-            <source type="image/webp" srcset="{{PREVIEWS}}/page2-760.webp 760w, {{PREVIEWS}}/page2-1200.webp 1200w" sizes="(max-width:736px) 92vw, (max-width:1270px) 48vw, 620px">
-            <img src="{{PREVIEWS}}/page2.jpg" width="2021" height="1429" loading="lazy" decoding="async" alt="Hebrew and English instructions and carry-over fields for {{YEAR}}">
-          </picture>
-        </a>
-        <figcaption><a class="zoom-link" href="{{PREVIEWS}}/page2.jpg">Open full-size image</a></figcaption>
-      </figure>
-    </fieldset>
+    </div>
   </div>
 </section>
+<div class="preview-band">
+  <div class="wrap">
+    <details class="preview-disclosure">
+      <summary>Preview calendar and instructions</summary>
+      <fieldset class="viewer" id="pages" tabindex="-1">
+        <legend class="sr">Print preview</legend>
+        <input class="sr" id="grid-view" type="radio" name="preview" checked>
+        <input class="sr" id="guide-view" type="radio" name="preview">
+        <div class="viewer-bar">
+          <span class="viewer-name" aria-hidden="true">Hebrew year <bdi>{{YEAR}}</bdi></span>
+          <div class="view-controls">
+            <label for="grid-view">Calendar</label>
+            <label for="guide-view">Instructions</label>
+          </div>
+        </div>
+        <figure class="proof grid-proof">
+          <a href="{{PREVIEWS}}/page1.jpg" aria-label="Open full-size image · Calendar">
+            <picture>
+              <source type="image/webp" srcset="{{PREVIEWS}}/page1-760.webp 760w, {{PREVIEWS}}/page1-1200.webp 1200w, {{PREVIEWS}}/page1-1800.webp 1800w" sizes="(max-width: 840px) 92vw, 780px">
+              <img src="{{PREVIEWS}}/page1.jpg" width="2021" height="1429" loading="lazy" decoding="async" alt="Calendar grid for {{YEAR}}, one row for each Hebrew month">
+            </picture>
+          </a>
+          <figcaption><a class="zoom-link" href="{{PREVIEWS}}/page1.jpg">Open full-size image</a></figcaption>
+        </figure>
+        <figure class="proof guide-proof">
+          <a href="{{PREVIEWS}}/page2.jpg" aria-label="Open full-size image · Instructions">
+            <picture>
+              <source type="image/webp" srcset="{{PREVIEWS}}/page2-760.webp 760w, {{PREVIEWS}}/page2-1200.webp 1200w" sizes="(max-width: 840px) 92vw, 780px">
+              <img src="{{PREVIEWS}}/page2.jpg" width="2021" height="1429" loading="lazy" decoding="async" alt="Hebrew and English instructions and carry-over fields for {{YEAR}}">
+            </picture>
+          </a>
+          <figcaption><a class="zoom-link" href="{{PREVIEWS}}/page2.jpg">Open full-size image</a></figcaption>
+        </figure>
+      </fieldset>
+    </details>
+  </div>
+</div>
 <section class="band" id="idea" aria-labelledby="guide-title">
   <div class="wrap columns">
     <div>
       <h2 id="guide-title">How to read the grid</h2>
       <p class="section-intro">Start at the right of the month’s row. Each column is a Hebrew date. Look for the civil date and weekday in the same box.</p>
-      <figure class="specimen">
-        <svg viewBox="100 15 460 280" xmlns="http://www.w3.org/2000/svg" role="img"
-             aria-label="A re’iyah at 8 Elul and the matching date directly below in Tishrei">
-          <style>
-            /* sizes run large because the whole svg scales down on a phone */
-            .cw{fill:#fff;stroke:#B9AF9B;stroke-width:1.1}
-            .cn{fill:#EAE4D6}
-            .dv{stroke:#CFC6B2;stroke-width:.9}
-            .gm{font:600 14px Frank,serif;fill:#8A8272}
-            .mk{font:700 21px Frank,serif;fill:#0F1319}
-            .lb{font:700 16px Frank,serif;fill:#0F1319}
-            .an{font:600 14.5px Frank,serif;fill:#8A6A2E}
-          </style>
-
-          <text class="lb" x="548" y="60" text-anchor="end">Elul</text>
-          <g>
-            <rect class="cw" x="404" y="26" width="86" height="62" rx="2"/>
-            <rect class="cn" x="404.6" y="26.6" width="84.8" height="30" rx="2"/>
-            <line class="dv" x1="404" y1="57" x2="490" y2="57"/>
-            <text class="gm" x="410" y="82">ז</text>
-
-            <rect class="cw" x="310" y="26" width="86" height="62" rx="2"/>
-            <rect class="cn" x="310.6" y="26.6" width="84.8" height="30" rx="2"/>
-            <line class="dv" x1="310" y1="57" x2="396" y2="57"/>
-            <text class="gm" x="316" y="82">ח</text>
-            <text class="mk" x="353" y="79" text-anchor="middle">ר</text>
-
-            <rect class="cw" x="216" y="26" width="86" height="62" rx="2"/>
-            <rect class="cn" x="216.6" y="26.6" width="84.8" height="30" rx="2"/>
-            <line class="dv" x1="216" y1="57" x2="302" y2="57"/>
-            <text class="gm" x="222" y="82">ט</text>
-
-            <rect class="cw" x="122" y="26" width="86" height="62" rx="2"/>
-            <rect class="cn" x="122.6" y="26.6" width="84.8" height="30" rx="2"/>
-            <line class="dv" x1="122" y1="57" x2="208" y2="57"/>
-            <text class="gm" x="128" y="82">י</text>
-          </g>
-
-          <line x1="353" y1="96" x2="353" y2="150" stroke="#B08D4F" stroke-width="1.6"
-                stroke-dasharray="4 3"/>
-          <path d="M353 158 l-5.5 -9 h11 z" fill="#B08D4F"/>
-          <text class="an" x="364" y="130">Same date</text>
-
-          <text class="lb" x="548" y="200" text-anchor="end">Tishrei</text>
-          <g>
-            <rect class="cw" x="404" y="166" width="86" height="62" rx="2"/>
-            <rect class="cn" x="404.6" y="166.6" width="84.8" height="30" rx="2"/>
-            <line class="dv" x1="404" y1="197" x2="490" y2="197"/>
-            <text class="gm" x="410" y="222">ז</text>
-
-            <rect x="310" y="166" width="86" height="62" rx="2"
-                  fill="#FBF3DC" stroke="#B08D4F" stroke-width="2"/>
-            <rect x="311" y="167" width="84" height="30" rx="2" fill="#F2E4BC"/>
-            <line class="dv" x1="310" y1="197" x2="396" y2="197"/>
-            <text class="gm" x="316" y="222" fill="#6B5A34">ח</text>
-            <text class="mk" x="353" y="219" text-anchor="middle" fill="#8A6A2E">ח</text>
-
-            <rect class="cw" x="216" y="166" width="86" height="62" rx="2"/>
-            <rect class="cn" x="216.6" y="166.6" width="84.8" height="30" rx="2"/>
-            <line class="dv" x1="216" y1="197" x2="302" y2="197"/>
-            <text class="gm" x="222" y="222">ט</text>
-
-            <rect class="cw" x="122" y="166" width="86" height="62" rx="2"/>
-            <rect class="cn" x="122.6" y="166.6" width="84.8" height="30" rx="2"/>
-            <line class="dv" x1="122" y1="197" x2="208" y2="197"/>
-            <text class="gm" x="128" y="222">י</text>
-          </g>
-
-          <line x1="353" y1="236" x2="353" y2="250" stroke="#B08D4F" stroke-width="1"/>
-          <text class="an" x="353" y="266" text-anchor="middle">Veset hachodesh</text>
-          <text class="an" x="353" y="285" text-anchor="middle"
-                fill="#7B3030">Day 30 of this count</text>
-        </svg>
-        <figcaption>8 Elul and 8 Tishrei line up in the same column.</figcaption>
+      <figure class="luach-demo">
+        <video class="demo-player" width="960" height="576" controls playsinline preload="none"
+               poster="{{STATIC}}/luach-demo.webp" aria-label="From the night half of 8 Elul to 8 Tishrei">
+          <source src="{{STATIC}}/luach-demo.mp4" type="video/mp4">
+          <track kind="captions" srclang="he" label="עברית" src="{{STATIC}}/luach-demo-he.vtt">
+          <track kind="captions" srclang="en" label="English" src="{{STATIC}}/luach-demo-en.vtt" default>
+          <a href="{{STATIC}}/luach-demo.mp4">Open the video</a>
+        </video>
+        <figcaption class="demo-caption">Mark a date and follow its column · 20 seconds</figcaption>
       </figure>
+      <details class="demo-transcript">
+        <summary>Read the example</summary>
+        <p>In this example, a re’iyah occurs on the night of 8 Elul 5786. Write ר׳ in the shaded half above the line. Follow that column straight down to 8 Tishrei 5787 and mark ח׳ in the night half. Elul has 29 days. Counting 8 Elul as day 1, 8 Tishrei is also day 30.</p>
+        <figure class="specimen">
+          <svg viewBox="100 15 460 280" xmlns="http://www.w3.org/2000/svg" role="img"
+               aria-label="A re’iyah at 8 Elul and the matching date directly below in Tishrei">
+            <style>
+              /* sizes run large because the whole svg scales down on a phone */
+              .cw{fill:#fff;stroke:#B9AF9B;stroke-width:1.1}
+              .cn{fill:#EAE4D6}
+              .dv{stroke:#CFC6B2;stroke-width:.9}
+              .gm{font:600 14px Frank,serif;fill:#655f4b}
+              .mk{font:700 21px Frank,serif;fill:#0F1319}
+              .lb{font:700 16px Frank,serif;fill:#0F1319}
+              .an{font:600 14.5px Frank,serif;fill:#8A6A2E}
+            </style>
+
+            <text class="lb" x="548" y="60" text-anchor="end">Elul</text>
+            <g>
+              <rect class="cw" x="404" y="26" width="86" height="62" rx="2"/>
+              <path class="cn" d="M404.6 26.6 H489.4 V45.84 L404.6 68.16 Z"/>
+              <line class="dv" x1="404" y1="68.16" x2="490" y2="45.84"/>
+              <text class="gm" x="410" y="82">ז</text>
+
+              <rect class="cw" x="310" y="26" width="86" height="62" rx="2"/>
+              <path class="cn" d="M310.6 26.6 H395.4 V45.84 L310.6 68.16 Z"/>
+              <line class="dv" x1="310" y1="68.16" x2="396" y2="45.84"/>
+              <text class="gm" x="316" y="82">ח</text>
+              <text class="mk" x="338" y="49" text-anchor="middle">ר</text>
+
+              <rect class="cw" x="216" y="26" width="86" height="62" rx="2"/>
+              <path class="cn" d="M216.6 26.6 H301.4 V45.84 L216.6 68.16 Z"/>
+              <line class="dv" x1="216" y1="68.16" x2="302" y2="45.84"/>
+              <text class="gm" x="222" y="82">ט</text>
+
+              <rect class="cw" x="122" y="26" width="86" height="62" rx="2"/>
+              <path class="cn" d="M122.6 26.6 H207.4 V45.84 L122.6 68.16 Z"/>
+              <line class="dv" x1="122" y1="68.16" x2="208" y2="45.84"/>
+              <text class="gm" x="128" y="82">י</text>
+            </g>
+
+            <line x1="353" y1="96" x2="353" y2="150" stroke="#B08D4F" stroke-width="1.6"
+                  stroke-dasharray="4 3"/>
+            <path d="M353 158 l-5.5 -9 h11 z" fill="#B08D4F"/>
+            <text class="an" x="364" y="130">Same date</text>
+
+            <text class="lb" x="548" y="200" text-anchor="end">Tishrei</text>
+            <g>
+              <rect class="cw" x="404" y="166" width="86" height="62" rx="2"/>
+              <path class="cn" d="M404.6 166.6 H489.4 V185.84 L404.6 208.16 Z"/>
+              <line class="dv" x1="404" y1="208.16" x2="490" y2="185.84"/>
+              <text class="gm" x="410" y="222">ז</text>
+
+              <rect x="310" y="166" width="86" height="62" rx="2"
+                    fill="#FBF3DC" stroke="#B08D4F" stroke-width="2"/>
+              <path d="M311 167 H395 V185.84 L311 208.16 Z" fill="#F2E4BC"/>
+              <line class="dv" x1="310" y1="208.16" x2="396" y2="185.84"/>
+              <text class="gm" x="316" y="222" fill="#6B5A34">ח</text>
+              <text class="mk" x="338" y="189" text-anchor="middle" fill="#8A6A2E">ח</text>
+
+              <rect class="cw" x="216" y="166" width="86" height="62" rx="2"/>
+              <path class="cn" d="M216.6 166.6 H301.4 V185.84 L216.6 208.16 Z"/>
+              <line class="dv" x1="216" y1="208.16" x2="302" y2="185.84"/>
+              <text class="gm" x="222" y="222">ט</text>
+
+              <rect class="cw" x="122" y="166" width="86" height="62" rx="2"/>
+              <path class="cn" d="M122.6 166.6 H207.4 V185.84 L122.6 208.16 Z"/>
+              <line class="dv" x1="122" y1="208.16" x2="208" y2="185.84"/>
+              <text class="gm" x="128" y="222">י</text>
+            </g>
+
+            <line x1="353" y1="236" x2="353" y2="250" stroke="#B08D4F" stroke-width="1"/>
+            <text class="an" x="353" y="266" text-anchor="middle">Veset hachodesh</text>
+            <text class="an" x="353" y="285" text-anchor="middle"
+                  fill="#7B3030">Day 30 of this count</text>
+          </svg>
+          <figcaption>8 Elul and 8 Tishrei line up in the same column.</figcaption>
+        </figure>
+      </details>
     </div>
     <div class="instructions">
-        <div><h3>Choose the onah</h3><p>The shaded upper half is the night beginning the evening before the printed civil date. The lower half is daytime. Write your mark in the half when it happened.</p></div>
+        <div><h3>Choose the onah</h3><p>Above the slanted line is the shaded night half, beginning the evening before the printed civil date. Below the line is daytime. Write your mark in the half when it happened.</p></div>
         <div><h3>Follow the column</h3><p>When the next month has the same Hebrew date, it sits directly below. Counting the re’iyah as day 1, that box is day 30 after a 29-day month or day 31 after a 30-day month.</p></div>
         <div><h3>Read the sample marks</h3><p>The first row is Elul of the previous year. Its separate examples show where each mark goes. The second PDF page explains the marks.</p></div>
     </div>
   </div>
 </section>
-<section class="marks band" id="marks" aria-labelledby="marks-title">
+<section class="marks band" aria-labelledby="marks-title">
   <div class="wrap">
-    <h2 id="marks-title">What the letters mean</h2>
-    <p class="section-intro">The printed guide pairs each Hebrew mark with its English key.</p>
-    <div class="mark-groups">
-      <div>
-        <h3>Record as it happens</h3>
-        <dl>
-          <div><dt><bdi lang="he">ר׳</bdi> · <bdi lang="en">R</bdi></dt><dd>Re’iyah</dd></div>
-          <div><dt><bdi lang="he">ה׳</bdi> · <bdi lang="en">H</bdi></dt><dd>Hefsek taharah</dd></div>
-          <div><dt><bdi lang="he">ט׳</bdi> · <bdi lang="en">T</bdi></dt><dd>Tevilah</dd></div>
-        </dl>
+    <details class="reference-disclosure">
+      <summary><h2 id="marks-title">What the letters mean</h2></summary>
+      <div class="reference-content" id="marks" tabindex="-1">
+        <p class="section-intro">The printed guide pairs each Hebrew mark with its English key.</p>
+        <div class="mark-groups">
+          <div>
+            <h3>Record as it happens</h3>
+            <dl>
+              <div><dt><bdi lang="he">ר׳</bdi> · <bdi lang="en">R</bdi></dt><dd>Re’iyah</dd></div>
+              <div><dt><bdi lang="he">ה׳</bdi> · <bdi lang="en">H</bdi></dt><dd>Hefsek taharah</dd></div>
+              <div><dt><bdi lang="he">ט׳</bdi> · <bdi lang="en">T</bdi></dt><dd>Tevilah</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>Mark ahead</h3>
+            <dl>
+              <div><dt><bdi lang="he">ב׳</bdi> · <bdi lang="en">B</bdi></dt><dd>Day 30 and day 31, counting the re’iyah as day 1</dd></div>
+              <div><dt><bdi lang="he">ח׳</bdi> · <bdi lang="en">C</bdi></dt><dd>Veset hachodesh, the same Hebrew date</dd></div>
+              <div><dt><bdi lang="he">פ׳</bdi> · <bdi lang="en">P</bdi></dt><dd>Haflagah, with the interval in days</dd></div>
+            </dl>
+          </div>
+        </div>
       </div>
-      <div>
-        <h3>Mark ahead</h3>
-        <dl>
-          <div><dt><bdi lang="he">ב׳</bdi> · <bdi lang="en">B</bdi></dt><dd>Day 30 and day 31, counting the re’iyah as day 1</dd></div>
-          <div><dt><bdi lang="he">ח׳</bdi> · <bdi lang="en">C</bdi></dt><dd>Veset hachodesh, the same Hebrew date</dd></div>
-          <div><dt><bdi lang="he">פ׳</bdi> · <bdi lang="en">P</bdi></dt><dd>Haflagah, with the interval in days</dd></div>
-        </dl>
-      </div>
-    </div>
+    </details>
   </div>
 </section>
 <section class="band" id="print" aria-labelledby="print-title">

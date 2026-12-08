@@ -100,7 +100,7 @@ SHAB_NIGHT = HexColor('#F2E8D6'); SHAB_DAY = HexColor('#FBF6EE')
 YT_NIGHT   = HexColor('#EAE2F1'); YT_DAY   = HexColor('#F7F3FB')
 SAMP_NIGHT = HexColor('#FFF0B5'); SAMP_DAY = HexColor('#FFF9DA')
 
-CELL_BORDER = HexColor('#9AA3A6'); DIVIDER = HexColor('#A5ACB0')
+CELL_BORDER = HexColor('#9AA3A6'); DIVIDER = HexColor('#879398')
 PHANTOM     = HexColor('#F0F0F0')
 GIM_DATE    = HexColor('#59646B'); WEEKDAY_COL = HexColor('#414B50')
 PARSHA_COL  = HexColor('#7A3B3B'); CIVIL_DIM   = HexColor('#59646B')
@@ -131,6 +131,39 @@ def round_path(c, x, y, w, h, r):
     p.lineTo(x, y+r)
     p.curveTo(x, y+r-k, x+r-k, y, x+r, y)
     p.close(); return p
+
+def onah_boundary(height, x_fraction):
+    """Height above the cell bottom at a physical left-to-right position."""
+    return height * (0.32 + 0.36 * x_fraction)
+
+def draw_onah_areas(c, x, y, w, h, r, night_color, day_color):
+    left = y + onah_boundary(h, 0)
+    right = y + onah_boundary(h, 1)
+    c.saveState()
+    c.clipPath(round_path(c, x, y, w, h, r), stroke=0, fill=0)
+    c.setFillColor(day_color)
+    c.rect(x, y, w, h, fill=1, stroke=0)
+    night = c.beginPath()
+    night.moveTo(x, left)
+    night.lineTo(x + w, right)
+    night.lineTo(x + w, y + h)
+    night.lineTo(x, y + h)
+    night.close()
+    c.setFillColor(night_color)
+    c.drawPath(night, fill=1, stroke=0)
+    c.setStrokeColor(DIVIDER); c.setLineWidth(0.55)
+    c.line(x, left, x + w, right)
+    c.restoreState()
+
+def draw_day_label(c, text, size, color, x, y, w, h):
+    label = heb(text)
+    while size > 3.0 and hwidth(label, size) > w - 2:
+        size -= 0.1
+    # The left end of a long parsha is closest to the rising boundary.
+    left_fraction = (w - hwidth(label, size)) / (2 * w)
+    baseline = min(h / 2 - 6.5, onah_boundary(h, left_fraction) - hsz(size) * 0.8 - 1)
+    c.setFillColor(color); c.setFont(HEB_F, hsz(size))
+    c.drawCentredString(x + w/2, y + baseline, label)
 
 OUT_DIR = os.environ.get('OUT_DIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out'))
 out = os.path.join(OUT_DIR, f'Tahara_Calendar_{YEAR}.pdf')
@@ -185,7 +218,6 @@ for ri, (hy, hm) in enumerate(ROW_ORDER):
         cell_y = row_bot + V_INSET
         cell_w = DAY_W - l_ins - r_ins
         cell_h = ROW_H - 2*V_INSET
-        mid    = cell_y + cell_h/2
 
         if day > mlen:
             c.saveState()
@@ -194,6 +226,7 @@ for ri, (hy, hm) in enumerate(ROW_ORDER):
             c.restoreState()
             c.setStrokeColor(CELL_BORDER); c.setLineWidth(0.4)
             c.line(cell_x + 2, cell_y + 2, cell_x + cell_w - 2, cell_y + cell_h - 2)
+            c.line(cell_x + 2, cell_y + cell_h - 2, cell_x + cell_w - 2, cell_y + 2)
             c.roundRect(cell_x, cell_y, cell_w, cell_h, RAD, fill=0, stroke=1)
             continue
 
@@ -208,13 +241,7 @@ for ri, (hy, hm) in enumerate(ROW_ORDER):
         elif is_shab:   nfill, dfill = SHAB_NIGHT, SHAB_DAY
         else:           nfill, dfill = NIGHT_TINT, REG_DAY
 
-        c.saveState()
-        c.clipPath(round_path(c, cell_x, cell_y, cell_w, cell_h, RAD), stroke=0, fill=0)
-        c.setFillColor(nfill); c.rect(cell_x, mid, cell_w, cell_h/2, fill=1, stroke=0)
-        c.setFillColor(dfill); c.rect(cell_x, cell_y, cell_w, cell_h/2, fill=1, stroke=0)
-        c.restoreState()
-        c.setStrokeColor(DIVIDER); c.setLineWidth(0.5)
-        c.line(cell_x, mid, cell_x + cell_w, mid)
+        draw_onah_areas(c, cell_x, cell_y, cell_w, cell_h, RAD, nfill, dfill)
         c.setStrokeColor(CELL_BORDER); c.setLineWidth(0.5)
         c.roundRect(cell_x, cell_y, cell_w, cell_h, RAD, fill=0, stroke=1)
 
@@ -232,22 +259,17 @@ for ri, (hy, hm) in enumerate(ROW_ORDER):
             except Exception:
                 ps = None
             if ps:
-                pd = heb(ps); fs = 4.8
-                while fs > 3.0 and hwidth(pd, fs) > cell_w - 2:
-                    fs -= 0.1
-                c.setFillColor(PARSHA_COL); c.setFont(HEB_F, hsz(fs))
-                c.drawCentredString(cell_x + cell_w/2, mid - 6.5, pd)
+                draw_day_label(c, ps, 4.8, PARSHA_COL, cell_x, cell_y, cell_w, cell_h)
 
         if is_yt:
-            c.setFillColor(YT_TEXT); c.setFont(HEB_F, hsz(4.2))
-            c.drawCentredString(cell_x + cell_w/2, mid - 6.5,
-                                heb(YT_LABEL.get(fest, fest or '')))
+            draw_day_label(c, YT_LABEL.get(fest, fest or ''), 4.2, YT_TEXT,
+                           cell_x, cell_y, cell_w, cell_h)
 
         if is_sample:
             nm = SAMPLE_ANN.get((day, 'night'))
             if nm:
                 c.setFillColor(SAMPLE_MARK); c.setFont(HEB_BF, hsz(6))
-                c.drawCentredString(cell_x + cell_w/2, mid + 1.5, heb(nm))
+                c.drawCentredString(cell_x + cell_w * 0.35, cell_y + cell_h * 0.58, heb(nm))
             dm = SAMPLE_ANN.get((day, 'day'))
             if dm:
                 c.setFillColor(SAMPLE_MARK); c.setFont(HEB_BF, hsz(6))
@@ -275,9 +297,9 @@ for ri, (hy, hm) in enumerate(ROW_ORDER):
 
 # A key stays with the grid when it is posted separately from the instructions.
 c.setFillColor(MONTH_HE); c.setFont('Deja-B', 6.6)
-c.drawString(MARGIN, MARGIN + 2, "Night above  /  Day below     ·     Yellow Elul row: sample marks")
+c.drawString(MARGIN, MARGIN + 2, "Above the diagonal: night   /   Below: day     ·     Yellow Elul row: sample marks")
 c.setFont(HEB_BF, hsz(7.5))
-c.drawRightString(PAGE_W - MARGIN, MARGIN + 2, heb('למעלה — עונת לילה   /   למטה — עונת יום     ·     בשורת אלול הצהובה — סימנים לדוגמה'))
+c.drawRightString(PAGE_W - MARGIN, MARGIN + 2, heb('מעל הקו האלכסוני — עונת לילה   /   מתחתיו — עונת יום     ·     בשורת אלול הצהובה — סימנים לדוגמה'))
 c.setFont('Deja', 6.4)
 c.drawCentredString(PAGE_W / 2, MARGIN + 2, SITE_NAME)
 
@@ -299,15 +321,10 @@ COLW  = (INNER_W - GAP) / 2
 HE_R  = MARGIN + INNER_W - 10
 EN_L  = MARGIN + 10
 
-bw, bh = 118, 46
+bw, bh = 42, 54
 bx = MARGIN + INNER_W/2 - bw/2
 by = yt0 - 12 - bh
-c.saveState()
-c.clipPath(round_path(c, bx, by, bw, bh, 4), stroke=0, fill=0)
-c.setFillColor(NIGHT_TINT); c.rect(bx, by+bh/2, bw, bh/2, fill=1, stroke=0)
-c.setFillColor(WHITE);      c.rect(bx, by, bw, bh/2, fill=1, stroke=0)
-c.restoreState()
-c.setStrokeColor(DIVIDER); c.setLineWidth(0.6); c.line(bx, by+bh/2, bx+bw, by+bh/2)
+draw_onah_areas(c, bx, by, bw, bh, 4, NIGHT_TINT, WHITE)
 c.setStrokeColor(HexColor('#5A6B7C')); c.setLineWidth(0.9)
 c.roundRect(bx, by, bw, bh, 4, fill=0, stroke=1)
 # Enlarge one actual entry from the yellow Elul row.
@@ -320,17 +337,17 @@ c.drawRightString(bx+bw-4, by+bh-10, example_civil.strftime('%d/%m'))
 c.setFillColor(GIM_DATE); c.setFont(HEB_F, hsz(7))
 c.drawString(bx+4, by+5, gim(example_date.day))
 c.setFillColor(ANN); c.setFont(HEB_BF, hsz(8))
-c.drawCentredString(bx+bw*0.5, by+bh*0.62, heb(SAMPLE_ANN[example_date.day, 'night']))
+c.drawCentredString(bx+bw*0.35, by+bh*0.58, heb(SAMPLE_ANN[example_date.day, 'night']))
 c.setFillColor(BODY); c.setFont(HEB_BF, hsz(7.5))
-c.drawString(bx+bw+8, by+bh*0.68, heb('עונת לילה'))
+c.drawString(bx+bw+8, by+bh*0.78, heb('עונת לילה'))
 c.drawString(bx+bw+8, by+bh*0.20, heb('עונת יום'))
 c.setFont('Deja-B', 7.5)
-c.drawRightString(bx-8, by+bh*0.68, "Night onah")
+c.drawRightString(bx-8, by+bh*0.78, "Night onah")
 c.drawRightString(bx-8, by+bh*0.20, "Day onah")
 c.setStrokeColor(HexColor('#999999')); c.setLineWidth(0.4)
-c.line(bx+bw, by+bh*0.70, bx+bw+6, by+bh*0.70)
+c.line(bx+bw, by+bh*0.80, bx+bw+6, by+bh*0.80)
 c.line(bx+bw, by+bh*0.20, bx+bw+6, by+bh*0.20)
-c.line(bx-6, by+bh*0.70, bx, by+bh*0.70)
+c.line(bx-6, by+bh*0.80, bx, by+bh*0.80)
 c.line(bx-6, by+bh*0.20, bx, by+bh*0.20)
 
 col_top = by - 14
@@ -364,7 +381,7 @@ def en_mark(hebrew_mark, sym, name, desc, y):
 y = col_top
 y = he_sub('מבנה הלוח', y)
 for t in ['היום העברי מתחיל בשקיעת החמה, בערב שלפני התאריך הלועזי שבמשבצת.',
-          'בעונת לילה כותבים בחלק העליון המוצל, ובעונת יום בחלק התחתון.',
+          'בעונת לילה כותבים בשטח המוצל שמעל הקו האלכסוני, ובעונת יום מתחת לקו.',
           "יום השבוע באותיות לועזיות למעלה משמאל; הפרשה ביום א' ובשבת קודש.",
           'התאריך העברי קטן למטה משמאל; התאריך הלועזי למעלה מימין.',
           'שבת קודש מסומנת בצבע חול ויום טוב בסגול בהיר.',
@@ -389,7 +406,7 @@ he_end = y
 y = col_top
 y = en_sub("Calendar Structure", y)
 for t in ["The Hebrew day begins at sunset (shkiah) on the evening before the civil date shown.",
-          "Write in the shaded upper half for night or the lower half for day.",
+          "Write above the diagonal in the shaded area for night, or below it for day.",
           "Weekday in English, top-left;  parsha on Sunday and Shabbos.",
           "Hebrew date small, bottom-left;  civil date, top-right.",
           "Tan marks Shabbos. Pale purple marks Yom Tov.",

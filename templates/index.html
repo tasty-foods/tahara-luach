@@ -29,12 +29,10 @@
 <meta name="twitter:description" content="לוח להדפסה לרישום ולסימון ימי הוסת. חנם, לזכות הרבים.">
 <meta name="twitter:image" content="{{OG_IMAGE}}">
 
-<link rel="preload" as="image" href="{{PREVIEWS}}/page1-1200.webp"
-      imagesrcset="{{PREVIEWS}}/page1-760.webp 760w, {{PREVIEWS}}/page1-1200.webp 1200w, {{PREVIEWS}}/page1-1800.webp 1800w"
-      imagesizes="(max-width:736px) 92vw, (max-width:1270px) 48vw, 620px" fetchpriority="high">
+<link rel="preload" as="image" href="{{ART}}" type="image/webp">
 <link rel="preload" as="font" type="font/woff2" href="{{FONTS}}/FrankRuhlLibre-Bold.woff2" crossorigin>
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230F1319'/%3E%3Crect x='6' y='7' width='20' height='9' rx='1.5' fill='%23B08D4F'/%3E%3Crect x='6' y='16' width='20' height='9' rx='1.5' fill='%23F5F1E8'/%3E%3C/svg%3E">
+<link rel="icon" href="{{STATIC}}/favicon.svg" type="image/svg+xml">
 
 {{JSONLD}}
 {{STYLE}}
@@ -45,12 +43,7 @@
   <div class="wrap">
     <a class="brand" href="#top"><span class="book" aria-hidden="true"></span>לוח טהרה</a>
     <nav aria-label="ניווט ראשי">
-      <div class="nav-sections">
-        <a href="#idea">סדר הרישום</a>
-        <a href="#marks">הסימנים</a>
-        <a href="#print">הדפסה</a>
-        <a href="#faq">שאלות</a>
-      </div>
+      <div class="nav-sections"><a href="#idea">הדגמה קצרה</a></div>
       <a class="lang" href="{{ALT_URL}}" hreflang="en" lang="en" dir="ltr">English</a>
     </nav>
   </div>
@@ -58,9 +51,9 @@
 <main>
 <section class="hero" id="get" aria-labelledby="title">
   <div class="wrap hero-layout">
-    <div>
+    <div class="hero-copy">
       <h1 id="title">לוח טהרה</h1>
-      <p class="intro">שנה שלמה על גליון אחד, לרישום בכתב יד ולסימון ימי הוסת. הלוח ניתן חנם, עם הוראות בלשון הקודש ובאנגלית.</p>
+      <p class="intro">לוח שנתי לטהרת המשפחה על גליון אחד, להדפסה חנם ולרישום בכתב יד.</p>
       <details class="year-picker">
         <summary aria-label="בחירת שנה · {{HEBYEAR}} · {{CIVIL_SPAN}}">
           <strong>שנת <bdi>{{HEBYEAR}}</bdi></strong>
@@ -69,153 +62,184 @@
         <nav class="years" aria-label="בחירת שנה">{{YEAR_LINKS}}</nav>
       </details>
       <div class="actions">
-        <a class="action primary" id="pdf" href="{{PDF_HREF}}" download><strong>הורדת הלוח</strong><small>2 עמודים · <bdi>PDF</bdi></small></a>
-        <a class="action secondary" id="poster" href="{{POSTER_HREF}}" download><strong>הורדת כרזה</strong><small>4 גליונות · <bdi>PDF</bdi></small></a>
+        <a class="action primary" id="pdf" href="{{PDF_HREF}}" download><strong>הורדת הלוח</strong><small><bdi>PDF</bdi> · שני עמודים</small></a>
+        <a class="action secondary" id="poster" href="{{POSTER_HREF}}" download><strong>לוח מוגדל</strong><small>ארבעה גליונות</small></a>
       </div>
-      <a class="print-jump" href="#print">הוראות הדפסה</a>
     </div>
-    <fieldset class="viewer" id="pages">
-      <legend class="sr">מראה הלוח</legend>
-      <input class="sr" id="grid-view" type="radio" name="preview" checked>
-      <input class="sr" id="guide-view" type="radio" name="preview">
-      <div class="viewer-bar">
-        <span class="viewer-name" aria-hidden="true">מראה הלוח</span>
-        <div class="view-controls">
-          <label for="grid-view">הלוח</label>
-          <label for="guide-view">ההוראות</label>
-        </div>
+    <div class="leaf-stage" aria-hidden="true">
+      <div class="title-leaf" lang="he" dir="rtl">
+        <span class="leaf-title">לוח טהרה</span>
+        <img class="leaf-art" src="{{ART}}" alt="" width="600" height="452" decoding="async" fetchpriority="high">
+        <span class="leaf-year">שנת <bdi>{{HEBYEAR}}</bdi></span>
       </div>
-      <figure class="proof grid-proof">
-        <a href="{{PREVIEWS}}/page1.jpg" aria-label="פתיחת התמונה בגודל מלא · הלוח">
-          <picture>
-            <source type="image/webp" srcset="{{PREVIEWS}}/page1-760.webp 760w, {{PREVIEWS}}/page1-1200.webp 1200w, {{PREVIEWS}}/page1-1800.webp 1800w" sizes="(max-width:736px) 92vw, (max-width:1270px) 48vw, 620px">
-            <img src="{{PREVIEWS}}/page1.jpg" width="2021" height="1429" fetchpriority="high" decoding="async" alt="לוח טהרה לשנת {{HEBYEAR}}, שורה לכל חודש">
-          </picture>
-        </a>
-        <figcaption><a class="zoom-link" href="{{PREVIEWS}}/page1.jpg">פתיחת התמונה בגודל מלא</a></figcaption>
-      </figure>
-      <figure class="proof guide-proof">
-        <a href="{{PREVIEWS}}/page2.jpg" aria-label="פתיחת התמונה בגודל מלא · ההוראות">
-          <picture>
-            <source type="image/webp" srcset="{{PREVIEWS}}/page2-760.webp 760w, {{PREVIEWS}}/page2-1200.webp 1200w" sizes="(max-width:736px) 92vw, (max-width:1270px) 48vw, 620px">
-            <img src="{{PREVIEWS}}/page2.jpg" width="2021" height="1429" loading="lazy" decoding="async" alt="עמוד ההוראות בלשון הקודש ובאנגלית לשנת {{HEBYEAR}}">
-          </picture>
-        </a>
-        <figcaption><a class="zoom-link" href="{{PREVIEWS}}/page2.jpg">פתיחת התמונה בגודל מלא</a></figcaption>
-      </figure>
-    </fieldset>
+    </div>
   </div>
 </section>
+<div class="preview-band">
+  <div class="wrap">
+    <details class="preview-disclosure">
+      <summary>מראה הלוח וההוראות</summary>
+      <fieldset class="viewer" id="pages" tabindex="-1">
+        <legend class="sr">מראה הלוח</legend>
+        <input class="sr" id="grid-view" type="radio" name="preview" checked>
+        <input class="sr" id="guide-view" type="radio" name="preview">
+        <div class="viewer-bar">
+          <span class="viewer-name" aria-hidden="true">שנת <bdi>{{HEBYEAR}}</bdi></span>
+          <div class="view-controls">
+            <label for="grid-view">הלוח</label>
+            <label for="guide-view">ההוראות</label>
+          </div>
+        </div>
+        <figure class="proof grid-proof">
+          <a href="{{PREVIEWS}}/page1.jpg" aria-label="פתיחת התמונה בגודל מלא · הלוח">
+            <picture>
+              <source type="image/webp" srcset="{{PREVIEWS}}/page1-760.webp 760w, {{PREVIEWS}}/page1-1200.webp 1200w, {{PREVIEWS}}/page1-1800.webp 1800w" sizes="(max-width: 840px) 92vw, 780px">
+              <img src="{{PREVIEWS}}/page1.jpg" width="2021" height="1429" loading="lazy" decoding="async" alt="לוח טהרה לשנת {{HEBYEAR}}, שורה לכל חודש">
+            </picture>
+          </a>
+          <figcaption><a class="zoom-link" href="{{PREVIEWS}}/page1.jpg">פתיחת התמונה בגודל מלא</a></figcaption>
+        </figure>
+        <figure class="proof guide-proof">
+          <a href="{{PREVIEWS}}/page2.jpg" aria-label="פתיחת התמונה בגודל מלא · ההוראות">
+            <picture>
+              <source type="image/webp" srcset="{{PREVIEWS}}/page2-760.webp 760w, {{PREVIEWS}}/page2-1200.webp 1200w" sizes="(max-width: 840px) 92vw, 780px">
+              <img src="{{PREVIEWS}}/page2.jpg" width="2021" height="1429" loading="lazy" decoding="async" alt="עמוד ההוראות בלשון הקודש ובאנגלית לשנת {{HEBYEAR}}">
+            </picture>
+          </a>
+          <figcaption><a class="zoom-link" href="{{PREVIEWS}}/page2.jpg">פתיחת התמונה בגודל מלא</a></figcaption>
+        </figure>
+      </fieldset>
+    </details>
+  </div>
+</div>
 <section class="band" id="idea" aria-labelledby="guide-title">
   <div class="wrap columns">
     <div>
       <h2 id="guide-title">סדר הרישום בלוח</h2>
       <p class="section-intro">כל שורה היא חודש, ותחילת החודש מימין. בכל משבצת נדפסו התאריך העברי, התאריך הלועזי ויום השבוע.</p>
-      <figure class="specimen" data-export="veset-alignment">
-        <svg viewBox="100 15 460 280" xmlns="http://www.w3.org/2000/svg" role="img"
-             aria-label="שתי שורות של הלוח, והמשבצת שמתחת לראיה מסומנת">
-          <style>
-            /* sizes run large because the whole svg scales down on a phone */
-            .cw{fill:#fff;stroke:#B9AF9B;stroke-width:1.1}
-            .cn{fill:#EAE4D6}
-            .dv{stroke:#CFC6B2;stroke-width:.9}
-            .gm{font:600 14px Frank,serif;fill:#8A8272}
-            .mk{font:700 21px Frank,serif;fill:#0F1319}
-            .lb{font:700 16px Frank,serif;fill:#0F1319}
-            .an{font:600 14.5px Frank,serif;fill:#8A6A2E}
-          </style>
-
-          <text class="lb" x="548" y="60" text-anchor="end">אלול</text>
-          <g>
-            <rect class="cw" x="404" y="26" width="86" height="62" rx="2"/>
-            <rect class="cn" x="404.6" y="26.6" width="84.8" height="30" rx="2"/>
-            <line class="dv" x1="404" y1="57" x2="490" y2="57"/>
-            <text class="gm" x="410" y="82">ז</text>
-
-            <rect class="cw" x="310" y="26" width="86" height="62" rx="2"/>
-            <rect class="cn" x="310.6" y="26.6" width="84.8" height="30" rx="2"/>
-            <line class="dv" x1="310" y1="57" x2="396" y2="57"/>
-            <text class="gm" x="316" y="82">ח</text>
-            <text class="mk" x="353" y="79" text-anchor="middle">ר</text>
-
-            <rect class="cw" x="216" y="26" width="86" height="62" rx="2"/>
-            <rect class="cn" x="216.6" y="26.6" width="84.8" height="30" rx="2"/>
-            <line class="dv" x1="216" y1="57" x2="302" y2="57"/>
-            <text class="gm" x="222" y="82">ט</text>
-
-            <rect class="cw" x="122" y="26" width="86" height="62" rx="2"/>
-            <rect class="cn" x="122.6" y="26.6" width="84.8" height="30" rx="2"/>
-            <line class="dv" x1="122" y1="57" x2="208" y2="57"/>
-            <text class="gm" x="128" y="82">י</text>
-          </g>
-
-          <line x1="353" y1="96" x2="353" y2="150" stroke="#B08D4F" stroke-width="1.6"
-                stroke-dasharray="4 3"/>
-          <path d="M353 158 l-5.5 -9 h11 z" fill="#B08D4F"/>
-          <text class="an" x="364" y="130">אותו מקום</text>
-
-          <text class="lb" x="548" y="200" text-anchor="end">תשרי</text>
-          <g>
-            <rect class="cw" x="404" y="166" width="86" height="62" rx="2"/>
-            <rect class="cn" x="404.6" y="166.6" width="84.8" height="30" rx="2"/>
-            <line class="dv" x1="404" y1="197" x2="490" y2="197"/>
-            <text class="gm" x="410" y="222">ז</text>
-
-            <rect x="310" y="166" width="86" height="62" rx="2"
-                  fill="#FBF3DC" stroke="#B08D4F" stroke-width="2"/>
-            <rect x="311" y="167" width="84" height="30" rx="2" fill="#F2E4BC"/>
-            <line class="dv" x1="310" y1="197" x2="396" y2="197"/>
-            <text class="gm" x="316" y="222" fill="#6B5A34">ח</text>
-            <text class="mk" x="353" y="219" text-anchor="middle" fill="#8A6A2E">ח</text>
-
-            <rect class="cw" x="216" y="166" width="86" height="62" rx="2"/>
-            <rect class="cn" x="216.6" y="166.6" width="84.8" height="30" rx="2"/>
-            <line class="dv" x1="216" y1="197" x2="302" y2="197"/>
-            <text class="gm" x="222" y="222">ט</text>
-
-            <rect class="cw" x="122" y="166" width="86" height="62" rx="2"/>
-            <rect class="cn" x="122.6" y="166.6" width="84.8" height="30" rx="2"/>
-            <line class="dv" x1="122" y1="197" x2="208" y2="197"/>
-            <text class="gm" x="128" y="222">י</text>
-          </g>
-
-          <line x1="353" y1="236" x2="353" y2="250" stroke="#B08D4F" stroke-width="1"/>
-          <text class="an" x="353" y="266" text-anchor="middle">וסת החודש</text>
-          <text class="an" x="353" y="285" text-anchor="middle"
-                fill="#7B3030">יום הל׳ למנין</text>
-        </svg>
-        <figcaption>ח׳ באלול וח׳ בתשרי, זה תחת זה באותו טור.</figcaption>
+      <figure class="luach-demo">
+        <video class="demo-player" width="960" height="576" controls playsinline preload="none"
+               poster="{{STATIC}}/luach-demo.webp" aria-label="הדגמה: מעונת הלילה בח׳ באלול לח׳ בתשרי">
+          <source src="{{STATIC}}/luach-demo.mp4" type="video/mp4">
+          <track kind="captions" srclang="he" label="עברית" src="{{STATIC}}/luach-demo-he.vtt" default>
+          <track kind="captions" srclang="en" label="English" src="{{STATIC}}/luach-demo-en.vtt">
+          <a href="{{STATIC}}/luach-demo.mp4">פתיחת סרטון ההדגמה</a>
+        </video>
+        <figcaption class="demo-caption">כיצד מסמנים ועוקבים אחר התאריך · 20 שניות</figcaption>
       </figure>
+      <details class="demo-transcript">
+        <summary>ביאור ההדגמה</summary>
+        <p>בדוגמה זו היתה ראיה בליל ח׳ באלול תשפ״ו. רושמים ר׳ בחלק המוצל שמעל הקו. יורדים באותו טור לשורת תשרי ומוצאים ח׳ בתשרי תשפ״ז. מסמנים ח׳ בחלק הלילה. אלול הוא חודש חסר, ולכן ח׳ בתשרי הוא גם יום הל׳ למנין, כשח׳ באלול הוא יום א׳.</p>
+        <figure class="specimen" data-export="veset-alignment">
+          <svg viewBox="100 15 460 280" xmlns="http://www.w3.org/2000/svg" role="img"
+               aria-label="שתי שורות של הלוח, והמשבצת שמתחת לראיה מסומנת">
+            <style>
+              /* sizes run large because the whole svg scales down on a phone */
+              .cw{fill:#fff;stroke:#B9AF9B;stroke-width:1.1}
+              .cn{fill:#EAE4D6}
+              .dv{stroke:#CFC6B2;stroke-width:.9}
+              .gm{font:600 14px Frank,serif;fill:#655f4b}
+              .mk{font:700 21px Frank,serif;fill:#0F1319}
+              .lb{font:700 16px Frank,serif;fill:#0F1319}
+              .an{font:600 14.5px Frank,serif;fill:#8A6A2E}
+            </style>
+
+            <text class="lb" x="548" y="60" text-anchor="end">אלול</text>
+            <g>
+              <rect class="cw" x="404" y="26" width="86" height="62" rx="2"/>
+              <path class="cn" d="M404.6 26.6 H489.4 V45.84 L404.6 68.16 Z"/>
+              <line class="dv" x1="404" y1="68.16" x2="490" y2="45.84"/>
+              <text class="gm" x="410" y="82">ז</text>
+
+              <rect class="cw" x="310" y="26" width="86" height="62" rx="2"/>
+              <path class="cn" d="M310.6 26.6 H395.4 V45.84 L310.6 68.16 Z"/>
+              <line class="dv" x1="310" y1="68.16" x2="396" y2="45.84"/>
+              <text class="gm" x="316" y="82">ח</text>
+              <text class="mk" x="338" y="49" text-anchor="middle">ר</text>
+
+              <rect class="cw" x="216" y="26" width="86" height="62" rx="2"/>
+              <path class="cn" d="M216.6 26.6 H301.4 V45.84 L216.6 68.16 Z"/>
+              <line class="dv" x1="216" y1="68.16" x2="302" y2="45.84"/>
+              <text class="gm" x="222" y="82">ט</text>
+
+              <rect class="cw" x="122" y="26" width="86" height="62" rx="2"/>
+              <path class="cn" d="M122.6 26.6 H207.4 V45.84 L122.6 68.16 Z"/>
+              <line class="dv" x1="122" y1="68.16" x2="208" y2="45.84"/>
+              <text class="gm" x="128" y="82">י</text>
+            </g>
+
+            <line x1="353" y1="96" x2="353" y2="150" stroke="#B08D4F" stroke-width="1.6"
+                  stroke-dasharray="4 3"/>
+            <path d="M353 158 l-5.5 -9 h11 z" fill="#B08D4F"/>
+            <text class="an" x="364" y="130">אותו מקום</text>
+
+            <text class="lb" x="548" y="200" text-anchor="end">תשרי</text>
+            <g>
+              <rect class="cw" x="404" y="166" width="86" height="62" rx="2"/>
+              <path class="cn" d="M404.6 166.6 H489.4 V185.84 L404.6 208.16 Z"/>
+              <line class="dv" x1="404" y1="208.16" x2="490" y2="185.84"/>
+              <text class="gm" x="410" y="222">ז</text>
+
+              <rect x="310" y="166" width="86" height="62" rx="2"
+                    fill="#FBF3DC" stroke="#B08D4F" stroke-width="2"/>
+              <path d="M311 167 H395 V185.84 L311 208.16 Z" fill="#F2E4BC"/>
+              <line class="dv" x1="310" y1="208.16" x2="396" y2="185.84"/>
+              <text class="gm" x="316" y="222" fill="#6B5A34">ח</text>
+              <text class="mk" x="338" y="189" text-anchor="middle" fill="#8A6A2E">ח</text>
+
+              <rect class="cw" x="216" y="166" width="86" height="62" rx="2"/>
+              <path class="cn" d="M216.6 166.6 H301.4 V185.84 L216.6 208.16 Z"/>
+              <line class="dv" x1="216" y1="208.16" x2="302" y2="185.84"/>
+              <text class="gm" x="222" y="222">ט</text>
+
+              <rect class="cw" x="122" y="166" width="86" height="62" rx="2"/>
+              <path class="cn" d="M122.6 166.6 H207.4 V185.84 L122.6 208.16 Z"/>
+              <line class="dv" x1="122" y1="208.16" x2="208" y2="185.84"/>
+              <text class="gm" x="128" y="222">י</text>
+            </g>
+
+            <line x1="353" y1="236" x2="353" y2="250" stroke="#B08D4F" stroke-width="1"/>
+            <text class="an" x="353" y="266" text-anchor="middle">וסת החודש</text>
+            <text class="an" x="353" y="285" text-anchor="middle"
+                  fill="#7B3030">יום הל׳ למנין</text>
+          </svg>
+          <figcaption>ח׳ באלול וח׳ בתשרי, זה תחת זה באותו טור.</figcaption>
+        </figure>
+      </details>
     </div>
     <div class="instructions">
-        <div><h3>עונת לילה ועונת יום</h3><p>החלק העליון הכהה הוא עונת לילה, שתחילתה בערב שלפני התאריך הלועזי הנדפס. החלק התחתון הוא עונת יום. רושמים בחלק המתאים לעונה שבה אירע הדבר.</p></div>
+        <div><h3>עונת לילה ועונת יום</h3><p>מעל הקו האלכסוני, בחלק המוצל, עונת לילה. תחילתה בערב שלפני התאריך הלועזי הנדפס. מתחת לקו עונת יום. רושמים בחלק המתאים לעונה שבה אירע הדבר.</p></div>
         <div><h3>אותו תאריך, באותו טור</h3><p>כאשר אותו תאריך קיים גם בחודש הבא, מקומו במשבצת שמתחתיו. כשמונים את יום הראיה כיום א׳, משבצת זו היא יום הל׳ למנין לאחר חודש חסר, או יום הל״א לאחר חודש מלא.</p></div>
         <div><h3>שורת הדוגמה</h3><p>השורה הראשונה היא חודש אלול של השנה שעברה. כל סימן בשורה זו הוא דוגמה בפני עצמה. ביאור הסימנים נדפס בעמוד השני.</p></div>
     </div>
   </div>
 </section>
-<section class="marks band" id="marks" aria-labelledby="marks-title">
+<section class="marks band" aria-labelledby="marks-title">
   <div class="wrap">
-    <h2 id="marks-title">פירוש הסימנים</h2>
-    <p class="section-intro">בעמוד ההוראות מופיעים הסימנים בלשון הקודש ולצדם האותיות המקבילות באנגלית.</p>
-    <div class="mark-groups">
-      <div>
-        <h3>רישום בשעת מעשה</h3>
-        <dl>
-          <div><dt><bdi lang="he">ר׳</bdi> · <bdi lang="en">R</bdi></dt><dd>ראיה</dd></div>
-          <div><dt><bdi lang="he">ה׳</bdi> · <bdi lang="en">H</bdi></dt><dd>הפסק טהרה</dd></div>
-          <div><dt><bdi lang="he">ט׳</bdi> · <bdi lang="en">T</bdi></dt><dd>טבילה</dd></div>
-        </dl>
+    <details class="reference-disclosure">
+      <summary><h2 id="marks-title">פירוש הסימנים</h2></summary>
+      <div class="reference-content" id="marks" tabindex="-1">
+        <p class="section-intro">בעמוד ההוראות מופיעים הסימנים בלשון הקודש ולצדם האותיות המקבילות באנגלית.</p>
+        <div class="mark-groups">
+          <div>
+            <h3>רישום בשעת מעשה</h3>
+            <dl>
+              <div><dt><bdi lang="he">ר׳</bdi> · <bdi lang="en">R</bdi></dt><dd>ראיה</dd></div>
+              <div><dt><bdi lang="he">ה׳</bdi> · <bdi lang="en">H</bdi></dt><dd>הפסק טהרה</dd></div>
+              <div><dt><bdi lang="he">ט׳</bdi> · <bdi lang="en">T</bdi></dt><dd>טבילה</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>סימון ימי הוסת מראש</h3>
+            <dl>
+              <div><dt><bdi lang="he">ב׳</bdi> · <bdi lang="en">B</bdi></dt><dd>יום הל׳ ויום הל״א, כשיום הראיה הוא יום א׳ למנין</dd></div>
+              <div><dt><bdi lang="he">ח׳</bdi> · <bdi lang="en">C</bdi></dt><dd>וסת החודש, באותו תאריך בחודש</dd></div>
+              <div><dt><bdi lang="he">פ׳</bdi> · <bdi lang="en">P</bdi></dt><dd>וסת ההפלגה, בצירוף מספר ימי ההפלגה</dd></div>
+            </dl>
+          </div>
+        </div>
       </div>
-      <div>
-        <h3>סימון ימי הוסת מראש</h3>
-        <dl>
-          <div><dt><bdi lang="he">ב׳</bdi> · <bdi lang="en">B</bdi></dt><dd>יום הל׳ ויום הל״א, כשיום הראיה הוא יום א׳ למנין</dd></div>
-          <div><dt><bdi lang="he">ח׳</bdi> · <bdi lang="en">C</bdi></dt><dd>וסת החודש, באותו תאריך בחודש</dd></div>
-          <div><dt><bdi lang="he">פ׳</bdi> · <bdi lang="en">P</bdi></dt><dd>וסת ההפלגה, בצירוף מספר ימי ההפלגה</dd></div>
-        </dl>
-      </div>
-    </div>
+    </details>
   </div>
 </section>
 <section class="band" id="print" aria-labelledby="print-title">

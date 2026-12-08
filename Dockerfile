@@ -7,6 +7,7 @@ RUN pip install --no-cache-dir -r requirements.txt -r requirements-web.txt
 
 # Fonts are vendored, so no system font packages are needed.
 COPY fonts/ ./fonts/
+COPY static/ ./static/
 COPY templates/ ./templates/
 # Everything app.py imports or runs: page/preview/qr are imported at start-up,
 # build/tile are run as subprocesses. A module missing here is a crash on boot.

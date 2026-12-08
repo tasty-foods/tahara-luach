@@ -37,10 +37,11 @@ highlighted box on page 2.
 
 ## Cell anatomy
 
-Each day cell is split into **two halves**, because the Hebrew day starts at night:
+Each dated cell has a diagonal rising from physical left to right. It divides the
+writing space equally between the two onos. The Hebrew day starts at night.
 
-* **upper half = עונת לילה** (tinted)
-* **lower half = עונת יום** (white)
+* **Above the diagonal = עונת לילה** (tinted)
+* **Below the diagonal = עונת יום** (white on regular weekdays)
 
 The Hebrew date lives in the **lower** half — deliberately. Putting it on top made
 readers assume the top half was the day. Contents:
@@ -50,7 +51,7 @@ readers assume the top half was the day. Contents:
 | weekday | top-left | English 3-letter (SUN/MON…), 4.5pt gray |
 | civil date | top-right | 3.8pt gray mono |
 | Hebrew date (gimatria) | bottom-left | 6.4pt gray, regular weight |
-| parsha | centered, top of day half | maroon, **only Sunday + Shabbos** |
+| parsha | centered below the diagonal | maroon, **only Sunday + Shabbos** |
 | Yom Tov name | same slot as parsha | purple |
 
 Parsha appears on Sunday **and** Shabbos so the two ends bracket the week — that
