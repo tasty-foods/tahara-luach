@@ -320,6 +320,9 @@ def render(*, fonts, previews, pdf_url, poster_url, lang='he', cur=None, root=''
     stylesheet = '_print_site.html' if lang in LANGS else '_style.html'
     with io.open(os.path.join(TPL, stylesheet), encoding='utf-8') as f:
         style = f.read()
+    if lang in LANGS:
+        with io.open(os.path.join(TPL, '_guide.html'), encoding='utf-8') as f:
+            style += '\n' + f.read()
 
     haskama = haskama_html(lang, prefix)
     haskama_nav = f'<a href="#haskama">{HASKAMA_LABELS[lang][0]}</a>' if haskama else ''

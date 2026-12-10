@@ -126,7 +126,7 @@ def main():
     print()
     for y in years:
         shots = preview.render(os.path.join(WORK, f'Tahara_Calendar_{y}.pdf'),
-                               os.path.join(DIST, 'preview', str(y)), heb_year(y))
+                               os.path.join(DIST, 'preview', str(y)), heb_year(y), year=y)
         size = sum(os.path.getsize(p) for ps in shots.values() for p in ps)
         print(f"  preview/{y}   {size // 1024} KB")
 

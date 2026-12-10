@@ -1,0 +1,142 @@
+<style>
+  /* A signed sheet, a worked example, and the notes to keep beside the printout. */
+  .haskama, .reader, .practical, .distribution, .colophon {
+    color: var(--ink);
+  }
+  .haskama h2, .reader h2, .practical h2, .distribution h2 {
+    color: inherit;
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+    line-height: 1.07;
+    text-wrap: balance;
+  }
+  .haskama { background: #f5ebf0; }
+  .haskama .haskama-letter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+    row-gap: .6rem;
+    max-width: 72rem;
+    padding-block: clamp(1.5rem, 2.9vw, 2.6rem);
+    color: var(--mulberry);
+    text-decoration: none;
+  }
+  .haskama-letter img {
+    grid-area: 1 / 1 / span 2;
+    justify-self: end;
+    width: clamp(6.3rem, 10.5vw, 9rem);
+    height: auto;
+    box-shadow: 0 3px 12px #3e29231f;
+  }
+  .haskama-text { grid-area: 1 / 2 / 2 / span 2; align-self: end; }
+  .haskama-text p { width: fit-content; margin: .55em 0 0; font-family: David, Frank, 'Times New Roman', serif; font-size: 1.17em; line-height: 1.35; }
+  .haskama-text p span { display: block; font-size: .86em; color: var(--muted); }
+  .haskama-link { grid-area: 2 / 2 / 3 / span 2; align-self: start; font-size: .91em; text-decoration: underline; text-underline-offset: .22em; }
+  .haskama-link small { display: inline-block; margin-inline-start: .45em; color: var(--muted); text-decoration: none; }
+  .haskama-letter:hover .haskama-link, .guide-link:hover { text-decoration-thickness: .13em; }
+
+  .reader { background: #fffdfe; padding-block: clamp(2.5rem, 5.4vw, 5.5rem); }
+  .reader-spread { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: clamp(2.2rem, 6vw, 6rem); align-items: start; }
+  .reader h3, .practical dt {
+    color: var(--mulberry);
+    font-family: inherit;
+    font-size: 1.06em;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .reader p, .practical p, .practical dd, .distribution p { margin: 0; line-height: 1.52; }
+  .reader-copy h2 + p, .practical h2 + p { margin-top: .83rem; }
+  .reader-copy h3 { margin: 1.25rem 0 .16rem; }
+  .reader-example { min-width: 0; }
+  .reader .luach-demo, .reader .specimen { margin: 0; max-width: none; }
+  .reader .demo-player { width: 100%; height: auto; display: block; background: #f7f4e9; border: 0; }
+  .reader .demo-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .15rem 1rem;
+    padding-block: .65rem .15rem;
+    color: var(--ink);
+    font-size: 1em;
+    line-height: 1.4;
+  }
+  .demo-caption span { color: var(--muted); font-size: .84em; }
+  .reader summary, .faq-entries summary {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    min-height: 44px;
+    list-style: none;
+    cursor: pointer;
+    color: var(--mulberry);
+  }
+  .reader summary::-webkit-details-marker, .faq-entries summary::-webkit-details-marker { display: none; }
+  .reader summary::after, .faq-entries summary::after {
+    content: '';
+    width: .43rem;
+    height: .43rem;
+    flex: none;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-.1rem) rotate(45deg);
+  }
+  .reader details[open] > summary::after, .faq-entries details[open] > summary::after { transform: translateY(.1rem) rotate(225deg); }
+  .reader summary:hover, .faq-entries summary:hover { text-decoration: underline; text-underline-offset: .18em; }
+  .reader .demo-transcript { margin: 0; }
+  .reader .demo-transcript summary { justify-content: flex-start; font-size: .9em; }
+  .reader .demo-transcript p { margin-block: .4rem 1rem; max-width: 55ch; }
+  .reader .specimen svg { display: block; width: 100%; max-width: 31rem; height: auto; background: #faf7ed; direction: ltr; }
+  .reader .specimen figcaption { margin-top: .4rem; color: var(--muted); font-size: .9em; }
+  .reader-key { margin-top: clamp(1.7rem, 3.8vw, 3.4rem); border-block: 1px solid var(--rule); }
+  .reader-key > summary { justify-content: space-between; padding-block: .8rem; }
+  .reader-key h3 { margin: 0; }
+  .reader-key .reference-content { padding: .35rem 0 1.6rem; }
+  .reader-key .reference-content > p { max-width: 64ch; }
+  .reader-key .mark-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(2rem, 6vw, 6rem); margin-block: 1.2rem 0; }
+  .reader-key dl { margin: .4rem 0 0; }
+  .reader-key dl > div { display: grid; grid-template-columns: 3.3em 1fr; align-items: baseline; gap: .45rem; padding-block: .42em; border-bottom: 1px solid var(--rule); }
+  .reader-key dt { font-weight: 700; white-space: nowrap; }
+  .reader-key dd { margin: 0; }
+  .practical { background: #f7f4f6; padding-block: clamp(2.2rem, 4.8vw, 4.6rem); }
+  .reference-spread { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: clamp(2.2rem, 6vw, 6rem); }
+  .practical h2, .distribution h2 { font-size: clamp(1.8rem, 2.8vw, 2.65rem); }
+  .practical .print-formats { margin: 1.2rem 0 .65rem; }
+  .print-formats > div + div { margin-top: 1rem; }
+  .print-formats dd { margin: .12rem 0 0; }
+  .guide-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--mulberry); text-underline-offset: .22em; font-weight: 600; }
+  .faq-entries { margin-top: .75rem; }
+  .faq-entries details { border-bottom: 1px solid var(--rule); }
+  .faq-entries summary { justify-content: space-between; padding-block: .78rem; line-height: 1.35; }
+  .faq-entries p { padding: 0 0 1.05rem; max-width: 55ch; }
+  .distribution { padding-block: clamp(1.65rem, 3.2vw, 3rem); background: #fffdfd; }
+  .distribution > .wrap { display: flex; gap: clamp(1rem, 2.5vw, 2.5rem); align-items: center; }
+  .distribution img { flex: none; width: clamp(4.75rem, 9vw, 7rem); height: auto; }
+  .distribution p { margin-top: .4rem; }
+  .colophon { color: #f8eff4; background: #422c3a; }
+  .colophon > .wrap { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .45rem 1.5rem; padding-block: 1.2rem; font-size: .9em; }
+  .colophon p { margin: 0; font-family: David, Frank, 'Times New Roman', serif; }
+  .colophon a { color: inherit; white-space: nowrap; text-underline-offset: .18em; }
+  .colophon :focus-visible { outline-color: #ffe2f1; }
+  @media (max-width: 47rem) {
+    .reader-spread, .reference-spread { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
+    .reader-copy { display: contents; }
+    .reader-copy h2 { grid-row: 1; }
+    .reader-copy h2 + p { grid-row: 2; margin: -.9rem 0 -.4rem; }
+    .reader-example { grid-row: 3; }
+    .reader-copy h3 { margin: 0; }
+    .reader-copy h3 + p { margin-block-start: -1.28rem; }
+    .reader-key .mark-groups { grid-template-columns: 1fr; }
+    .haskama .haskama-letter { grid-template-columns: auto minmax(0, 1fr); row-gap: .6rem; column-gap: clamp(1rem, 4vw, 1.7rem); }
+    .haskama-text { grid-column: 2; }
+    .haskama-link { grid-column: 2; }
+    .haskama-letter img { width: clamp(5.2rem, 22vw, 8rem); }
+    .haskama-text p { font-size: 1.09em; }
+    .colophon > .wrap { align-items: flex-start; flex-direction: column; }
+  }
+  @media (max-width: 25rem) {
+    .distribution > .wrap { align-items: flex-start; }
+    .haskama-text p span { margin-top: .15rem; }
+    .haskama-link small { font-size: .78em; }
+  }
+</style>

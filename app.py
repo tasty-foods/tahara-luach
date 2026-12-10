@@ -98,7 +98,7 @@ def get_poster(year: int):
 
 # page1.jpg, page1-1200.webp, detail-900.webp, og.jpg, ... — the whole set is
 # rendered in one pass, so any miss builds all of them and then serves.
-_PREVIEW_RE = re.compile(r'^(page1|page2|detail|og)(-\d{3,4})?\.(jpg|webp)$')
+_PREVIEW_RE = re.compile(r'^(?:(?:page1|page2|detail|og)(?:-\d{3,4})?\.(?:jpg|webp)|desk-(?:720|1200)\.webp)$')
 
 
 @app.get("/preview/{year}/{name}")
@@ -113,12 +113,12 @@ def get_preview(year: int, name: str):
     if not _PREVIEW_RE.match(name):
         raise HTTPException(404, "No such preview.")
 
-    out_dir = os.path.join(CACHE, 'preview', str(year))
+    out_dir = os.path.join(CACHE, 'preview-illustrated-v1', str(year))
     path = os.path.join(out_dir, name)
     if not os.path.exists(path):
         with _lock:
             if not os.path.exists(path):
-                preview.render(calendar_pdf(year), out_dir, heb_year(year))
+                preview.render(calendar_pdf(year), out_dir, heb_year(year), year=year)
     if not os.path.exists(path):
         raise HTTPException(404, "No such preview.")
 

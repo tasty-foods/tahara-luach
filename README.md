@@ -80,7 +80,8 @@ Pre-generates every year's PDFs and writes a self-contained copy of the site to
 dist/index.html                       the page, links pointing at local files
 dist/luach/Luach_Tahara_5787.pdf      + _poster.pdf, one pair per year
 dist/fonts/                           Frank Ruhl Libre and Alegreya web fonts
-dist/static/                          title-page artwork, video guide and captions
+dist/static/                          website typefaces, haskama, video guide and captions
+dist/preview/{year}/                  the year's sheet on the illustrated desk and flat page previews
 dist/diagrams/*.svg                   the two diagrams as standalone images
 ```
 
@@ -120,9 +121,9 @@ The site is built to be indexable, not to chase tricks.
   CreativeWork (free PDF) and FAQPage. FAQ entries are parsed back out of the
   rendered `<details>` blocks, so the schema can never disagree with the page.
 * **sitemap.xml** with hreflang alternates and every PDF; **robots.txt**.
-* **`preview/og.jpg`** — a 1200x630 social card composed from the luach itself.
-* **Performance**: WebP at three widths behind `<picture>`, hero preloaded with
-  `fetchpriority="high"`, explicit `width`/`height` on every image.
+* **`preview/{year}/og.jpg`** is a 1200x630 bilingual sharing image for that edition.
+* The homepage preloads the selected year's desk illustration at 720 or 1200 pixels.
+  The full-size image link opens the flat calendar for closer reading.
 
 ### Custom domain: hluach.org
 
@@ -208,13 +209,13 @@ repeated cells at each seam, line up the markings and tape the sheets together.
 | `page.py` | renders the page; shared by the service and the static export |
 | `preview.py` | renders the page images and the social card from a built PDF |
 | `qr.py` | the QR code pointing at the site, for print |
-| `templates/` | Hebrew and English pages share `_print_site.html`. The unlinked Yiddish draft uses `_style.html`. |
+| `templates/` | Hebrew and English pages share styles in `_print_site.html` and `_guide.html`. The unlinked Yiddish draft uses `_style.html`. |
 | `scripts/build_demo.py` | regenerates the short walkthrough video and its poster with Pillow and FFmpeg |
 | `export_static.py` | builds `dist/` — the site as plain files, no server |
 | `Dockerfile` | container for deploying the live service |
 | `verify.py` | checks the column-alignment invariant the luach is built on |
 | `hebyear.py` | Hebrew year in gimatria, shared by `build.py` and `app.py` |
-| `fonts/` | Frank Ruhl Libre for Hebrew, Alegreya for the English website, and DejaVu for Latin text in the PDFs. Font licenses are included. |
+| `fonts/` | PDF fonts and legacy web fonts. The homepage uses self-hosted David Libre and Bona Nova from `static/type/`, with their licenses. |
 | `CLAUDE.md` | design + halachic decisions, code gotchas — read this before changing anything |
 
 ## Notes

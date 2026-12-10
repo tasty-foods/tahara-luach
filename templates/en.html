@@ -28,9 +28,10 @@
 <meta name="twitter:description" content="A full Hebrew year on one sheet for recording by hand, with a bilingual guide and large-print poster.">
 <meta name="twitter:image" content="{{OG_IMAGE}}">
 
-<link rel="preload" as="image" href="{{ART}}" type="image/webp">
-<link rel="preload" as="font" type="font/woff2" href="{{FONTS}}/Alegreya-Latin.woff2" crossorigin>
-
+<link rel="preload" as="image" type="image/webp"
+      imagesrcset="{{PREVIEWS}}/desk-720.webp 720w, {{PREVIEWS}}/desk-1200.webp 1200w"
+      imagesizes="(max-width: 700px) 100vw, (max-width: 1320px) 52vw, 690px">
+<link rel="preload" as="font" type="font/woff2" href="{{STATIC}}/type/BonaNova-Latin.woff2" crossorigin>
 <link rel="icon" href="{{STATIC}}/favicon.svg" type="image/svg+xml">
 
 {{JSONLD}}
@@ -39,38 +40,64 @@
 <body id="top">
 <a href="#get" class="skip">Skip to calendar</a>
 <header class="mast">
-  <div class="wrap">
-    <a class="brand" href="#top"><span class="book" aria-hidden="true"></span>Tahara Luach</a>
+  <div class="wrap mast-row">
+    <a class="brand" href="#top">
+      <img class="brand-sprig" src="{{ART}}" width="60" height="45" alt="">
+      <span>Tahara Luach</span>
+    </a>
     <nav aria-label="Main navigation">
-      <div class="nav-sections">{{HASKAMA_NAV}}<a href="#idea">Video guide</a></div>
+      {{HASKAMA_NAV}}
+      <a href="#idea">Guide</a>
       <a class="lang" href="{{ALT_URL}}" hreflang="he" lang="he" dir="rtl">עברית</a>
     </nav>
   </div>
 </header>
 <main>
-<section class="hero" id="get" aria-labelledby="title">
-  <div class="wrap hero-layout">
-    <div class="hero-copy">
-      <h1 id="title">Tahara Luach</h1>
-      <p class="intro">A full Hebrew year of taharas hamishpacha on one sheet. Print it free and mark it by hand.</p>
-      <details class="year-picker">
-        <summary aria-label="Choose a Hebrew year · {{YEAR}} · {{CIVIL_SPAN}}">
-          <strong>Hebrew year <bdi>{{YEAR}}</bdi></strong>
-          <span class="civil">· <bdi>{{CIVIL_SPAN}}</bdi></span>
-        </summary>
-        <nav class="years" aria-label="Choose a Hebrew year">{{YEAR_LINKS}}</nav>
-      </details>
-      <div class="actions">
-        <a class="action primary" id="pdf" href="{{PDF_HREF}}" download><strong>Download calendar</strong><small>PDF · 2 A4 pages</small></a>
-        <a class="action secondary" id="poster" href="{{POSTER_HREF}}" download><strong>Download poster</strong><small>4 A4 sheets</small></a>
-      </div>
+<section class="opening" aria-labelledby="title">
+  <div class="wrap opening-layout">
+    <div class="opening-copy">
+      <h1 id="title">A whole year <span>on one sheet.</span></h1>
+      <p class="intro">A taharas hamishpacha luach to print and mark by hand. Each month has its own row, with room for night and day.</p>
+      <a class="watch" href="#idea">
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><path d="m13 10.5 8 5.5-8 5.5z"/></svg>
+        <span>How to mark a date</span><small>20 seconds</small>
+      </a>
     </div>
-    <div class="leaf-stage" aria-hidden="true">
-      <div class="title-leaf" lang="he" dir="rtl">
-        <span class="leaf-title">לוח טהרה</span>
-        <img class="leaf-art" src="{{ART}}" alt="" width="600" height="452" decoding="async" fetchpriority="high">
-        <span class="leaf-year">שנת <bdi>{{HEBYEAR}}</bdi></span>
-      </div>
+    <figure class="edition-art">
+      <a href="{{PREVIEWS}}/page1.jpg">
+        <img width="1200" height="800" src="{{PREVIEWS}}/desk-720.webp"
+             srcset="{{PREVIEWS}}/desk-720.webp 720w, {{PREVIEWS}}/desk-1200.webp 1200w"
+             sizes="(max-width: 700px) 100vw, (max-width: 1320px) 52vw, 690px"
+             fetchpriority="high" alt="The {{YEAR}} calendar with its Hebrew month rows and diagonal day and night divisions">
+        <span class="enlarge">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.3" cy="8.3" r="5.5"/><path d="m12.4 12.4 4.8 4.8M5.8 8.3h5m-2.5-2.5v5"/></svg>
+          Enlarge the calendar
+        </span>
+      </a>
+    </figure>
+  </div>
+</section>
+<section class="print-desk" id="get" aria-labelledby="download-title">
+  <div class="wrap print-row">
+    <div class="print-title">
+      <h2 id="download-title">Print your luach</h2>
+      <p>Free PDF</p>
+    </div>
+    <details class="year-picker">
+      <summary aria-label="Choose a Hebrew year · {{YEAR}} · {{CIVIL_SPAN}}">
+        <span>Hebrew year</span>
+        <strong><bdi>{{YEAR}}</bdi><small dir="ltr">{{CIVIL_SPAN}}</small></strong>
+      </summary>
+      <nav class="years" aria-label="Choose a Hebrew year">{{YEAR_LINKS}}</nav>
+    </details>
+    <div class="formats">
+      <a class="paper-format" id="pdf" href="{{PDF_HREF}}" download>
+        <svg class="down" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>
+        <span><strong>Download luach</strong><small>2 A4 pages</small></span>
+      </a>
+      <a class="poster-format" id="poster" href="{{POSTER_HREF}}" download>
+        <span><strong>Large-print poster</strong><small>4 A4 sheets</small></span>
+      </a>
     </div>
   </div>
 </section>
@@ -112,22 +139,29 @@
   </div>
 </div>
 {{HASKAMA}}
-<section class="band" id="idea" aria-labelledby="guide-title">
-  <div class="wrap columns">
-    <div>
-      <h2 id="guide-title">How to read the grid</h2>
-      <p class="section-intro">Start at the right of the month’s row. Each column is a Hebrew date. Look for the civil date and weekday in the same box.</p>
-      <figure class="luach-demo">
-        <video class="demo-player" width="960" height="576" controls playsinline preload="none"
+<section class="reader" id="idea" aria-labelledby="guide-title">
+  <div class="wrap">
+    <div class="reader-spread">
+      <div class="reader-copy">
+        <h2 id="guide-title">Reading the luach</h2>
+        <p>Each row is a month, beginning on the right. Each box gives the Hebrew date, the civil date and the weekday.</p>
+        <h3>Night above, day below</h3>
+        <p>The shaded half above the slanted line begins the evening before the printed civil date. The space below is for daytime. Write your mark in the half when it happened.</p>
+        <h3>Finding the same date next month</h3>
+        <p>Look one row down, in the same column. If the next month has that date, you’ll find it there. Counting the re’iyah as day one, it falls on day 30 after a 29-day month, or day 31 after a 30-day month.</p>
+      </div>
+      <div class="reader-example">
+        <figure class="luach-demo">
+          <video class="demo-player" width="960" height="576" controls playsinline preload="metadata"
                poster="{{STATIC}}/luach-demo.webp" aria-label="From the night half of 8 Elul to 8 Tishrei">
           <source src="{{STATIC}}/luach-demo.mp4" type="video/mp4">
           <track kind="captions" srclang="he" label="עברית" src="{{STATIC}}/luach-demo-he.vtt">
           <track kind="captions" srclang="en" label="English" src="{{STATIC}}/luach-demo-en.vtt" default>
           <a href="{{STATIC}}/luach-demo.mp4">Open the video</a>
         </video>
-        <figcaption class="demo-caption">Mark a date and follow its column · 20 seconds</figcaption>
-      </figure>
-      <details class="demo-transcript">
+          <figcaption class="demo-caption"><strong>From 8 Elul to 8 Tishrei</strong><span>20 seconds</span></figcaption>
+        </figure>
+        <details class="demo-transcript">
         <summary>Read the example</summary>
         <p>In this example, a re’iyah occurs on the night of 8 Elul 5786. Write ר׳ in the shaded half above the line. Follow that column straight down to 8 Tishrei 5787 and mark ח׳ in the night half. Elul has 29 days. Counting 8 Elul as day 1, 8 Tishrei is also day 30.</p>
         <figure class="specimen">
@@ -206,20 +240,12 @@
           <figcaption>8 Elul and 8 Tishrei line up in the same column.</figcaption>
         </figure>
       </details>
+      </div>
     </div>
-    <div class="instructions">
-        <div><h3>Choose the onah</h3><p>Above the slanted line is the shaded night half, beginning the evening before the printed civil date. Below the line is daytime. Write your mark in the half when it happened.</p></div>
-        <div><h3>Follow the column</h3><p>When the next month has the same Hebrew date, it sits directly below. Counting the re’iyah as day 1, that box is day 30 after a 29-day month or day 31 after a 30-day month.</p></div>
-        <div><h3>Read the sample marks</h3><p>The first row is Elul of the previous year. Its separate examples show where each mark goes. The second PDF page explains the marks.</p></div>
-    </div>
-  </div>
-</section>
-<section class="marks band" aria-labelledby="marks-title">
-  <div class="wrap">
-    <details class="reference-disclosure">
-      <summary><h2 id="marks-title">What the letters mean</h2></summary>
+    <details class="reader-key reference-disclosure">
+      <summary><h3 id="marks-title">Key to the handwritten marks</h3></summary>
       <div class="reference-content" id="marks" tabindex="-1">
-        <p class="section-intro">The printed guide pairs each Hebrew mark with its English key.</p>
+        <p>The first row is Elul of the preceding year. Each mark there is a separate example. The second page of the luach gives the key in Hebrew and English.</p>
         <div class="mark-groups">
           <div>
             <h3>Record as it happens</h3>
@@ -242,44 +268,43 @@
     </details>
   </div>
 </section>
-<section class="band" id="print" aria-labelledby="print-title">
-  <div class="wrap columns">
-    <div>
-      <h2 id="print-title">Print settings</h2>
-      <p class="section-intro">Open the downloaded PDF and select A4, landscape, single-sided, at actual size (100%).</p>
-      <a class="back" href="#get">Choose a year and download</a>
-    </div>
-    <div class="instructions">
-        <div><h3>Standard calendar</h3><p>Print both pages. Write on the first sheet and keep the bilingual instructions beside it.</p></div>
-        <div><h3>Larger writing space</h3><p>Print all four poster sheets. Arrange them in two rows, align the repeated grid at the seams and tape the sheets together. The instructions are on page two of the standard calendar.</p></div>
-    </div>
-  </div>
-</section>
-<section class="band" id="faq" aria-labelledby="faq-title">
-  <div class="wrap faq">
-    <div><h2 id="faq-title">Common questions</h2></div>
-    <div>
-      <details><summary>Which year should I choose?</summary><p>Choose the Hebrew year you want to track. The calendar begins with Elul of the preceding year, so you can start before Rosh Hashana. Each leap year includes both Adars.</p></details>
+<div class="practical">
+  <div class="wrap reference-spread">
+    <section id="print" aria-labelledby="print-title">
+      <h2 id="print-title">At the printer</h2>
+      <p>Select A4 landscape, single-sided, at actual size (100%).</p>
+      <dl class="print-formats">
+        <div><dt>Two-page calendar</dt><dd>Print both pages. Write on the first sheet and keep the second beside it for the instructions.</dd></div>
+        <div><dt>Four-sheet poster</dt><dd>Lay out the four sheets in two rows. Match the overlapping grid and tape the sheets together. The instructions are on page two of the standard calendar.</dd></div>
+      </dl>
+      <a class="guide-link" href="#get">Choose a year and download</a>
+    </section>
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Common questions</h2>
+      <div class="faq-entries">
+        <details><summary>Which year should I choose?</summary><p>Choose the Hebrew year you want to track. The calendar begins with Elul of the preceding year, so you can start before Rosh Hashana. Each leap year includes both Adars.</p></details>
       <details><summary>Can I carry over my existing record?</summary><p>Yes. On the second page there is space to copy the last re’iyah, the last haflagah and a kavua veset, if applicable.</p></details>
       <details><summary>Where do I keep my entries?</summary><p>Write on your printed calendar. The website has no account or entry form. You may print, copy and share the blank luach freely.</p></details>
       <details><summary>Which questions should I take to a Rav?</summary><p>Ask your Rav about the scope of perishah, a kavua veset, veset hadilug, minimum-day counting, or any case that is unclear to you.</p></details>
-    </div>
+      </div>
+    </section>
   </div>
-</section>
-<section class="share" aria-labelledby="share-title">
+</div>
+<section class="distribution" aria-labelledby="share-title">
   <div class="wrap">
-    <div><h2 id="share-title">Share the blank luach</h2><p>Send this year’s calendar page, or scan the code for the website.</p></div>
-    <div class="share-actions">
-      <a href="{{WHATSAPP}}" target="_blank" rel="noopener">Share on WhatsApp</a>
-      <img src="{{QR}}" width="104" height="104" loading="lazy" alt="QR code for the Tahara Luach website">
+    <img src="{{QR}}" width="104" height="104" loading="lazy" alt="QR code for the Tahara Luach website">
+    <div>
+      <h2 id="share-title">Share the blank luach</h2>
+      <p>Send the {{YEAR}} edition by WhatsApp. The QR code opens the website.</p>
+      <a class="guide-link" href="{{WHATSAPP}}" target="_blank" rel="noopener">Share on WhatsApp</a>
     </div>
   </div>
 </section>
 </main>
-<footer class="foot">
+<footer class="colophon">
   <div class="wrap">
     <div><p lang="he" dir="rtl">מופץ לזכות הרבים · לעילוי נשמת הרה״צ ר׳ דוד בן הרה״ג ר׳ שמעון זצ״ל</p></div>
-    <span>Questions · <a href="tel:{{TEL_HREF}}" dir="ltr">{{TEL}}</a></span>
+    <span>Questions <a href="tel:{{TEL_HREF}}" dir="ltr">{{TEL}}</a></span>
   </div>
 </footer>
 </body>
