@@ -61,20 +61,10 @@ up without a restart.
 
 ### Haskamos
 
-`HASKAMOS` in `page.py` is an empty list, and the site shows an honest
-"to be added" placeholder. Add a Rav only once he has actually seen the luach
-and a real signed letter exists — a photo of the physical page, not a
-regenerated image of one — then the section renders itself:
-
-```python
-HASKAMOS = [
-    {'name': '...', 'role': '...', 'words': '...'},   # words optional
-]
-```
-
-See the comment above `HASKAMOS` for what happened the one time this held an
-entry: the source image traced back to what looked like an AI-generated file
-rather than a scan, so it was reverted.
+The Hebrew and English pages show a haskama banner when both the A4 scan at
+`static/haskama/breuer-a4.pdf` and its thumbnail at
+`static/haskama/breuer-preview.webp` are present. Select the thumbnail or the
+banner text to open the PDF. The static export includes both files.
 
 ## Static export
 

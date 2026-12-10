@@ -75,50 +75,32 @@ def _path_for(year, lang, default_year=None):
     return f"/{year}" + suffix
 
 # ---------------------------------------------------------------------------
-# Haskamos.  EMPTY ON PURPOSE.
-#
-# A haskama is a real endorsement by a named Rav, so nothing goes in this list
-# until a Rav has genuinely seen the luach and agreed to be named. It briefly
-# held an entry attributed to "הרב א. קובה" — reverted after the source image
-# traced back to a file named like a ChatGPT-generated image, not a scan. That
-# doesn't prove it was fabricated, but it's reason enough to not have it live
-# on its own name while unresolved. If this Rav is real and did review the
-# luach, get the actual signed letter (a photo of the physical page, not a
-# re-generated image of it) and it can go back up from that.
-#
-#   HASKAMOS = [
-#       {'name': 'הרב פלוני בן פלוני שליט״א',
-#        'role': 'רב דקהל ..., אנטווערפן',
-#        'words': 'ראיתי את הלוח ומצאתיו ...'},   # optional
-#   ]
-HASKAMOS = []
-
-_PH = {
-    'he': ('<div class="hask">'
-           '<p class="ph">מקום להסכמות רבנים — יתווסף אי״ה.</p>'
-           '<p class="ph-en">Haskamos to be added.</p>'
-           '</div>'),
-    'en': ('<div class="hask">'
-           '<p class="ph">No haskamos have been published.</p>'
-           '</div>'),
+# The banner and its single link appear only alongside the scan and preview.
+HASKAMA_PDF = "static/haskama/breuer-a4.pdf"
+HASKAMA_PREVIEW = "static/haskama/breuer-preview.webp"
+HASKAMA_LABELS = {
+    "he": ("הסכמה", "לקריאת ההסכמה"),
+    "en": ("Haskama", "Read the haskama"),
 }
 
 
-def haskamos_html(lang='he'):
-    if not HASKAMOS:
-        return _PH[lang]
+def haskama_html(lang, prefix):
+    if lang not in LANGS or not all(os.path.isfile(os.path.join(HERE, path))
+                                    for path in (HASKAMA_PDF, HASKAMA_PREVIEW)):
+        return ""
 
-    out = ['<div class="hask-list">']
-    for h in HASKAMOS:
-        out.append('<div class="hask-item">')
-        out.append(f'<b>{escape(h["name"])}</b>')
-        if h.get('role'):
-            out.append(f'<span class="role">{escape(h["role"])}</span>')
-        if h.get('words'):
-            out.append(f'<div class="words">{escape(h["words"])}</div>')
-        out.append('</div>')
-    out.append('</div>')
-    return "".join(out)
+    heading, link = HASKAMA_LABELS[lang]
+    return f"""
+<section class="haskama" id="haskama" aria-labelledby="haskama-heading">
+  <a class="wrap haskama-letter" href="{escape(prefix + HASKAMA_PDF)}">
+    <img src="{escape(prefix + HASKAMA_PREVIEW)}" alt="" width="105" height="149" decoding="async">
+    <div class="haskama-text">
+      <h2 id="haskama-heading">{heading}</h2>
+      <p lang="he" dir="rtl">הרב יעקב יוסף ברייער שליט״א <span>דומץ דקהל סקויירא אנטווערפן</span></p>
+    </div>
+    <span class="haskama-link">{link} <small dir="ltr">PDF · A4</small></span>
+  </a>
+</section>"""
 
 
 def offered_years(cur=None):
@@ -339,6 +321,8 @@ def render(*, fonts, previews, pdf_url, poster_url, lang='he', cur=None, root=''
     with io.open(os.path.join(TPL, stylesheet), encoding='utf-8') as f:
         style = f.read()
 
+    haskama = haskama_html(lang, prefix)
+    haskama_nav = f'<a href="#haskama">{HASKAMA_LABELS[lang][0]}</a>' if haskama else ''
     page = (page
             .replace("{{STYLE}}", style)
             .replace("{{OPTIONS}}", opts)
@@ -346,7 +330,8 @@ def render(*, fonts, previews, pdf_url, poster_url, lang='he', cur=None, root=''
             .replace("{{CIVIL_SPAN}}", civil_span)
             .replace("{{YEAR}}", str(cur))
             .replace("{{HEBYEAR}}", escape(heb_year(cur)))
-            .replace("{{HASKAMOS}}", haskamos_html(lang if lang in LANGS else 'he'))
+            .replace("{{HASKAMA}}", haskama)
+            .replace("{{HASKAMA_NAV}}", haskama_nav)
             .replace("{{FONTS}}", fonts)
             .replace("{{PREVIEWS}}", previews)
             .replace("{{SITE}}", SITE_URL)
