@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "templates/index.html"
+        ],
+        "createdAt": "2026-12-10T18:58:02.726Z",
+        "reason": "Agent verified the rendered Hebrew template includes shared CSS: at 320 and 1440 pixels the main heading is 2.09 and 4.68 times the body size."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "templates/en.html"
+        ],
+        "createdAt": "2026-12-10T18:58:02.788Z",
+        "reason": "Agent verified the rendered English template includes shared CSS: at 320 and 1440 pixels the main heading is 2.60 and 5.16 times the body size."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "templates/yi.html"
+        ],
+        "createdAt": "2026-12-10T18:58:02.849Z",
+        "reason": "Agent verified the rendered Yiddish draft includes its shared stylesheet: at 320 and 1440 pixels the main heading is 2.89 and 6.44 times the body size."
+      }
+    ]
+  }
+}
